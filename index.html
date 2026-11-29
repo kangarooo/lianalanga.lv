@@ -1,15 +1,20 @@
 <!DOCTYPE html>
-<html lang="lv">
+<html lang="lv" data-type="service">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Liāna Langa — dzejniece, publiciste</title>
-  <meta name="description" content="Liāna Langa — latviešu dzejniece un publiciste, piecu dzejoļu krājumu autore, Rīgas domes deputāte. Grāmatas, darbi, video un kontakti.">
-  <meta property="og:title" content="Liāna Langa — dzejniece, publiciste">
-  <meta property="og:description" content="Piecu dzejoļu krājumu autore, tulkota vairāk nekā desmit valodās. Rīgas domes deputāte.">
-  <meta property="og:type" content="website">
+  <title>Liāna Langa — dzejniece, publiciste, Rīgas domes deputāte</title>
+  <meta name="description" content="Liāna Langa — latviešu dzejniece, piecu dzejoļu krājumu autore, publiciste un Rīgas domes deputāte. Grāmatas, raksti, runas un kontakti.">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <meta name="theme-color" content="#9e3039">
+  <meta property="og:title" content="Liāna Langa — dzejniece, publiciste, Rīgas domes deputāte">
+  <meta property="og:description" content="Piecu dzejoļu krājumu autore, tulkota vairāk nekā desmit valodās. Rīgas domes deputāte kopš 2025. gada.">
+  <meta property="og:type" content="profile">
   <meta property="og:url" content="https://lianalanga.lv/">
   <meta property="og:locale" content="lv_LV">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@liana_langa">
   <link rel="canonical" href="https://lianalanga.lv/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,253 +30,254 @@
     "birthDate": "1960-02-23",
     "birthPlace": "Rīga",
     "jobTitle": ["Dzejniece", "Publiciste", "Rīgas domes deputāte"],
+    "email": "mailto:pasts@lianalanga.lv",
     "url": "https://lianalanga.lv/",
+    "sameAs": [
+      "https://www.facebook.com/liana.langa",
+      "https://x.com/liana_langa",
+      "https://www.youtube.com/@Liana_Langa",
+      "https://www.literatura.lv/personas/liana-langa"
+    ],
     "memberOf": {"@type": "Organization", "name": "Latvijas Rakstnieku savienība"}
   }
   </script>
 </head>
 <body>
+  <!-- plan: kind service (a person's own site) · palette Latvian flag carmine #9E3039 + white, dark carmine #5E1A20 ·
+       Cormorant Garamond + Manrope (latin-ext) · radius square · moment: the e-mail set large in Kontakti -->
   <a class="skip" href="#saturs">Pāriet uz saturu</a>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#top" aria-label="Liāna Langa — sākums">Liāna&nbsp;Langa</a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Izvēlne">
+      <a class="wordmark" href="#top">Liāna&nbsp;Langa</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Atvērt izvēlni">
         <span></span><span></span>
       </button>
-      <nav id="nav" class="nav">
-        <a href="#par">Par</a>
+      <nav id="nav" class="nav" aria-label="Galvenā izvēlne">
+        <a href="#par">Par Liānu</a>
         <a href="#gramatas">Grāmatas</a>
-        <a href="#darbi">Darbi</a>
-        <a href="#sabiedriba">Sabiedrība</a>
+        <a href="#raksti">Raksti</a>
+        <a href="#sabiedriba">Rīgas dome</a>
         <a href="#video">Video</a>
-        <a href="#kontakti" class="nav-cta">Kontakti</a>
+        <a href="mailto:pasts@lianalanga.lv" class="btn btn-solid btn-sm">Rakstīt e-pastu</a>
       </nav>
     </div>
   </header>
 
   <main id="saturs">
 
-    <!-- HERO -->
-    <section class="hero">
+    <!-- 1 · HERO · 1 screen -->
+    <section class="hero" id="top" data-enter>
       <div class="wrap hero-grid">
         <div class="hero-text">
           <p class="eyebrow">Dzejniece · Publiciste · Rīgas domes deputāte</p>
           <h1 class="hero-title">Liāna<br><em>Langa</em></h1>
           <p class="hero-lead">
-            Piecu dzejoļu krājumu autore, kuras dzeja tulkota vairāk nekā desmit valodās.
-            Rakstu par valodu, atmiņu un Latviju, un kopš 2025. gada strādāju Rīgas domē.
+            Latviešu dzejniece, piecu dzejoļu krājumu autore un publiciste. Kopš 2025. gada
+            Rīgas domes deputāte, kas iestājas par latviešu valodu publiskajā telpā.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-solid" href="#gramatas">Grāmatas</a>
-            <a class="btn btn-line" href="#video">Skatīties video</a>
+            <a class="btn btn-solid" href="#video">Skatīties runas</a>
+            <a class="btn btn-line" href="#raksti">Lasīt rakstus</a>
           </div>
         </div>
-        <figure class="portrait">
+        <!-- Klienta fails: assets/img/portrets.jpg (4:5, ~1440×1800). Pašreizējā vietnē: /wp-content/uploads/2026/02/liana.avif -->
+        <div class="portrait">
           <div class="portrait-frame">
-            <img src="assets/img/portrets.jpg" alt="Liāna Langa" loading="eager" width="720" height="900">
-            <div class="portrait-fallback" aria-hidden="true">
-              <span>L</span><span>L</span>
-            </div>
+            <img src="assets/img/portrets.jpg" alt="Liāna Langa" width="720" height="900" fetchpriority="high">
+            <div class="portrait-fallback" aria-hidden="true"><span>L</span><span>L</span></div>
           </div>
-          <figcaption>Rīga</figcaption>
-        </figure>
+        </div>
+      </div>
+      <div class="wrap">
+        <ul class="facts" aria-label="Īsumā">
+          <li><strong>5</strong><span>dzejoļu krājumi, 1997–2018</span></li>
+          <li><strong>10+</strong><span>valodas, kurās tulkota dzeja</span></li>
+          <li><strong>4</strong><span>literatūras balvas</span></li>
+          <li><strong>2025</strong><span>ievēlēta Rīgas domē</span></li>
+        </ul>
       </div>
       <div class="band" aria-hidden="true"></div>
     </section>
 
-    <!-- FACTS -->
-    <section class="facts" aria-label="Īsumā">
-      <div class="wrap facts-grid">
-        <div class="fact"><span class="fact-num">5</span><span class="fact-label">dzejoļu krājumi<br>1997–2018</span></div>
-        <div class="fact"><span class="fact-num">10+</span><span class="fact-label">valodas, kurās<br>tulkota dzeja</span></div>
-        <div class="fact"><span class="fact-num">4</span><span class="fact-label">nozīmīgas<br>literatūras balvas</span></div>
-        <div class="fact"><span class="fact-num">2025</span><span class="fact-label">ievēlēta<br>Rīgas domē</span></div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
+    <!-- 2 · PAR · 1–2 screens -->
     <section class="section about" id="par">
-      <div class="wrap about-grid">
-        <header class="section-head">
-          <p class="kicker">01 — Par mani</p>
-          <h2>Dzeja kā iekšēja nepieciešamība</h2>
-        </header>
-        <div class="about-body">
-          <p class="dropcap">
-            Esmu dzimusi Rīgā 1960. gadā (dzimtais uzvārds Bokša). Mācījos Birutas Delles gleznošanas studijā,
-            studēju latviešu valodu un literatūru Latvijas Universitātē, bet vēlāk filozofiju un
-            20. gadsimta literatūru Ņujorkas New School.
-          </p>
-          <p>
-            Pirmās publikācijas iznāca 1988. gadā. Debijas krājums <cite>Te debesis, te ciparnīca</cite>
-            (1997) saņēma Dzejas dienu balvu, un kopš tā laika esmu izdevusi piecas dzejas grāmatas
-            un ceļojumu eseju krājumu. Latvijas Rakstnieku savienībā esmu kopš 2001. gada.
-          </p>
-          <p>
-            Esmu strādājusi par skolotāju, restauratori, kino foruma <em>Arsenāls</em> programmu
-            koordinatori, žurnāla <em>Latvju Teksti</em> redaktori un LTV literatūras raidījuma
-            <em>Melns uz balta</em> vadītāju. Rakstu arī libretus, dziesmu tekstus un publicistiku.
-          </p>
-          <blockquote class="pull">
-            <p>“Svarīga ir valoda.”</p>
-            <footer>no intervijas laikrakstam <cite>Diena</cite>, 2018</footer>
-          </blockquote>
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <p class="kicker">Par Liānu</p>
+            <h2>Dzejniece, publiciste un pilsoniskā aktīviste</h2>
+            <blockquote class="pull">
+              <p>“Svarīga ir valoda.”</p>
+              <footer>Intervija laikrakstam <cite>Diena</cite>, 2018</footer>
+            </blockquote>
+          </div>
+          <div class="prose">
+            <p>
+              Liāna Langa (dzimusi Bokša) ir dzimusi Rīgā 1960. gadā. Mācījusies Birutas Delles
+              gleznošanas studijā, studējusi latviešu valodu un literatūru Latvijas Universitātē,
+              bet vēlāk filozofiju un 20. gadsimta literatūru Ņujorkas New School.
+            </p>
+            <p>
+              Debijas krājums <cite>Te debesis, te ciparnīca</cite> (1997) saņēma Dzejas dienu balvu.
+              Kopš tā laika iznākušas piecas dzejas grāmatas un ceļojumu eseju krājums. Latvijas
+              Rakstnieku savienībā kopš 2001. gada.
+            </p>
+            <p>
+              Strādājusi par skolotāju, kino foruma <em>Arsenāls</em> programmu koordinatori, žurnāla
+              <em>Latvju Teksti</em> redaktori un LTV raidījuma <em>Melns uz balta</em> vadītāju.
+              Raksta kultūras un valodas publicistiku izdevumiem <em>Latvijas Avīze</em>,
+              <em>Kultūrzīmes</em> un <em>Telos</em>.
+            </p>
+          </div>
         </div>
+
+        <h3 class="sub">Skatuvei un ekrānam</h3>
+        <ul class="works">
+          <li><span class="year">2014</span><strong>Opera <em>Valentīna</em></strong><span>Libreta autore. Latvijas Nacionālā opera un balets.</span></li>
+          <li><span class="year">2010</span><strong>Mūzikls <em>Leo. Pēdējā bohēma</em></strong><span>Dziesmu teksti Raimonda Paula mūziklam.</span></li>
+          <li><span class="year">2004</span><strong><em>Tramvajs vārdā Kalpotājs</em></strong><span>Dokumentālās filmas ideja un scenārijs.</span></li>
+          <li><span class="year">2003–2005</span><strong><em>Melns uz balta</em></strong><span>Literatūras raidījums Latvijas Televīzijā.</span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- BOOKS -->
+    <!-- 3 · GRĀMATAS · 1–2 screens -->
     <section class="section books" id="gramatas">
       <div class="wrap">
-        <header class="section-head section-head--row">
+        <div class="head-row">
           <div>
-            <p class="kicker">02 — Grāmatas</p>
-            <h2>Dzeja un esejas</h2>
+            <p class="kicker">Grāmatas</p>
+            <h2>Piecas dzejas grāmatas un esejas</h2>
           </div>
-          <p class="section-note">Visas grāmatas pieejamas bibliotēkās; jaunākās izdevis apgāds <em>Neputns</em>.</p>
-        </header>
+          <a class="btn btn-line" href="https://www.literatura.lv/personas/liana-langa" target="_blank" rel="noopener">Skatīt literatura.lv</a>
+        </div>
 
         <ol class="shelf">
           <li class="book" style="--c1:#9e3039;--c2:#5e1a20">
             <div class="cover"><span class="cover-title">Velēnu kleita</span><span class="cover-author">Liāna Langa</span></div>
-            <div class="book-meta"><span class="year">2018</span><span>Neputns · dzeja</span></div>
-            <p>Piektais krājums: dzīve un nāve, folkloras veļu pasaule un ikdiena, paceļot to metafiziskā līmenī.</p>
+            <p class="book-meta"><b>2018</b> Neputns</p>
           </li>
           <li class="book" style="--c1:#5e1a20;--c2:#9e3039">
             <div class="cover"><span class="cover-title">Vilkogas</span><span class="cover-author">Liāna Langa</span></div>
-            <div class="book-meta"><span class="year">2010</span><span>Neputns · dzeja</span></div>
-            <p>Angliski izdots kā <em>Deadly Nightshade</em> (Guernica Editions, Toronto, 2015).</p>
+            <p class="book-meta"><b>2010</b> Neputns</p>
           </li>
           <li class="book" style="--c1:#ffffff;--c2:#9e3039;--cink:#161616">
             <div class="cover"><span class="cover-title">Es varēju nesteigties</span><span class="cover-author">Liāna Langa</span></div>
-            <div class="book-meta"><span class="year">2008</span><span>Lietusdārzs · esejas</span></div>
-            <p>Ceļojumu eseju krājums.</p>
+            <p class="book-meta"><b>2008</b> Lietusdārzs, esejas</p>
           </li>
           <li class="book" style="--c1:#7a2129;--c2:#161616">
             <div class="cover"><span class="cover-title">Antenu burtnīca</span><span class="cover-author">Liāna Langa</span></div>
-            <div class="book-meta"><span class="year">2006</span><span>Neputns · dzeja</span></div>
-            <p>Dzejas dienu balva. Čehiski <em>Sešit antén</em> (Prāga, 2010).</p>
+            <p class="book-meta"><b>2006</b> Neputns</p>
           </li>
           <li class="book" style="--c1:#161616;--c2:#9e3039">
             <div class="cover"><span class="cover-title">Iepūt taurītē, Skorpion!</span><span class="cover-author">Liāna Langa</span></div>
-            <div class="book-meta"><span class="year">2001</span><span>Jaunā Daugava · dzeja</span></div>
-            <p>Latvijas Literatūras gada balva dzejā un 2002. gada skaistākās grāmatas balva.</p>
+            <p class="book-meta"><b>2001</b> Jaunā Daugava</p>
           </li>
-          <li class="book" style="--c1:#f7f3f3;--c2:#5e1a20;--cink:#5e1a20">
+          <li class="book" style="--c1:#ffffff;--c2:#5e1a20;--cink:#5e1a20">
             <div class="cover"><span class="cover-title">Te debesis, te ciparnīca</span><span class="cover-author">Liāna Langa</span></div>
-            <div class="book-meta"><span class="year">1997</span><span>Daugava · dzeja</span></div>
-            <p>Debijas krājums. Dzejas dienu balva.</p>
+            <p class="book-meta"><b>1997</b> Daugava</p>
           </li>
         </ol>
 
-        <div class="translations">
-          <h3>Tulkojumi</h3>
-          <ul>
-            <li><span class="lang">EN</span><em>Deadly Nightshade</em> — tulk. Margita Gailītis, Toronto, 2015</li>
-            <li><span class="lang">SV</span><em>De obehöriga</em> — tulk. Juris Kronbergs, Upsala, 2016</li>
-            <li><span class="lang">CS</span><em>Sešit antén</em> — tulk. Pavel Štoll, Petr Borkovec, Prāga, 2010</li>
-            <li><span class="lang">LT</span><em>Vienišieji</em> — tulk. Erika Drungytė, Kauņa, 2008</li>
-            <li><span class="lang">RU</span><em>Вещество взгляда</em> — tulk. Milena Makarova, 2012</li>
-          </ul>
-          <p class="muted">Dzejoļi publicēti arī franču, vācu, itāliešu, ungāru, turku, ivrita un citu valodu antoloģijās.</p>
+        <div class="split split--even">
+          <div>
+            <h3 class="sub sub--tight">Balvas</h3>
+            <ul class="rows">
+              <li><b>Dzejas dienu balva</b><span><cite>Te debesis, te ciparnīca</cite>, 1997</span></li>
+              <li><b>Latvijas Literatūras gada balva</b><span><cite>Iepūt taurītē, Skorpion!</cite>, 2002</span></li>
+              <li><b>Dzejas dienu balva</b><span><cite>Antenu burtnīca</cite>, 2006</span></li>
+              <li><b>Dienas Kultūras gada balva</b><span>2011</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub sub--tight">Tulkojumi</h3>
+            <ul class="rows">
+              <li><b>Angliski</b><span><cite>Deadly Nightshade</cite>, Toronto, 2015</span></li>
+              <li><b>Zviedriski</b><span><cite>De obehöriga</cite>, Upsala, 2016</span></li>
+              <li><b>Čehiski</b><span><cite>Sešit antén</cite>, Prāga, 2010</span></li>
+              <li><b>Lietuviski</b><span><cite>Vienišieji</cite>, Kauņa, 2008</span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- OTHER WORK -->
-    <section class="section works" id="darbi">
+    <!-- 4 · RAKSTI · 1 screen -->
+    <section class="section essays" id="raksti">
       <div class="wrap">
-        <header class="section-head">
-          <p class="kicker">03 — Darbi ārpus grāmatām</p>
-          <h2>Skatuve, ekrāns, mūzika</h2>
-        </header>
-        <div class="works-grid">
-          <article class="work">
-            <span class="work-year">2014</span>
-            <h3>Opera <em>Valentīna</em></h3>
-            <p>Libretiste. Komponists Artūrs Maskats, režisors Viesturs Kairišs, Latvijas Nacionālā opera un balets.</p>
-          </article>
-          <article class="work">
-            <span class="work-year">2010</span>
-            <h3>Mūzikls <em>Leo. Pēdējā bohēma</em></h3>
-            <p>Dziesmu tekstu autore Raimonda Paula mūziklam.</p>
-          </article>
-          <article class="work">
-            <span class="work-year">2003–2005</span>
-            <h3><em>Melns uz balta</em></h3>
-            <p>Literatūras raidījuma vadītāja Latvijas Televīzijā.</p>
-          </article>
-          <article class="work">
-            <span class="work-year">2004</span>
-            <h3><em>Tramvajs vārdā Kalpotājs</em></h3>
-            <p>Dokumentālā filma: idejas autore, scenāriste un producente.</p>
-          </article>
+        <div class="head-row">
+          <div>
+            <p class="kicker">Publicistika</p>
+            <h2>Raksti par valodu un kultūru</h2>
+          </div>
+          <a class="btn btn-line" href="https://lianalanga.lv/blogs/">Lasīt visus rakstus</a>
         </div>
+        <ul class="essay-grid">
+          <li><a class="essay" href="https://lianalanga.lv/liana-langa-termins-krievvalodigie-ir-jaiznem-no-sazinas-aprites/">
+            <span class="src">Viedoklis</span><span class="t">Termins “krievvalodīgie” ir jāizņem no saziņas aprites</span><span class="go">Lasīt rakstu</span></a></li>
+          <li><a class="essay" href="https://lianalanga.lv/okupeklim-nebija-nakotnes/">
+            <span class="src">Telos</span><span class="t">Okupeklim nebija nākotnes</span><span class="go">Lasīt rakstu</span></a></li>
+          <li><a class="essay" href="https://lianalanga.lv/liana-langa-krievijas-kars-ukraina-paatrinajis-procesus-sabiedriba-un-daudziem-atveris-acis/">
+            <span class="src">Latvijas Avīze</span><span class="t">Krievijas karš Ukrainā paātrinājis procesus sabiedrībā un daudziem atvēris acis</span><span class="go">Lasīt rakstu</span></a></li>
+          <li><a class="essay" href="https://lianalanga.lv/liana-langa-kapec-esam-bijusi-tik-niki-rusifikacijas-noversana/">
+            <span class="src">Kultūrzīmes</span><span class="t">Kāpēc esam bijuši tik nīki rusifikācijas novēršanā?</span><span class="go">Lasīt rakstu</span></a></li>
+          <li><a class="essay" href="https://lianalanga.lv/valodas-versis-iekapis-muziba-uldis-berzins-17-05-1944-24-03-2021/">
+            <span class="src">Telos</span><span class="t">Valodas vērsis iekāpis mūžībā. Uldis Bērziņš</span><span class="go">Lasīt rakstu</span></a></li>
+          <li><a class="essay" href="https://lianalanga.lv/knuts-skujenieks-05-09-1936-25-07-2022/">
+            <span class="src">Telos</span><span class="t">Knuts Skujenieks, 1936–2022</span><span class="go">Lasīt rakstu</span></a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- PUBLIC LIFE -->
+    <!-- 5 · SABIEDRISKĀ DARBĪBA · 1 screen -->
     <section class="section civic" id="sabiedriba">
-      <div class="wrap civic-grid">
-        <header class="section-head">
-          <p class="kicker kicker--light">04 — Sabiedriskā darbība</p>
-          <h2>Valoda, atmiņa, pilsēta</h2>
-        </header>
-        <div class="civic-body">
-          <p>
-            Kopš 2025. gada esmu Rīgas domes deputāte no Nacionālās apvienības
-            “Visu Latvijai!”–“Tēvzemei un Brīvībai/LNNK”. Galvenās tēmas, par kurām rakstu un
-            runāju, ir latviešu valoda, vēsturiskā atmiņa un Rīgas publiskā telpa.
+      <div class="wrap split">
+        <div>
+          <p class="kicker kicker--light">Sabiedriskā darbība</p>
+          <h2>Rīgas dome un latviešu valoda</h2>
+        </div>
+        <div>
+          <p class="civic-lead">
+            Rīgas domes deputāte no Nacionālās apvienības “Visu Latvijai!”–“Tēvzemei un Brīvībai/LNNK”.
+            Iestājas par latviešu valodas un kultūras saglabāšanu un stiprināšanu.
           </p>
-          <ul class="civic-list">
-            <li>
-              <strong>Rīgas dome</strong>
-              <span>Deputāte, ievēlēta 2025. gada pašvaldību vēlēšanās.</span>
-            </li>
-            <li>
-              <strong>Atkrievisko Latviju</strong>
-              <span>Kopš 2022. gada vadu kampaņu sociālajos tīklos par padomju un impēriskā mantojuma pārvērtēšanu publiskajā telpā.</span>
-            </li>
-            <li>
-              <strong>Publicistika</strong>
-              <span>Viedokļraksti par valsts valodu un saliedētību, tostarp LV portālā.</span>
-            </li>
-            <li>
-              <strong>Nacionālās rakstniecības atbalsta fonds</strong>
-              <span>Valdes priekšsēdētāja.</span>
-            </li>
+          <ul class="rows rows--light">
+            <li><b>Rīgas dome</b><span>Deputāte, ievēlēta 2025. gada pašvaldību vēlēšanās.</span></li>
+            <li><b>Atkrievisko Latviju</b><span>Kampaņa sociālajos tīklos kopš 2022. gada.</span></li>
+            <li><b>Runā latviski!</b><span><a href="https://runalatviski.latvijai.lv/" target="_blank" rel="noopener">runalatviski.latvijai.lv</a></span></li>
+            <li><b>2024</b><span>Kandidāte Eiropas Parlamenta vēlēšanās.</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- VIDEO -->
+    <!-- 6 · VIDEO · 1 screen -->
     <section class="section video" id="video">
       <div class="wrap">
-        <header class="section-head section-head--row">
+        <div class="head-row">
           <div>
-            <p class="kicker">05 — Video</p>
-            <h2>Runāju, lasu, skaidroju</h2>
+            <p class="kicker">Video</p>
+            <h2>Runas Rīgas domē un intervijas</h2>
           </div>
-          <a class="btn btn-line" id="yt-channel" href="#" target="_blank" rel="noopener">YouTube kanāls →</a>
-        </header>
-        <div class="video-grid" id="video-grid"><!-- aizpilda assets/js/main.js --></div>
+          <a class="btn btn-line" href="https://www.youtube.com/@Liana_Langa" target="_blank" rel="noopener">Atvērt YouTube kanālu</a>
+        </div>
+        <div class="video-grid" id="video-grid"><!-- assets/js/main.js --></div>
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- 7 · KONTAKTI · 1 screen · moment: the address set large -->
     <section class="section contact" id="kontakti">
-      <div class="wrap contact-grid">
-        <header class="section-head">
-          <p class="kicker">06 — Kontakti</p>
-          <h2>Rakstiet man</h2>
-        </header>
-        <div class="contact-body">
-          <p>Uzaicinājumi uz lasījumiem, intervijām un sarunām, kā arī jautājumi par Rīgas domes darbu.</p>
-          <a class="contact-mail" id="contact-mail" href="#">e-pasts tiks pievienots</a>
-          <ul class="social" id="social"><!-- aizpilda assets/js/main.js --></ul>
-        </div>
+      <div class="wrap">
+        <p class="kicker">Kontakti</p>
+        <h2>Uzaicinājumi, intervijas un jautājumi</h2>
+        <a class="contact-mail" href="mailto:pasts@lianalanga.lv">pasts@<wbr>lianalanga.lv</a>
+        <ul class="social">
+          <li><a href="https://www.facebook.com/liana.langa" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://x.com/liana_langa" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://www.youtube.com/@Liana_Langa" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.literatura.lv/personas/liana-langa" target="_blank" rel="noopener">literatura.lv</a></li>
+        </ul>
       </div>
     </section>
 
@@ -280,7 +286,10 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© <span id="year">2026</span> Liāna Langa</span>
-      <a href="#top">Uz augšu ↑</a>
+      <span class="footer-links">
+        <a href="https://lianalanga.lv/privatuma-politika/">Privātuma politika</a>
+        <a href="https://lianalanga.lv/lietosanas-noteikumi/">Lietošanas noteikumi</a>
+      </span>
     </div>
   </footer>
 
