@@ -25,4 +25,4 @@ Latvijas Rakstnieku savienība (rakstnieciba.lv), Neputns, LSM / Latvijas Radio 
 
 ## Design
 
-Palette: paper, ink, earth and Latvian carmine (#9E3039). Type: Cormorant Garamond for headings and Manrope for body text, both with full Latvian diacritics. The book covers are drawn in CSS, so you don't need cover images. The woven strip under the hero is a plain geometric belt motif.
+Palette: the Latvian flag's carmine (#9E3039) and white, with a darker carmine (#5E1A20) for depth. The strip under the hero follows the flag's 2:1:2 proportions. Type: Cormorant Garamond for headings and Manrope for body text, both with full Latvian diacritics. The book covers are drawn in CSS, so you don't need cover images.
