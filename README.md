@@ -26,3 +26,11 @@ Her current site lianalanga.lv (contacts, essays, videos, party membership), Lat
 Palette: the Latvian flag's carmine (#9E3039) and white, with a darker carmine (#5E1A20) for depth. The strip under the hero follows the flag's 2:1:2 proportions. Type: Cormorant Garamond for headings and Manrope for body text, both with full Latvian diacritics. The book covers are drawn in CSS, so you don't need cover images.
 
 Built to the design-taste rules: one section per screen, no scroll fade-ins, no captions, real content only, quiet hover motion, a hero entrance once on load.
+
+## Interactive layer (v3)
+
+- **Letter field:** Latvian letters with diacritics drift in the background and react to the cursor (`#bg` canvas).
+- **Particle name:** the hero draws "Liāna Langa" in particles that scatter around the cursor. Visitors can type their own Latvian word, re-form it, and download it as a 1080×1080 PNG to share. A link with `?vards=dzintars` opens with that word already formed.
+- **Spēle "Runā latviski!":** a 10-question word quiz (anglicisms and loanwords to Latvian) with a share button. Questions live in `QUIZ` in `assets/js/main.js`; have Liāna check the answers.
+- **Cursor:** glow and ring, magnetic buttons, tilting book covers with a shine, spotlight cards, decoding headings, count-up facts, flag-coloured scroll progress.
+- **Reduced motion / touch:** everything rests and the cursor effects are off.
