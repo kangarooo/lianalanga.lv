@@ -34,3 +34,7 @@ Built to the design-taste rules: one section per screen, no scroll fade-ins, no 
 - **Spēle "Runā latviski!":** a 10-question word quiz (anglicisms and loanwords to Latvian) with a share button. Questions live in `QUIZ` in `assets/js/main.js`; have Liāna check the answers.
 - **Cursor:** glow and ring, magnetic buttons, tilting book covers with a shine, spotlight cards, decoding headings, count-up facts, flag-coloured scroll progress.
 - **Reduced motion / touch:** everything rests and the cursor effects are off.
+
+## Light / dark mode
+
+The button in the header switches between the dark and light themes. The first visit follows the system setting, and the visitor's choice is saved in `localStorage`. The colours are CSS variables under `:root[data-theme="light"]` in `style.css`, and both background canvases follow the active theme.

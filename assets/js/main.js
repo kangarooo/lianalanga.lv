@@ -33,6 +33,32 @@ const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (s) => s[(Math.random() * s.length) | 0];
 
+/* ---------- theme (light / dark) ---------- */
+const FG = { rgb: "246,238,238" };
+const readTheme = () => {
+  FG.rgb = getComputedStyle(document.documentElement).getPropertyValue("--fg-rgb").trim() || "246,238,238";
+  FG.light = document.documentElement.dataset.theme === "light";
+};
+readTheme();
+(() => {
+  const btn = document.getElementById("theme-toggle"), meta = document.querySelector('meta[name="theme-color"]');
+  const sync = () => {
+    const light = document.documentElement.dataset.theme === "light";
+    btn.setAttribute("aria-pressed", String(light));
+    btn.setAttribute("aria-label", light ? "Ieslēgt tumšo režīmu" : "Ieslēgt gaišo režīmu");
+    meta.setAttribute("content", light ? "#fbf8f8" : "#0d0507");
+    readTheme();
+  };
+  sync();
+  btn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (_) {}
+    sync();
+    window.dispatchEvent(new Event("themechange"));
+  });
+})();
+
 /* ---------- pointer ---------- */
 const P = { x: innerWidth / 2, y: innerHeight * 0.4, sx: innerWidth / 2, sy: innerHeight * 0.4, active: false };
 addEventListener("pointermove", (e) => { P.x = e.clientX; P.y = e.clientY; P.active = true; }, { passive: true });
@@ -74,20 +100,20 @@ document.addEventListener("pointerleave", () => { P.active = false; });
       }
       if (P.active) {
         const d = Math.hypot(a.x - mx, a.y - my);
-        if (d < 220) { ctx.strokeStyle = `rgba(255,255,255,${(1 - d / 220) * .22})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke(); }
+        if (d < 220) { ctx.strokeStyle = `rgba(${FG.rgb},${(1 - d / 220) * .22})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke(); }
       }
     }
     for (const p of items) {
       const near = P.active ? Math.max(0, 1 - Math.hypot(p.x - mx, p.y - my) / 220) : 0;
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
-      ctx.fillStyle = near > .05 ? `rgba(255,255,255,${p.a + near * .6})` : `rgba(246,238,238,${p.a})`;
+      ctx.fillStyle = `rgba(${FG.rgb},${Math.min(1, p.a * (FG.light ? 1.3 : 1) + near * .6)})`;
       ctx.font = `italic ${p.s + near * 10}px "Cormorant Garamond", serif`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(p.ch, 0, 0); ctx.restore();
     }
   };
   let raf;
   const loop = () => { draw(); raf = requestAnimationFrame(loop); };
-  if (reduce) { draw(); addEventListener("resize", draw); } else loop();
+  if (reduce) { draw(); addEventListener("resize", draw); addEventListener("themechange", draw); } else loop();
   document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(raf); else if (!reduce) loop(); });
 })();
 
@@ -151,7 +177,7 @@ const hero = (() => {
       p.vx = (p.vx + fx) * 0.78; p.vy = (p.vy + fy) * 0.78;
       p.x += p.vx; p.y += p.vy;
       const speed = Math.min(1, Math.hypot(p.vx, p.vy) / 6);
-      ctx.fillStyle = p.red || speed > .35 ? `rgba(212,65,78,${.85})` : `rgba(255,255,255,${.92 - speed * .3})`;
+      ctx.fillStyle = p.red || speed > .35 ? `rgba(${FG.light ? "168,50,60" : "212,65,78"},.9)` : `rgba(${FG.light ? "22,22,22" : "255,255,255"},${.92 - speed * .3})`;
       ctx.fillRect(p.x, p.y, p.sz, p.sz);
     }
   };
@@ -167,6 +193,7 @@ const hero = (() => {
   (document.fonts ? document.fonts.load('italic 500 100px "Cormorant Garamond"').catch(() => {}) : Promise.resolve()).then(start);
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (reduce) tick(); }, 150); });
 
+  addEventListener("themechange", () => { if (reduce) tick(); });
   const setWord = (w) => { word = w; build(); if (reduce) { parts.forEach((p) => { p.x = p.tx; p.y = p.ty; }); tick(); } };
   return { setWord, sample, get word() { return word; } };
 })();
