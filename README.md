@@ -1,40 +1,33 @@
-# lianalanga.lv
+# lianalanga.lv — WordPress theme
 
-Static front page for Liāna Langa, a poet, publicist and Riga City Council deputy. It is plain HTML, CSS and JS with no build step, so it can be hosted on GitHub Pages, Cloudflare Pages, Hostinger or any static host.
+A WordPress theme for Liāna Langa's site, with Elementor widgets. The static HTML version of the site is on the **`html`** branch.
+
+## Installing
+
+1. Download `liana-langa.zip` from the latest release, or build it with `zip -r liana-langa.zip . -x '.git/*'` from a folder named `liana-langa`.
+2. WordPress → Appearance → Themes → Add New → Upload Theme → Activate.
+3. Appearance → **Liāna Langa** → "Izveidot sākumlapu". This creates the front page with all 8 sections and sets it as the home page.
+4. Edit the page with Elementor. The widgets are in the **Liāna Langa** category.
+5. Appearance → Customize → "Liāna Langa: kontakti": email, social links and portrait.
+
+The theme also works without Elementor: the front page shows every section with its default content.
+
+## Structure
 
 ```
-index.html            front page (Latvian)
-assets/css/style.css  design
-assets/js/main.js     video list + behaviour
-assets/img/           favicon; add portrets.jpg here
+style.css, functions.php            theme header, setup, asset loading
+header.php, footer.php              header (menu, light/dark toggle), footer; Elementor Theme Builder locations
+front-page.php, page.php, single.php, index.php, 404.php, searchform.php, comments.php
+inc/defaults.php                    all default content (texts, books, quiz, videos)
+inc/sections.php                    section renderers (shared by the widgets and the non-Elementor front page)
+inc/elementor.php                   8 Elementor widgets
+inc/customizer.php                  contacts and portrait
+inc/setup.php                       Appearance → Liāna Langa: one-click front page
+elementor/sakumlapa.json            the same front page as an importable Elementor template
+assets/css/theme.css, wp.css        design; WordPress and Elementor additions
+assets/js/theme.js                  effects; also re-initialises in the Elementor editor
 ```
 
-## To fill in
+## Portrait
 
-1. **Portrait**: copy her photo into `assets/img/portrets.jpg` (4:5). The current WordPress site has it at `/wp-content/uploads/2026/02/liana.avif`. Until it exists, a Latvian-flag "LL" monogram shows in its place.
-2. **Videos**: the `VIDEOS` list at the top of `assets/js/main.js` (YouTube ID + title). It currently holds six videos from her channel @Liana_Langa.
-3. **Links into the old WordPress site**: the essay cards, "Lasīt visus rakstus" and the footer legal pages link to `lianalanga.lv/...` pages on the current WordPress site. If this static page replaces WordPress at the root domain, either keep WordPress running for those pages or move the articles too.
-
-Contact details (pasts@lianalanga.lv, Facebook, X, YouTube) are taken from her current site.
-
-## Sources for the facts
-
-Her current site lianalanga.lv (contacts, essays, videos, party membership), Latvijas Rakstnieku savienība (rakstnieciba.lv), Neputns, LSM / Latvijas Radio "Kultūras rondo", Diena (2018 interview), LV portāls, puaro.lv.
-
-## Design
-
-Palette: the Latvian flag's carmine (#9E3039) and white, with a darker carmine (#5E1A20) for depth. The strip under the hero follows the flag's 2:1:2 proportions. Type: Cormorant Garamond for headings and Manrope for body text, both with full Latvian diacritics. The book covers are drawn in CSS, so you don't need cover images.
-
-Built to the design-taste rules: one section per screen, no scroll fade-ins, no captions, real content only, quiet hover motion, a hero entrance once on load.
-
-## Interactive layer (v3)
-
-- **Letter field:** Latvian letters with diacritics drift in the background and react to the cursor (`#bg` canvas).
-- **Particle name:** the hero draws "Liāna Langa" in particles that scatter around the cursor. Visitors can type their own Latvian word, re-form it, and download it as a 1080×1080 PNG to share. A link with `?vards=dzintars` opens with that word already formed.
-- **Spēle "Runā latviski!":** a 10-question word quiz (anglicisms and loanwords to Latvian) with a share button. Questions live in `QUIZ` in `assets/js/main.js`; have Liāna check the answers.
-- **Cursor:** glow and ring, magnetic buttons, tilting book covers with a shine, spotlight cards, decoding headings, count-up facts, flag-coloured scroll progress.
-- **Reduced motion / touch:** everything rests and the cursor effects are off.
-
-## Light / dark mode
-
-The button in the header switches between the dark and light themes. The first visit follows the system setting, and the visitor's choice is saved in `localStorage`. The colours are CSS variables under `:root[data-theme="light"]` in `style.css`, and both background canvases follow the active theme.
+Without a photo, the Latvian flag is shown. With a photo, the flag stays visible as a frame around it. The "Karoga rāmja platums" slider in the header widget sets the frame width (8 px by default).

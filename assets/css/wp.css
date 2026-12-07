@@ -1,0 +1,86 @@
+/* WordPress + Elementor additions for the Liāna Langa theme */
+
+.screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.screen-reader-text:focus { position: static; width: auto; height: auto; clip: auto; }
+.admin-bar .site-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .site-header { top: 46px; } }
+.custom-logo-link img { max-height: 44px; width: auto; }
+.wrap--narrow { max-width: 860px; }
+
+/* ---------- Pages and posts ---------- */
+.entry-wrap { position: relative; z-index: 2; padding: 88px 0 140px; }
+.entry-head { margin-bottom: 40px; }
+.entry-title, .archive-title { font-size: clamp(40px, 5.6vw, 72px); letter-spacing: -.015em; line-height: 1.05; }
+.entry-media { margin: 0 0 48px; border: 1px solid var(--line); }
+.entry-media img { width: 100%; height: auto; }
+.entry { font-size: 19px; line-height: 1.8; color: var(--ink); }
+.entry > * { margin: 0 0 1.25em; }
+.entry h2 { font-size: 40px; margin: 1.6em 0 .6em; }
+.entry h3 { font-size: 30px; margin: 1.4em 0 .5em; }
+.entry h4 { font: 600 15px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--carmine-hi); }
+.entry a { color: var(--strong); text-decoration: underline; text-decoration-color: var(--carmine-hi); text-underline-offset: 3px; }
+.entry a:hover { color: var(--carmine-hi); }
+.entry blockquote { margin: 2em 0; padding: 4px 0 4px 28px; border-left: 2px solid var(--carmine-hi); font: italic 400 28px/1.4 var(--serif); }
+.entry blockquote cite { display: block; margin-top: 10px; font: 400 13px var(--mono); font-style: normal; color: var(--ink-2); }
+.entry img { height: auto; }
+.entry figure { margin: 2em 0; }
+.entry figcaption, .wp-caption-text { font: 400 13px var(--mono); color: var(--ink-2); margin-top: 8px; }
+.entry ul, .entry ol { padding-left: 1.3em; }
+.entry ul { list-style: square; }
+.entry ol { list-style: decimal; }
+.entry li { margin: .35em 0; }
+.entry li::marker { color: var(--carmine-hi); }
+.entry hr { border: 0; height: 1px; background: var(--line-2); margin: 3em 0; }
+.entry code, .entry pre { font-family: var(--mono); font-size: .85em; background: var(--surface); border: 1px solid var(--line); }
+.entry code { padding: 2px 6px; }
+.entry pre { padding: 18px; overflow-x: auto; }
+.entry table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.entry th, .entry td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.entry .alignwide { margin-left: -80px; margin-right: -80px; max-width: none; }
+.entry .alignfull { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); max-width: 100vw; }
+.entry .wp-block-embed iframe, .entry iframe { max-width: 100%; }
+.entry-nav { display: flex; justify-content: space-between; gap: 24px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); font: 500 13px var(--mono); }
+.entry-nav a { text-decoration: none; color: var(--ink-2); }
+.entry-nav a:hover { color: var(--strong); }
+.lead-muted { font: 400 22px/1.5 var(--serif); color: var(--ink-2); margin: 24px 0 32px; }
+
+/* Archive */
+.ll-archive { min-height: auto; padding-top: 88px; }
+.pagination { margin-top: 56px; }
+.pagination .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.pagination .page-numbers { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 12px; border: 1px solid var(--line-2); text-decoration: none; font: 500 13px var(--mono); }
+.pagination .page-numbers.current, .pagination a.page-numbers:hover { background: var(--carmine); border-color: var(--carmine); color: #fff; }
+
+/* Search */
+.search-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.search-form input[type="search"] { min-height: 50px; min-width: 240px; flex: 1; padding: 0 16px; font: 500 16px var(--sans); color: var(--strong); background: var(--surface); border: 1px solid var(--line-2); outline: none; }
+.search-form input[type="search"]:focus { border-color: var(--carmine-hi); }
+
+/* Comments */
+.comments { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
+.comment-list { padding: 0; }
+.comment-list .comment { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.comment-list .children { padding-left: 28px; }
+.comment-meta { font: 400 12px var(--mono); color: var(--ink-2); }
+.comment-form label { display: block; font: 500 12px var(--mono); color: var(--ink-2); margin-bottom: 6px; }
+.comment-form input[type="text"], .comment-form input[type="email"], .comment-form input[type="url"], .comment-form textarea {
+	width: 100%; padding: 12px 14px; font: 400 16px var(--sans); color: var(--strong); background: var(--surface); border: 1px solid var(--line-2);
+}
+
+/* ---------- Elementor ---------- */
+/* Containers that hold LL widgets: edge to edge, no gaps. */
+.e-con:has(> .elementor-widget[data-widget_type^="ll-"]) {
+	--padding-top: 0px; --padding-right: 0px; --padding-bottom: 0px; --padding-left: 0px;
+	--gap: 0px; --row-gap: 0px; --column-gap: 0px; --content-width: 100%; --width: 100%;
+}
+.elementor-widget[data-widget_type^="ll-"] { width: 100%; }
+.elementor-widget[data-widget_type^="ll-"] > .elementor-widget-container { width: 100%; }
+/* Keep the theme’s type and colour inside Elementor’s kit defaults. */
+.elementor-widget[data-widget_type^="ll-"] h1, .elementor-widget[data-widget_type^="ll-"] h2, .elementor-widget[data-widget_type^="ll-"] h3 { font-family: var(--serif); color: inherit; }
+/* Ordinary Elementor widgets on theme pages pick up the theme colours. */
+.elementor-page .elementor-widget-heading .elementor-heading-title { font-family: var(--serif); }
+.elementor-page .elementor-widget-text-editor { color: var(--ink-2); }
+/* In the editor, show effects but keep the cursor usable. */
+.elementor-editor-active .cursor, .elementor-editor-active .glow { display: none; }
+.elementor-editor-active .hero .eyebrow, .elementor-editor-active .hero .hero-lead, .elementor-editor-active .hero .word-form,
+.elementor-editor-active .hero .portrait, .elementor-editor-active .hero .facts { opacity: 1; transform: none; animation: none; }
