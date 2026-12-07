@@ -156,16 +156,10 @@ html, body { transition: background-color .4s; }
 .word-row input:focus { border-color: var(--carmine-hi); background: rgba(212,65,78,.06); }
 
 .portrait { perspective: 900px; }
-.portrait-frame { position: relative; aspect-ratio: 4 / 5; max-height: calc(100svh - var(--header) - 220px); margin-left: auto; overflow: hidden; background: var(--carmine);
+.portrait-frame { position: relative; aspect-ratio: 4 / 5; max-height: calc(100svh - var(--header) - 220px); margin-left: auto; overflow: hidden; padding: var(--flag-edge, 8px); background: linear-gradient(to bottom, var(--carmine) 0 40%, #fff 40% 60%, var(--carmine) 60% 100%);
   border: 1px solid var(--line-2); box-shadow: 0 40px 120px -40px rgba(212,65,78,.55); transform-style: preserve-3d; }
-.portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
-.portrait-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; gap: .04em;
-  font: italic 400 clamp(100px, 12vw, 180px)/1 var(--serif); color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,.25);
-  background: linear-gradient(to bottom, var(--carmine) 0 40%, #fff 40% 60%, var(--carmine) 60% 100%); }
-.portrait-fallback span:last-child { transform: translateY(.18em); }
+.portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .portrait.no-photo img { display: none; }
-.portrait.no-photo .portrait-fallback { display: flex; }
-
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin-top: 28px; }
 .facts li { padding: 20px 20px 24px; display: flex; align-items: baseline; gap: 14px; border-left: 1px solid var(--line); }
 .facts li:first-child { border-left: 0; padding-left: 0; }
