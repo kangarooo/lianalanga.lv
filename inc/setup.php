@@ -87,8 +87,14 @@ function ll_setup_page() {
 			<p><label><input type="checkbox" name="set_front" value="1" checked> Iestatīt kā vietnes sākumlapu (Iestatījumi → Lasīšana)</label></p>
 			<p><button class="button button-primary">Izveidot sākumlapu</button></p>
 		</form>
-		<h2>Kontakti un portrets</h2>
-		<p><a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[section]=ll_contacts' ) ); ?>">Izskats → Pielāgot → Liāna Langa: kontakti</a></p>
+		<h2>Portrets uz karoga</h2>
+		<p>Foto tiek rādīts virs Latvijas karoga, karogs paliek redzams kā rāmis ap to. Izvēlies attēlu vienā no divām vietām:</p>
+		<ol>
+			<li><strong>Elementor:</strong> sākumlapā noklikšķini uz galvenes logrīka “LL · Galvene ar daļiņu vārdu” → lauks <em>Portrets (4:5)</em> → izvēlies no Multivides bibliotēkas. Tur ir arī slīdnis karoga rāmja platumam.</li>
+			<li><strong>Bez Elementor:</strong> <a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[control]=ll_portrait' ) ); ?>">Izskats → Pielāgot → Liāna Langa: portrets un kontakti → Portrets</a>.</li>
+		</ol>
+		<h2>Kontakti</h2>
+		<p><a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[section]=ll_contacts' ) ); ?>">Izskats → Pielāgot → Liāna Langa: portrets un kontakti</a></p>
 		<h2>Izvēlne</h2>
 		<p>Ja izvēlne nav piešķirta, galvenē rāda saites uz sadaļām: <code>#par</code>, <code>#gramatas</code>, <code>#raksti</code>, <code>#spele</code>, <code>#video</code>. Pievieno tās kā pielāgotas saites izvēlnē “Galvenā izvēlne”, lai mainītu.</p>
 	</div>

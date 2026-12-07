@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 add_action( 'customize_register', function ( $wp ) {
-	$wp->add_section( 'll_contacts', array( 'title' => 'Liāna Langa: kontakti', 'priority' => 30 ) );
+	$wp->add_section( 'll_contacts', array( 'title' => 'Liāna Langa: portrets un kontakti', 'priority' => 30 ) );
 	$fields = array(
 		'll_email'    => array( 'E-pasts', 'pasts@lianalanga.lv', 'sanitize_email' ),
 		'll_facebook' => array( 'Facebook saite', 'https://www.facebook.com/liana.langa', 'esc_url_raw' ),
@@ -15,5 +15,5 @@ add_action( 'customize_register', function ( $wp ) {
 		$wp->add_control( $id, array( 'label' => $f[0], 'section' => 'll_contacts', 'type' => 'text' ) );
 	}
 	$wp->add_setting( 'll_portrait', array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
-	$wp->add_control( new WP_Customize_Image_Control( $wp, 'll_portrait', array( 'label' => 'Portrets (4:5), ja galvenē nav izvēlēts cits', 'section' => 'll_contacts' ) ) );
+	$wp->add_control( new WP_Customize_Image_Control( $wp, 'll_portrait', array( 'label' => 'Portrets uz karoga (4:5). Izmanto, ja Elementor galvenē nav izvēlēts cits.', 'section' => 'll_contacts' ) ) );
 } );

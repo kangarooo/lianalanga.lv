@@ -12,7 +12,7 @@ Interaktīva WordPress tēma vietnei lianalanga.lv. Katra sākumlapas sadaļa ir
 1. Izskats → Tēmas → Pievienot jaunu → Augšupielādēt tēmu → liana-langa.zip → Aktivizēt.
 2. Izskats → Liāna Langa → "Izveidot sākumlapu". Lapa "Sākums" tiek izveidota ar visām 8 sadaļām un iestatīta kā sākumlapa.
 3. Rediģē ar Elementor: kreisajā panelī kategorija "Liāna Langa".
-4. Izskats → Pielāgot → "Liāna Langa: kontakti": e-pasts, Facebook, X, YouTube un portrets.
+4. Izskats → Pielāgot → "Liāna Langa: portrets un kontakti": e-pasts, Facebook, X, YouTube un portrets.
 
 Alternatīva: Elementor → Templates → Import → elementor/sakumlapa.json.
 

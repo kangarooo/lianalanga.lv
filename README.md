@@ -8,7 +8,7 @@ A WordPress theme for Liāna Langa's site, with Elementor widgets. The static HT
 2. WordPress → Appearance → Themes → Add New → Upload Theme → Activate.
 3. Appearance → **Liāna Langa** → "Izveidot sākumlapu". This creates the front page with all 8 sections and sets it as the home page.
 4. Edit the page with Elementor. The widgets are in the **Liāna Langa** category.
-5. Appearance → Customize → "Liāna Langa: kontakti": email, social links and portrait.
+5. Appearance → Customize → "Liāna Langa: portrets un kontakti": portrait photo, email and social links.
 
 The theme also works without Elementor: the front page shows every section with its default content.
 
