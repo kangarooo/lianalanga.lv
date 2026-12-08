@@ -82,10 +82,11 @@ function ll_render_hero( $s = array() ) {
 				<form class="word-form" autocomplete="off">
 					<label for="<?php echo esc_attr( $fid ); ?>" class="word-label"><?php echo esc_html( $a['form_label'] ); ?></label>
 					<div class="word-row">
-						<input id="<?php echo esc_attr( $fid ); ?>" class="word-input" maxlength="14" placeholder="<?php echo esc_attr( $a['placeholder'] ); ?>" spellcheck="false">
+						<textarea id="<?php echo esc_attr( $fid ); ?>" class="word-input" rows="1" maxlength="60" placeholder="<?php echo esc_attr( $a['placeholder'] ); ?>" spellcheck="false" aria-describedby="<?php echo esc_attr( $fid ); ?>-hint"></textarea>
 						<button class="btn btn-solid" type="submit" data-magnet><?php echo esc_html( $a['btn_make'] ); ?></button>
 						<button class="btn btn-line word-save" type="button" data-magnet><?php echo esc_html( $a['btn_save'] ); ?></button>
 					</div>
+					<?php if ( ! empty( $a['hint'] ) ) : ?><p class="word-hint" id="<?php echo esc_attr( $fid ); ?>-hint"><?php echo esc_html( $a['hint'] ); ?></p><?php endif; ?>
 				</form>
 				<?php endif; ?>
 			</div>

@@ -147,13 +147,15 @@ html, body { transition: background-color .4s; }
 .hero-lead { font: 400 22px/1.5 var(--serif); max-width: 38ch; margin: 0 0 28px; color: var(--ink-2); }
 .word-form { max-width: 640px; }
 .word-label { display: block; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 12px; }
-.word-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.word-row input {
+.word-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+.word-row textarea { resize: none; overflow: hidden; line-height: 1.4; padding-top: 12px; padding-bottom: 12px; display: block; }
+.word-hint { margin: 10px 0 0; font: 400 11px/1.4 var(--mono); letter-spacing: .04em; color: rgba(var(--fg-rgb),.5); }
+.word-row input, .word-row textarea {
   flex: 1 1 200px; min-height: 50px; padding: 0 18px; font: 500 18px var(--sans); color: var(--strong);
   background: rgba(var(--fg-rgb),.04); border: 1px solid var(--line-2); outline: none; transition: border-color .2s, background .2s;
 }
-.word-row input::placeholder { color: rgba(var(--fg-rgb),.35); }
-.word-row input:focus { border-color: var(--carmine-hi); background: rgba(212,65,78,.06); }
+.word-row input::placeholder, .word-row textarea::placeholder { color: rgba(var(--fg-rgb),.35); }
+.word-row input:focus, .word-row textarea:focus { border-color: var(--carmine-hi); background: rgba(212,65,78,.06); }
 
 .portrait { perspective: 900px; }
 .portrait-frame { position: relative; aspect-ratio: 4 / 5; max-height: calc(100svh - var(--header) - 220px); margin-left: auto; overflow: hidden; padding: var(--flag-edge, 8px); background: linear-gradient(to bottom, var(--carmine) 0 40%, #fff 40% 60%, var(--carmine) 60% 100%);

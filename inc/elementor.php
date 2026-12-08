@@ -90,6 +90,7 @@ class LL_Widget_Hero extends LL_Widget_Base {
 		$this->field( 'show_form', 'Rādīt “ieraksti vārdu” formu', CM::SWITCHER, array( 'return_value' => 'yes' ) );
 		$this->field( 'form_label', 'Formas virsraksts' );
 		$this->field( 'placeholder', 'Vietturis' );
+		$this->field( 'hint', 'Padoms zem lauka' );
 		$this->field( 'btn_make', 'Pogas teksts' );
 		$this->field( 'btn_save', 'Lejupielādes pogas teksts' );
 		$this->close();
