@@ -11,7 +11,7 @@ assets/img/           favicon; add portrets.jpg here
 
 ## To fill in
 
-1. **Portrait**: copy her photo into `assets/img/portrets.jpg` (4:5). The current WordPress site has it at `/wp-content/uploads/2026/02/liana.avif`. Until it exists, a Latvian-flag "LL" monogram shows in its place.
+1. **Portrait**: copy her photo into `assets/img/liana_langa.jpg` (4:5). The current WordPress site has it at `/wp-content/uploads/2026/02/liana.avif`. Until it exists, a Latvian-flag "LL" monogram shows in its place.
 2. **Videos**: the `VIDEOS` list at the top of `assets/js/main.js` (YouTube ID + title). It currently holds six videos from her channel @Liana_Langa.
 3. **Links into the old WordPress site**: the essay cards, "Lasīt visus rakstus" and the footer legal pages link to `lianalanga.lv/...` pages on the current WordPress site. If this static page replaces WordPress at the root domain, either keep WordPress running for those pages or move the articles too.
 
