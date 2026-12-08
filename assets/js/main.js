@@ -117,6 +117,21 @@ document.addEventListener("pointerleave", () => { P.active = false; });
   document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(raf); else if (!reduce) loop(); });
 })();
 
+/* Wrap text for drawing: keep the visitor's own line breaks, wrap long lines by words (~16 chars), max 5 lines. */
+const layoutText = (text, max = 16) => {
+  const out = [];
+  for (const line of text.split("\n")) {
+    let cur = "";
+    for (const w of line.split(" ")) {
+      if (!cur) cur = w;
+      else if ((cur + " " + w).length <= max) cur += " " + w;
+      else { out.push(cur); cur = w; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out.slice(0, 5).join("\n");
+};
+
 /* ---------- 2 · particle name in the hero ---------- */
 const hero = (() => {
   const sec = document.querySelector(".hero");
@@ -126,7 +141,7 @@ const hero = (() => {
   const ctx = c.getContext("2d");
   let W, H, parts = [], word = "Liāna\nLanga", box;
 
-  const sample = (text, bw, bh, step) => {
+  const sample = (text, bw, bh, step, indent = false) => {
     const off = document.createElement("canvas"); off.width = bw; off.height = bh;
     const o = off.getContext("2d");
     const lines = text.split("\n");
@@ -138,7 +153,7 @@ const hero = (() => {
     o.font = font(size); o.fillStyle = "#fff"; o.textBaseline = "alphabetic";
     const lh = size * 0.9;
     const total = lh * lines.length;
-    lines.forEach((l, i) => o.fillText(l, i === 1 && lines.length === 2 ? size * 0.42 : 0, (bh - total) / 2 + lh * (i + 0.82)));
+    lines.forEach((l, i) => o.fillText(l, indent && i === 1 ? size * 0.42 : 0, (bh - total) / 2 + lh * (i + 0.82)));
     const d = o.getImageData(0, 0, bw, bh).data, pts = [];
     for (let y = 0; y < bh; y += step) for (let x = 0; x < bw; x += step) if (d[(y * bw + x) * 4 + 3] > 140) pts.push([x, y]);
     return pts;
@@ -152,7 +167,7 @@ const hero = (() => {
     const bw = Math.round(Math.min(s.width * (isName ? 1.05 : 1), W - 40)), bh = Math.round(s.height);
     box = { x: s.left - r.left, y: s.top - r.top };
     const step = W < 700 ? 3 : 4;
-    const pts = sample(word, bw, bh, step);
+    const pts = sample(isName ? word : layoutText(word), bw, bh, step, isName);
     const old = parts;
     parts = pts.map(([x, y], i) => {
       const prev = old[i];
@@ -202,10 +217,22 @@ const hero = (() => {
 (() => {
   const form = document.getElementById("word-form"), input = document.getElementById("word"), save = document.getElementById("word-save");
   if (!form) return;
-  const clean = (s) => s.replace(/[^\p{L}\p{N} \-]/gu, "").trim().slice(0, 14);
+  const clean = (s) => s.replace(/\r/g, "").split("\n")
+    .map((l) => l.replace(/[^\p{L}\p{N} \-.,!?'’"“”„]/gu, "").replace(/\s+/g, " ").trim())
+    .filter(Boolean).slice(0, 4).join("\n").slice(0, 60);
+  const grow = () => { input.style.height = "auto"; input.style.height = Math.max(50, input.scrollHeight + 2) + "px"; };
+  input.addEventListener("input", grow);
+  input.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.isComposing) return;
+    e.preventDefault();
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+      if (input.value.split("\n").length >= 4) return;
+      input.setRangeText("\n", input.selectionStart, input.selectionEnd, "end"); grow();
+    } else form.requestSubmit();
+  });
   const params = new URLSearchParams(location.search);
   const initial = clean(params.get("vards") || "");
-  if (initial) { input.value = initial; setTimeout(() => hero.setWord(initial), 900); }
+  if (initial) { input.value = initial; grow(); setTimeout(() => hero.setWord(initial), 900); }
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -222,9 +249,10 @@ const hero = (() => {
     const grd = g.createRadialGradient(S * .7, S * .25, 0, S * .7, S * .25, S * .9);
     grd.addColorStop(0, "#3a0f15"); grd.addColorStop(1, "#0d0507");
     g.fillStyle = grd; g.fillRect(0, 0, S, S);
-    const text = w.includes(" ") && w.length > 8 ? w.replace(" ", "\n") : w;
-    const pts = hero.sample(text, 920, text.includes("\n") ? 520 : 360, 6);
-    const oy = text.includes("\n") ? 230 : 320;
+    const text = layoutText(w), n = text.split("\n").length;
+    const bh = Math.min(760, 200 * n + 40);
+    const pts = hero.sample(text, 920, bh, 6);
+    const oy = Math.round((S - bh) / 2) - 10;
     pts.forEach(([x, y]) => { g.fillStyle = Math.random() < .16 ? "#d4414e" : "#ffffff"; g.fillRect(80 + x, oy + y, 3.4, 3.4); });
     g.fillStyle = "#9e3039"; g.fillRect(0, S - 70, S, 28); g.fillRect(0, S - 28, S, 28);
     g.fillStyle = "#fff"; g.fillRect(0, S - 42, S, 14);
@@ -234,7 +262,7 @@ const hero = (() => {
     g.fillText("lianalanga.lv · Runā latviski!", 80, S - 110);
     cv.toBlob((b) => {
       const a = document.createElement("a"); a.href = URL.createObjectURL(b);
-      a.download = "vards-" + w.toLowerCase().replace(/\s+/g, "-") + ".png"; a.click();
+      a.download = "vards-" + w.toLowerCase().replace(/\s+/g, "-").slice(0, 40) + ".png"; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     }, "image/png");
   });

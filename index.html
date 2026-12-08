@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612071747">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612081810">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -87,12 +87,13 @@
             eseju grāmata. Rīgas domes deputāte, kas iestājas par latviešu valodu publiskajā telpā.
           </p>
           <form class="word-form" id="word-form" autocomplete="off">
-            <label for="word" class="word-label">Ieraksti savu mīļāko latviešu vārdu</label>
+            <label for="word" class="word-label">Ieraksti savu mīļāko latviešu vārdu vai vārdus</label>
             <div class="word-row">
-              <input id="word" name="word" maxlength="14" placeholder="piemēram, dzintars" spellcheck="false">
+              <textarea id="word" name="word" rows="1" maxlength="60" placeholder="piemēram, dzintars" spellcheck="false" aria-describedby="word-hint"></textarea>
               <button class="btn btn-solid" type="submit" data-magnet>Uzburt vārdu</button>
               <button class="btn btn-line" type="button" id="word-save" data-magnet>Lejupielādēt attēlu</button>
             </div>
+            <p class="word-hint" id="word-hint">Enter — uzburt · Ctrl+Enter — jauna rinda · līdz 4 rindām</p>
           </form>
         </div>
         <div class="portrait" data-tilt>
@@ -331,6 +332,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612071747" defer></script>
+  <script src="assets/js/main.js?v=202612081810" defer></script>
 </body>
 </html>
