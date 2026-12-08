@@ -74,22 +74,29 @@ document.addEventListener("pointerleave", () => { P.active = false; });
     c.width = W * DPR; c.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     const n = Math.round(Math.min(90, (W * H) / 16000));
     items = Array.from({ length: n }, () => ({
-      x: rand(0, W), y: rand(0, H), vx: rand(-.15, .15), vy: rand(-.12, .12),
+      bx: rand(0, W), by: rand(0, H), ox: 0, oy: 0, x: 0, y: 0, vx: rand(-.15, .15), vy: rand(-.12, .12),
       ch: Math.random() < .55 ? pick(LV_MARKED) : pick(LV), s: rand(12, 26), a: rand(.08, .22), r: rand(-.4, .4),
     }));
   };
   resize(); addEventListener("resize", resize);
   const draw = () => {
     ctx.clearRect(0, 0, W, H);
-    const mx = P.sx, my = P.sy, R = 170;
+    const mx = P.sx, my = P.sy, R = 300;
     for (const p of items) {
-      if (!reduce) { p.x += p.vx; p.y += p.vy; }
-      if (P.active) {
-        const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
-        if (d < R && d > 0.1) { const f = (1 - d / R) * 1.4; p.x += (dx / d) * f; p.y += (dy / d) * f; }
+      if (!reduce) { p.bx += p.vx; p.by += p.vy; }
+      if (p.bx < -30) p.bx = W + 30; if (p.bx > W + 30) p.bx = -30;
+      if (p.by < -30) p.by = H + 30; if (p.by > H + 30) p.by = -30;
+      /* near the cursor: drawn towards it (stopping ~60px away), with a slight swirl; eases back when it leaves */
+      let tx = 0, ty = 0;
+      if (P.active && !reduce) {
+        const dx = mx - p.bx, dy = my - p.by, d = Math.hypot(dx, dy);
+        if (d < R && d > 0.1) {
+          const k = 1 - d / R, keep = 58 + 40 * (1 - k), pull = Math.max(0, d - keep) * (0.35 + 0.55 * k), swirl = 16 * k;
+          tx = (dx / d) * pull - (dy / d) * swirl; ty = (dy / d) * pull + (dx / d) * swirl;
+        }
       }
-      if (p.x < -30) p.x = W + 30; if (p.x > W + 30) p.x = -30;
-      if (p.y < -30) p.y = H + 30; if (p.y > H + 30) p.y = -30;
+      p.ox += (tx - p.ox) * 0.07; p.oy += (ty - p.oy) * 0.07;
+      p.x = p.bx + p.ox; p.y = p.by + p.oy;
     }
     ctx.lineWidth = 1;
     for (let i = 0; i < items.length; i++) {
@@ -100,14 +107,15 @@ document.addEventListener("pointerleave", () => { P.active = false; });
       }
       if (P.active) {
         const d = Math.hypot(a.x - mx, a.y - my);
-        if (d < 220) { ctx.strokeStyle = `rgba(${FG.rgb},${(1 - d / 220) * .22})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke(); }
+        if (d < 240) { ctx.strokeStyle = `rgba(${FG.rgb},${(1 - d / 240) * .3})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke(); }
       }
     }
     for (const p of items) {
-      const near = P.active ? Math.max(0, 1 - Math.hypot(p.x - mx, p.y - my) / 220) : 0;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
-      ctx.fillStyle = `rgba(${FG.rgb},${Math.min(1, p.a * (FG.light ? 1.3 : 1) + near * .6)})`;
-      ctx.font = `italic ${p.s + near * 10}px "Cormorant Garamond", serif`;
+      const near = P.active ? Math.max(0, 1 - Math.hypot(p.x - mx, p.y - my) / 260) : 0;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r * (1 - near));
+      const al = Math.min(1, p.a * (FG.light ? 1.3 : 1) + near * .8);
+      ctx.fillStyle = near > .6 ? `rgba(${FG.light ? "168,50,60" : "230,80,92"},${al})` : `rgba(${FG.rgb},${al})`;
+      ctx.font = `italic ${p.s + near * 16}px "Cormorant Garamond", serif`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(p.ch, 0, 0); ctx.restore();
     }
   };
