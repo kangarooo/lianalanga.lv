@@ -30,4 +30,4 @@ assets/js/theme.js                  effects; also re-initialises in the Elemento
 
 ## Portrait
 
-Without a photo, the Latvian flag is shown. With a photo, the flag stays visible as a frame around it. The "Karoga rāmja platums" slider in the header widget sets the frame width (8 px by default).
+The photo is chosen in this order: the Elementor hero widget, then the Customizer, then the theme's own `assets/img/liana_langa.jpg`. Without any of them, the Latvian flag is shown. With a photo, the flag stays visible as a frame around it. The "Karoga rāmja platums" slider in the header widget sets the frame width (8 px by default).

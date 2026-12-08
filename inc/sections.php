@@ -52,12 +52,23 @@ function ll_rows( $rows ) {
 	echo '</ul>';
 }
 
+/** Default portrait shipped with the theme: assets/img/liana_langa.jpg (empty if the file is missing). */
+function ll_default_portrait() {
+	foreach ( array( 'liana_langa.jpg', 'liana_langa.webp', 'liana_langa.png' ) as $f ) {
+		if ( file_exists( LL_DIR . '/assets/img/' . $f ) ) {
+			return LL_URI . '/assets/img/' . $f;
+		}
+	}
+	return '';
+}
+
 /* ---------- Hero ---------- */
 function ll_render_hero( $s = array() ) {
 	$a = ll_args( 'hero', $s );
 	$name = trim( str_replace( "\r", '', (string) $a['name'] ) );
 	$img = is_array( $a['image'] ) && ! empty( $a['image']['url'] ) ? $a['image']['url'] : '';
 	if ( ! $img ) { $img = get_theme_mod( 'll_portrait', '' ); }
+	if ( ! $img ) { $img = ll_default_portrait(); }
 	?>
 	<section class="hero ll-hero" id="top" data-name="<?php echo esc_attr( $name ); ?>">
 		<canvas class="hero-canvas" aria-hidden="true"></canvas>

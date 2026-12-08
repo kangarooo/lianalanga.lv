@@ -92,6 +92,7 @@ function ll_setup_page() {
 		<ol>
 			<li><strong>Elementor:</strong> sākumlapā noklikšķini uz galvenes logrīka “LL · Galvene ar daļiņu vārdu” → lauks <em>Portrets (4:5)</em> → izvēlies no Multivides bibliotēkas. Tur ir arī slīdnis karoga rāmja platumam.</li>
 			<li><strong>Bez Elementor:</strong> <a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[control]=ll_portrait' ) ); ?>">Izskats → Pielāgot → Liāna Langa: portrets un kontakti → Portrets</a>.</li>
+			<li><strong>Noklusējums:</strong> ja nekur nav izvēlēts attēls, tiek rādīts tēmas fails <code>assets/img/liana_langa.jpg</code>. Ja tā nav, rāda karogu.</li>
 		</ol>
 		<h2>Kontakti</h2>
 		<p><a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[section]=ll_contacts' ) ); ?>">Izskats → Pielāgot → Liāna Langa: portrets un kontakti</a></p>
