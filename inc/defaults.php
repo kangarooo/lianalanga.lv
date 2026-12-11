@@ -73,6 +73,7 @@ function ll_defaults() {
 				array( 'label' => 'Zviedriski', 'value' => '<cite>De obehöriga</cite>, Upsala, 2016' ),
 				array( 'label' => 'Čehiski', 'value' => '<cite>Sešit antén</cite>, Prāga, 2010' ),
 				array( 'label' => 'Lietuviski', 'value' => '<cite>Vienišieji</cite>, Kauņa, 2008' ),
+				array( 'label' => 'Krieviski', 'value' => '<cite>Вещество взгляда</cite>, dzejoļu izlase, 2012' ),
 			),
 		),
 		'essays' => array(
