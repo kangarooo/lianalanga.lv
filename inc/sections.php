@@ -66,6 +66,7 @@ function ll_default_portrait() {
 function ll_render_hero( $s = array() ) {
 	$a = ll_args( 'hero', $s );
 	$name = trim( str_replace( "\r", '', (string) $a['name'] ) );
+	if ( '' === $name ) { $d = ll_defaults(); $name = $d['hero']['name']; }
 	$img = is_array( $a['image'] ) && ! empty( $a['image']['url'] ) ? $a['image']['url'] : '';
 	if ( ! $img ) { $img = get_theme_mod( 'll_portrait', '' ); }
 	if ( ! $img ) { $img = ll_default_portrait(); }

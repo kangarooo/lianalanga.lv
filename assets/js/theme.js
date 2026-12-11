@@ -410,11 +410,18 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 
-  /* Elementor editor and frontend: re-init widgets when (re)rendered */
-  window.addEventListener("elementor/frontend/init", () => {
-    if (!window.elementorFrontend || !elementorFrontend.hooks) return;
+  /* Elementor editor and frontend: re-init widgets when (re)rendered.
+     Elementor announces itself with a jQuery event, so listen through jQuery as well as natively,
+     and register at once if it is already running. */
+  let elHooked = false;
+  const hookElementor = () => {
+    if (elHooked || !window.elementorFrontend || !elementorFrontend.hooks) return;
+    elHooked = true;
     ["ll-hero", "ll-about", "ll-books", "ll-essays", "ll-quiz", "ll-civic", "ll-videos", "ll-contact"].forEach((w) => {
-      elementorFrontend.hooks.addAction(`frontend/element_ready/${w}.default`, ($scope) => initWithin($scope[0]));
+      elementorFrontend.hooks.addAction(`frontend/element_ready/${w}.default`, ($scope) => initWithin($scope[0] || $scope));
     });
-  });
+  };
+  window.addEventListener("elementor/frontend/init", hookElementor);
+  if (window.jQuery) window.jQuery(window).on("elementor/frontend/init", hookElementor);
+  hookElementor();
 })();

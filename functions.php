@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'LL_VERSION', '1.0.4' );
+define( 'LL_VERSION', '1.1.0' );
 define( 'LL_DIR', get_template_directory() );
 define( 'LL_URI', get_template_directory_uri() );
 
@@ -70,6 +70,14 @@ function ll_is_elementor_page( $post_id = null ) {
 	return $doc && $doc->is_built_with_elementor();
 }
 
+/** Is this request Elementor's editor preview? */
+function ll_is_elementor_preview() {
+	if ( ! did_action( 'elementor/loaded' ) ) { return false; }
+	if ( isset( $_GET['elementor-preview'] ) ) { return true; } // phpcs:ignore WordPress.Security.NonceVerification
+	$plugin = \Elementor\Plugin::$instance;
+	return isset( $plugin->preview ) && $plugin->preview->is_preview_mode();
+}
+
 /** Menu link to a front-page section. */
 function ll_section_url( $id ) {
 	return is_front_page() ? '#' . $id : home_url( '/#' . $id );
@@ -77,8 +85,7 @@ function ll_section_url( $id ) {
 
 /** Fallback menu when none is assigned. */
 function ll_fallback_menu() {
-	$items = array( 'par' => 'Par Liānu', 'gramatas' => 'Grāmatas', 'raksti' => 'Raksti', 'spele' => 'Spēle', 'video' => 'Video' );
-	foreach ( $items as $id => $label ) {
+	foreach ( ll_menu_items() as $id => $label ) {
 		echo '<a href="' . esc_url( ll_section_url( $id ) ) . '">' . esc_html( $label ) . '</a>';
 	}
 }
@@ -90,6 +97,69 @@ function ll_nav_links( $location ) {
 	echo wp_kses_post( preg_replace( array( '~<li[^>]*>~', '~</li>~' ), '', $html ) );
 	return true;
 }
+
+/**
+ * Menu items keep their CSS classes on the link itself (the <li> is removed above).
+ * Give an item the class "poga" (or "button") to show it as a solid button, "poga-line" for an outlined one.
+ * Appearance → Menus → Screen Options → tick "CSS Classes" to see the field.
+ */
+add_filter( 'nav_menu_link_attributes', function ( $atts, $item ) {
+	$classes = array_filter( (array) $item->classes, function ( $c ) {
+		return $c && ! preg_match( '/^(menu-item|menu_item|current|page[-_]item)/', $c );
+	} );
+	$extra   = array();
+	foreach ( $classes as $c ) {
+		if ( in_array( $c, array( 'poga', 'button', 'btn' ), true ) ) { $extra[] = 'btn btn-solid btn-sm'; }
+		elseif ( in_array( $c, array( 'poga-line', 'button-line', 'btn-line' ), true ) ) { $extra[] = 'btn btn-line btn-sm'; }
+		else { $extra[] = sanitize_html_class( $c ); }
+	}
+	if ( $extra ) {
+		$atts['class'] = trim( ( isset( $atts['class'] ) ? $atts['class'] . ' ' : '' ) . implode( ' ', array_unique( $extra ) ) );
+		if ( false !== strpos( $atts['class'], 'btn' ) ) { $atts['data-magnet'] = '1'; }
+	}
+	return $atts;
+}, 10, 2 );
+
+/** Section anchors used for the starter menu and the fallback menu. */
+function ll_menu_items() {
+	return array( 'par' => 'Par Liānu', 'gramatas' => 'Grāmatas', 'raksti' => 'Raksti', 'spele' => 'Spēle', 'video' => 'Video' );
+}
+
+/** Create the "Galvenā izvēlne" menu with the section links and assign it, if no menu is assigned yet. */
+function ll_create_primary_menu() {
+	if ( has_nav_menu( 'primary' ) ) { return 0; }
+	$menu_id = wp_create_nav_menu( 'Galvenā izvēlne' );
+	if ( is_wp_error( $menu_id ) ) {
+		$existing = wp_get_nav_menu_object( 'Galvenā izvēlne' );
+		if ( ! $existing ) { return 0; }
+		$menu_id = $existing->term_id;
+	} else {
+		foreach ( ll_menu_items() as $id => $label ) {
+			wp_update_nav_menu_item( $menu_id, 0, array(
+				'menu-item-title'  => $label,
+				'menu-item-url'    => home_url( '/#' . $id ),
+				'menu-item-status' => 'publish',
+				'menu-item-type'   => 'custom',
+			) );
+		}
+	}
+	$locations = get_theme_mod( 'nav_menu_locations', array() );
+	$locations['primary'] = (int) $menu_id;
+	set_theme_mod( 'nav_menu_locations', $locations );
+	return (int) $menu_id;
+}
+add_action( 'after_switch_theme', 'll_create_primary_menu' );
+
+/** On the front page, turn /#section menu links into #section so they scroll without reloading. */
+add_filter( 'nav_menu_link_attributes', function ( $atts ) {
+	if ( is_front_page() && ! empty( $atts['href'] ) ) {
+		$home = trailingslashit( home_url( '/' ) );
+		if ( 0 === strpos( $atts['href'], $home . '#' ) ) { $atts['href'] = substr( $atts['href'], strlen( $home ) ); }
+	}
+	/* Section links are not separate pages: never mark them as the current page. */
+	if ( ! empty( $atts['href'] ) && false !== strpos( $atts['href'], '#' ) ) { unset( $atts['aria-current'] ); }
+	return $atts;
+}, 20 );
 
 add_filter( 'excerpt_length', function () { return 28; } );
 add_filter( 'excerpt_more', function () { return '…'; } );

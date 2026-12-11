@@ -74,7 +74,7 @@ class LL_Widget_Hero extends LL_Widget_Base {
 	protected function register_controls(): void {
 		$this->open();
 		$this->field( 'eyebrow', 'Virslīnija' );
-		$this->field( 'name', 'Vārds daļiņās (jauna rinda = otrā rinda)', CM::TEXTAREA, array( 'rows' => 2 ) );
+		$this->field( 'name', 'Vārds daļiņās (jauna rinda = otrā rinda)', CM::TEXTAREA, array( 'rows' => 2, 'description' => 'Tukšs = vietnes nosaukums no Iestatījumi → Vispārīgi.' ) );
 		$this->field( 'lead', 'Ievadteksts', CM::TEXTAREA );
 		$this->field( 'image', 'Portrets (4:5). Bez attēla rāda karogu', CM::MEDIA );
 		$this->add_responsive_control( 'flag_edge', array(

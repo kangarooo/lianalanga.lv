@@ -8,7 +8,8 @@ add_action( 'customize_register', function ( $wp ) {
 		'll_facebook' => array( 'Facebook saite', 'https://www.facebook.com/liana.langa', 'esc_url_raw' ),
 		'll_x'        => array( 'X saite', 'https://x.com/liana_langa', 'esc_url_raw' ),
 		'll_youtube'  => array( 'YouTube kanāls', 'https://www.youtube.com/@Liana_Langa', 'esc_url_raw' ),
-		'll_cta'      => array( 'Galvenes pogas teksts', 'Rakstīt e-pastu', 'sanitize_text_field' ),
+		'll_cta'      => array( 'Galvenes pogas teksts (tukšs = bez pogas)', 'Rakstīt e-pastu', 'sanitize_text_field' ),
+		'll_cta_url'  => array( 'Galvenes pogas saite (tukšs = e-pasts)', '', 'esc_url_raw' ),
 	);
 	foreach ( $fields as $id => $f ) {
 		$wp->add_setting( $id, array( 'default' => $f[1], 'sanitize_callback' => $f[2] ) );

@@ -21,8 +21,13 @@
 		<?php endif; ?>
 		<nav id="nav" class="nav" aria-label="Galvenā izvēlne">
 			<?php if ( ! ll_nav_links( 'primary' ) ) { ll_fallback_menu(); } ?>
-			<?php $mail = get_theme_mod( 'll_email', 'pasts@lianalanga.lv' ); if ( $mail ) : ?>
-				<a href="<?php echo esc_url( 'mailto:' . $mail ); ?>" class="btn btn-solid btn-sm" data-magnet><?php echo esc_html( get_theme_mod( 'll_cta', 'Rakstīt e-pastu' ) ); ?></a>
+			<?php
+			$cta_text = get_theme_mod( 'll_cta', 'Rakstīt e-pastu' );
+			$cta_url  = get_theme_mod( 'll_cta_url', '' );
+			if ( ! $cta_url ) { $mail = get_theme_mod( 'll_email', 'pasts@lianalanga.lv' ); $cta_url = $mail ? 'mailto:' . $mail : ''; }
+			if ( $cta_text && $cta_url ) :
+				?>
+				<a href="<?php echo esc_url( $cta_url ); ?>" class="btn btn-solid btn-sm" data-magnet><?php echo esc_html( $cta_text ); ?></a>
 			<?php endif; ?>
 		</nav>
 		<div class="header-actions">

@@ -9,10 +9,13 @@ function ll_defaults() {
 	static $d = null;
 	if ( null !== $d ) { return $d; }
 	$email = get_theme_mod( 'll_email', 'pasts@lianalanga.lv' );
+	/* Hero name: the Site Title (Settings → General), first word on line one, the rest on line two. */
+	$site  = trim( wp_strip_all_tags( get_bloginfo( 'name' ) ) );
+	$name  = $site ? preg_replace( '/\s+/u', "\n", $site, 1 ) : "Liāna\nLanga";
 	$d = array(
 		'hero' => array(
 			'eyebrow'     => 'Dzejniece · Publiciste · Rīgas domes deputāte',
-			'name'        => "Liāna\nLanga",
+			'name'        => $name,
 			'lead'        => 'Latviešu dzejniece un publiciste, sešu grāmatu autore: pieci dzejoļu krājumi un ceļojumu eseju grāmata. Rīgas domes deputāte, kas iestājas par latviešu valodu publiskajā telpā.',
 			'show_form'   => 'yes',
 			'form_label'  => 'Ieraksti savu mīļāko latviešu vārdu vai vārdus',

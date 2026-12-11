@@ -10,7 +10,14 @@ A WordPress theme for Liāna Langa's site, with Elementor widgets. The static HT
 4. Edit the page with Elementor. The widgets are in the **Liāna Langa** category.
 5. Appearance → Customize → "Liāna Langa: portrets un kontakti": portrait photo, email and social links.
 
-The theme also works without Elementor: the front page shows every section with its default content.
+The theme also works without Elementor: the front page shows every section with its default content. If the front page was created before Elementor was switched on, the theme adds the sections to it automatically as soon as Elementor is active (only when the page is empty). Appearance → Liāna Langa shows the status and has an "Edit the front page with Elementor" button.
+
+## Header
+
+- **Name (top left):** the Site Title from Settings → General, or a custom logo if one is set. The particle name in the hero also defaults to the Site Title (first word on line one, the rest on line two) and can be changed in the hero widget.
+- **Links:** Appearance → Menus, location "Galvenā izvēlne". The theme creates this menu with the section links when it is activated, and the setup page has a button for it too. A link to a section is a custom link like `/#gramatas`.
+- **Buttons:** give a menu item the CSS class `poga` (solid) or `poga-line` (outlined). In Appearance → Menus, open "Screen Options" and tick "CSS Classes" to see the field.
+- **Red button on the right:** Appearance → Customize → Liāna Langa → header button text and link. Leaving the text empty hides the button.
 
 ## Structure
 
