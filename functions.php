@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'LL_VERSION', '1.1.5' );
+define( 'LL_VERSION', '1.2.0' );
 define( 'LL_DIR', get_template_directory() );
 define( 'LL_URI', get_template_directory_uri() );
 
@@ -34,6 +34,15 @@ add_action( 'after_setup_theme', function () {
 add_action( 'wp_head', function () {
 	echo "<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}</script>\n";
 	echo '<meta name="theme-color" content="#0d0507">' . "\n";
+	/* Preloader and letter roll: hide the text before first paint (reveal.js shows it). Failsafe after 9 s. */
+	if ( ! ll_is_elementor_preview() ) {
+		$classes = array();
+		if ( get_theme_mod( 'll_roll', true ) ) { $classes[] = "'ll-pre','ll-roll'"; }
+		if ( 'off' !== get_theme_mod( 'll_preloader', 'dots' ) ) { $classes[] = "'ll-loading'"; }
+		if ( $classes ) {
+			echo "<script>(function(d){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]elementor-preview=/.test(location.search))return;d.classList.add(" . implode( ',', $classes ) . ");setTimeout(function(){d.classList.remove('ll-pre','ll-loading');},9000);}catch(e){}})(document.documentElement);</script>\n";
+		}
+	}
 	if ( ! has_site_icon() ) {
 		echo '<link rel="icon" href="' . esc_url( LL_URI . '/assets/img/favicon.svg' ) . '" type="image/svg+xml">' . "\n";
 	}
@@ -43,6 +52,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'liana-langa-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext', array(), null );
 	wp_enqueue_style( 'liana-langa', LL_URI . '/assets/css/theme.css', array( 'liana-langa-fonts' ), LL_VERSION );
 	wp_enqueue_style( 'liana-langa-wp', LL_URI . '/assets/css/wp.css', array( 'liana-langa' ), LL_VERSION );
+	wp_enqueue_style( 'liana-langa-reveal', LL_URI . '/assets/css/reveal.css', array( 'liana-langa' ), LL_VERSION );
+	if ( ! ll_is_elementor_preview() ) {
+		wp_enqueue_script( 'liana-langa-reveal', LL_URI . '/assets/js/reveal.js', array(), LL_VERSION, array( 'in_footer' => false, 'strategy' => 'defer' ) );
+	}
 	wp_enqueue_script( 'liana-langa', LL_URI . '/assets/js/theme.js', array(), LL_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) { wp_enqueue_script( 'comment-reply' ); }
 } );
@@ -199,3 +212,20 @@ add_filter( 'excerpt_more', function () { return '…'; } );
 
 /* Archive titles without the "Category:" prefix. */
 add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
+
+/** Preloader markup (Appearance → Customize → Liāna Langa: ielāde un animācija). */
+function ll_preloader() {
+	$mode = get_theme_mod( 'll_preloader', 'dots' );
+	if ( 'off' === $mode || ll_is_elementor_preview() ) { return; }
+	$img = get_theme_mod( 'll_preloader_image', '' );
+	if ( 'image' === $mode && ! $img ) { $mode = 'dots'; }
+	$text = trim( (string) get_theme_mod( 'll_preloader_text', '' ) );
+	if ( '' === $text ) { $text = get_bloginfo( 'name' ) ?: 'Liāna Langa'; }
+	echo '<div id="ll-preloader" data-mode="' . esc_attr( $mode ) . '" data-text="' . esc_attr( $text ) . '" aria-hidden="true">';
+	if ( 'image' === $mode ) {
+		echo '<div class="pl-img"><img src="' . esc_url( $img ) . '" alt=""></div>';
+	} else {
+		echo '<canvas></canvas>';
+	}
+	echo '<span class="pl-bar"><i></i></span></div>' . "\n";
+}

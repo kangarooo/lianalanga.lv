@@ -7,6 +7,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<?php ll_preloader(); ?>
 <a class="skip" href="#saturs">Pāriet uz saturu</a>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="glow" aria-hidden="true"></div>

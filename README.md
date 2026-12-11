@@ -39,3 +39,13 @@ assets/js/theme.js                  effects; also re-initialises in the Elemento
 ## Portrait
 
 The photo is chosen in this order: the Elementor hero widget, then the Customizer, then the theme's own `assets/img/liana_langa.jpg`. Without any of them, the Latvian flag is shown. With a photo, the flag stays visible as a frame around it. The "Karoga rāmja platums" slider in the header widget sets the frame width (8 px by default).
+
+## Ielādes ekrāns un teksta animācija
+
+Izskats → Pielāgot → **Liāna Langa: ielāde un animācija**:
+
+- **Ielādes ekrāns:** vārds no punktiem (noklusējums; punkti pēc tam aizlido uz lielo vārdu sākumlapā), savs attēls vai bez ielādes ekrāna.
+- **Punktu teksts:** tukšs = vietnes nosaukums.
+- **Teksta burtu ieripošana:** viss teksts sākumā neredzams; katrā sadaļā vispirms ieripo virsraksti, pēc tam pārējais teksts. Atsevišķam elementam to var izslēgt ar atribūtu `data-no-roll`.
+
+Lietotājiem ar ieslēgtu “samazināt kustību” un Elementor redaktorā animācijas nav.
