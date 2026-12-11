@@ -7,7 +7,7 @@
 
    Letter roll: all text starts hidden. When a section comes into view, its headings roll in first
    (random Latvian letters in carmine that settle into the real text); after them the rest of the text,
-   block by block as it scrolls into view. Counters ([data-count]) get the event "ll:show".
+   one line at a time in reading order, as it scrolls into view. Counters ([data-count]) get the event "ll:show".
    Off for prefers-reduced-motion and in the Elementor editor. Opt out per element: data-no-roll. */
 (() => {
   "use strict";
@@ -55,18 +55,55 @@
     if (r0 >= n) { it.wrap.replaceWith(document.createTextNode(it.text)); it.done(); return true; }
     return false;
   };
+  /* One line at a time, in reading order: the next text starts only when the current one is done.
+     Each text sweeps in line by line (about a quarter of a second per line); a long queue speeds up. */
+  const linesOf = (it) => {
+    const el = it.el, cs = getComputedStyle(el);
+    let lh = parseFloat(cs.lineHeight);
+    if (!lh) lh = (parseFloat(cs.fontSize) || 16) * 1.2;
+    const lines = Math.max(1, Math.round(el.getBoundingClientRect().height / lh));
+    const all = Math.max(1, (el.textContent || "").length);
+    return Math.max(1, Math.round((lines * it.chars.length) / all));
+  };
+  const begin = (it) => {
+    const lines = linesOf(it), q = queue.length;
+    const perLine = (it.head ? 18 : 15) * (q > 24 ? .35 : q > 10 ? .6 : 1);   /* frames per line */
+    it.pos = 0; it.win = it.head ? 6 : 5;
+    it.speed = Math.max(it.chars.length / (lines * perLine), it.head ? .45 : .8);
+    active.push(it);
+  };
+  /* texts that are not on screen (scrolled past) appear at once, so the visible ones never wait */
+  const offscreen = (it) => {
+    if (!it.wrap.isConnected) return true;
+    const r = it.el.getBoundingClientRect();
+    return r.bottom < 0 || r.top > innerHeight;
+  };
+  const instant = (it) => { if (it.wrap.isConnected) it.wrap.replaceWith(document.createTextNode(it.text)); it.done(); };
+  /* the next visual row: the first waiting text plus any others that sit on the same row (menu links, buttons, facts) */
+  const blockOf = (el) => {   /* nearest box that is not plain inline text (a paragraph, a link button, a list item) */
+    for (let e = el; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).display !== "inline") return e;
+    return document.body;
+  };
+  const next = () => {
+    while (queue.length && offscreen(queue[0])) instant(queue.shift());
+    if (!queue.length) return;
+    const first = queue.shift(), top = first.wrap.getBoundingClientRect().top, used = new Set([blockOf(first.el)]);
+    begin(first);
+    /* side-by-side items on the same row (menu links, buttons, facts) roll together; text inside one paragraph never does */
+    while (queue.length && !offscreen(queue[0]) && Math.abs(queue[0].wrap.getBoundingClientRect().top - top) < 10) {
+      const b = blockOf(queue[0].el);
+      if (used.has(b) || [...used].some((u) => u.contains(b) || b.contains(u))) break;
+      used.add(b); begin(queue.shift());
+    }
+  };
   const loop = () => {
     frame++;
-    if (queue.length && frame % 2 === 0) {
-      const k = Math.max(1, Math.ceil(queue.length / 14));
-      for (let i = 0; i < k && queue.length; i++) {
-        const it = queue.shift();
-        it.pos = 0; it.win = it.head ? 6 : 5;
-        it.speed = Math.max(it.chars.length / (it.head ? 30 : 34), it.head ? 0.55 : 0.9);
-        active.push(it);
-      }
+    if (!active.length) next();
+    for (let i = active.length - 1; i >= 0; i--) {
+      if (offscreen(active[i])) { instant(active[i]); active.splice(i, 1); continue; }
+      if (step(active[i])) active.splice(i, 1);
     }
-    for (let i = active.length - 1; i >= 0; i--) if (step(active[i])) active.splice(i, 1);
+    if (!active.length) next();
     if (active.length || queue.length) requestAnimationFrame(loop); else running = false;
   };
   const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
