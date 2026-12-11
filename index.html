@@ -7,6 +7,9 @@
   <meta name="description" content="Liāna Langa — latviešu dzejniece un prozaiķe, sešu grāmatu autore, publiciste un Rīgas domes deputāte. Grāmatas, raksti, runas un spēle “Runā latviski!”.">
   <meta name="theme-color" content="#0d0507">
   <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}</script>
+  <!-- preloader + letter roll: hide text before first paint (assets/js/reveal.js shows it; failsafe after 9 s).
+       Without the preloader: remove "ll-loading". Without the letter roll: remove "ll-pre","ll-roll". -->
+  <script>(function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("ll-pre","ll-roll","ll-loading");setTimeout(function(){d.classList.remove("ll-pre","ll-loading");},9000);}catch(e){}})(document.documentElement);</script>
   <meta property="og:title" content="Liāna Langa — dzejniece, publiciste, Rīgas domes deputāte">
   <meta property="og:description" content="Ieraksti savu latviešu vārdu un dalies. Sešu grāmatu autore, Rīgas domes deputāte.">
   <meta property="og:type" content="profile">
@@ -19,7 +22,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612111900">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612112355">
+  <link rel="stylesheet" href="assets/css/reveal.css?v=202612112355">
+  <script src="assets/js/reveal.js?v=202612112355" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,6 +46,11 @@
   </script>
 </head>
 <body>
+  <!-- Preloader. First image:
+       data-mode="dots"  — the name in dots (text from data-text), the dots then fly into the big name;
+       data-mode="image" — your picture instead: replace <canvas></canvas> with
+                           <div class="pl-img"><img src="assets/img/liana_langa.jpg" alt=""></div> -->
+  <div id="ll-preloader" data-mode="dots" data-text="Liāna Langa" aria-hidden="true"><canvas></canvas><span class="pl-bar"><i></i></span></div>
   <a class="skip" href="#saturs">Pāriet uz saturu</a>
 
   <!-- Dynamic background: drifting Latvian letters that react to the cursor -->
@@ -335,6 +345,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612111900" defer></script>
+  <script src="assets/js/main.js?v=202612112355" defer></script>
 </body>
 </html>

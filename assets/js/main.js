@@ -209,8 +209,19 @@ const hero = (() => {
   const loop = () => { if (visible) tick(); raf = requestAnimationFrame(loop); };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(sec);
 
+  /* preloader handoff: its dots fly on into the name */
+  let handoff = null;
+  const adopt = (pts) => {
+    if (!pts || !pts.length) return;
+    if (!parts.length) { handoff = pts; return; }
+    const r = sec.getBoundingClientRect();
+    parts.forEach((p, i) => { const q = pts[Math.floor((i * pts.length) / parts.length)]; p.x = q[0] - r.left; p.y = q[1] - r.top; p.vx = p.vy = 0; });
+  };
+  addEventListener("ll:ready", (e) => adopt(e.detail && e.detail.pts));
+
   const start = () => {
     build();
+    if (handoff) { adopt(handoff); handoff = null; }
     if (reduce) { parts.forEach((p) => { p.x = p.tx; p.y = p.ty; }); tick(); } else loop();
   };
   (document.fonts ? document.fonts.load('italic 500 100px "Cormorant Garamond"').catch(() => {}) : Promise.resolve()).then(start);
@@ -324,39 +335,22 @@ document.addEventListener("pointermove", (e) => {
   s.style.setProperty("--mx", e.clientX - r.left + "px"); s.style.setProperty("--my", e.clientY - r.top + "px");
 }, { passive: true });
 
-/* ---------- 5 · headings decode once in view ---------- */
-(() => {
-  const els = document.querySelectorAll("[data-scramble]");
-  if (reduce || !("IntersectionObserver" in window)) return;
-  const run = (el) => {
-    const final = el.textContent; el.setAttribute("aria-label", final);
-    const chars = [...final]; let frame = 0; const total = 26;
-    const step = () => {
-      frame++;
-      el.innerHTML = chars.map((ch, i) => {
-        if (ch === " ") return " ";
-        const reveal = (i / chars.length) * total * .75;
-        if (frame >= reveal + 6) return ch;
-        return frame >= reveal ? `<span class="s">${pick(LV_MARKED)}</span>` : ch === ch.toUpperCase() ? ch : pick(LV);
-      }).join("");
-      if (frame < total + 8) requestAnimationFrame(step); else el.textContent = final;
-    };
-    step();
-  };
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: .6 });
-  els.forEach((el) => io.observe(el));
-})();
+/* ---------- 5 · letter roll-in and preloader: see reveal.js ---------- */
 
 /* ---------- 6 · counters, progress, header, menu ---------- */
 document.querySelectorAll("[data-count]").forEach((el) => {
   if (reduce) return;
-  const end = +el.dataset.count, suf = el.dataset.suffix || "", from = end > 1000 ? end - 40 : 0, t0 = performance.now() + 900;
+  const end = +el.dataset.count, suf = el.dataset.suffix || "", from = end > 1000 ? end - 40 : 0;
+  let t0 = 0;
   const step = (t) => {
     const k = Math.min(1, Math.max(0, (t - t0) / 1400)), e = 1 - Math.pow(1 - k, 3);
     el.textContent = Math.round(from + (end - from) * e) + suf;
     if (k < 1) requestAnimationFrame(step);
   };
-  el.textContent = from + suf; requestAnimationFrame(step);
+  const run = () => { t0 = performance.now() + 250; requestAnimationFrame(step); };
+  el.textContent = from + suf;
+  /* with the letter roll on, a counter starts when its section rolls in */
+  if (document.documentElement.classList.contains("ll-roll")) el.addEventListener("ll:show", run, { once: true }); else run();
 });
 
 const header = document.querySelector(".site-header"), bar = document.querySelector(".progress");
