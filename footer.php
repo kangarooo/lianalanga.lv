@@ -3,14 +3,15 @@
 <footer class="site-footer">
 	<div class="wrap footer-inner">
 		<span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php echo esc_html( get_bloginfo( 'name' ) ?: 'Liāna Langa' ); ?></span>
-		<span class="footer-links">
+		<nav class="footer-links" aria-label="Kājenes izvēlne">
 			<?php
 			if ( ! ll_nav_links( 'footer' ) ) {
-				$pp = get_privacy_policy_url();
-				if ( $pp ) { echo '<a href="' . esc_url( $pp ) . '">Privātuma politika</a>'; }
+				foreach ( ll_footer_menu_items() as $path => $label ) {
+					echo '<a href="' . esc_url( home_url( $path ) ) . '">' . esc_html( $label ) . '</a>';
+				}
 			}
 			?>
-		</span>
+		</nav>
 	</div>
 </footer>
 <?php endif; ?>

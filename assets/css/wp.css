@@ -84,3 +84,8 @@
 .elementor-editor-active .cursor, .elementor-editor-active .glow { display: none; }
 .elementor-editor-active .hero .eyebrow, .elementor-editor-active .hero .hero-lead, .elementor-editor-active .hero .word-form,
 .elementor-editor-active .hero .portrait, .elementor-editor-active .hero .facts { opacity: 1; transform: none; animation: none; }
+
+/* Footer menu */
+.footer-links { flex-wrap: wrap; row-gap: 8px; }
+.footer-links a { color: var(--ink-2); transition: color .2s; }
+.footer-links a:hover { color: var(--strong); }

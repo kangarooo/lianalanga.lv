@@ -74,8 +74,9 @@ add_action( 'admin_post_ll_seed_front', function () {
 add_action( 'admin_post_ll_create_menu', function () {
 	if ( ! current_user_can( 'edit_theme_options' ) ) { wp_die( 'Nav atļaujas.' ); }
 	check_admin_referer( 'll_create_menu' );
-	$id = ll_create_primary_menu();
-	wp_safe_redirect( $id ? admin_url( 'nav-menus.php?action=edit&menu=' . $id ) : admin_url( 'nav-menus.php' ) );
+	ll_create_primary_menu();
+	ll_create_footer_menu();
+	wp_safe_redirect( admin_url( 'nav-menus.php?action=locations' ) );
 	exit;
 } );
 
@@ -119,7 +120,8 @@ function ll_setup_page() {
 			array( 'Elementor', $has_el ? 'aktivizēts' : 'nav aktivizēts — Spraudņi → Elementor → Aktivizēt', $has_el ),
 			array( 'Sākumlapa', $is_page ? '„' . get_the_title( $front ) . '” (statiska lapa)' : 'rāda jaunākos ierakstus — Elementor to nevar rediģēt', $is_page ),
 			array( 'Sākumlapa veidota ar Elementor', $built ? 'jā' : 'nē', $built ),
-			array( 'Galvenā izvēlne', has_nav_menu( 'primary' ) ? 'piešķirta' : 'nav — galvenē rāda noklusējuma saites', has_nav_menu( 'primary' ) ),
+			array( 'Galvenā izvēlne (augšā)', has_nav_menu( 'primary' ) ? 'piešķirta' : 'nav — galvenē rāda noklusējuma saites', has_nav_menu( 'primary' ) ),
+			array( 'Kājenes izvēlne (apakšā)', has_nav_menu( 'footer' ) ? 'piešķirta' : 'nav — kājenē rāda noklusējuma saites', has_nav_menu( 'footer' ) ),
 		);
 		?>
 		<?php if ( 1 === $seeded ) : ?><div class="notice notice-success"><p>Sākumlapai pievienotas visas sadaļas. Tagad to var rediģēt ar Elementor.</p></div><?php endif; ?>
@@ -141,13 +143,14 @@ function ll_setup_page() {
 				</form>
 				<?php endif; ?>
 			<?php endif; ?>
-			<?php if ( ! has_nav_menu( 'primary' ) ) : ?>
+			<?php if ( ! has_nav_menu( 'primary' ) || ! has_nav_menu( 'footer' ) ) : ?>
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline">
 					<?php wp_nonce_field( 'll_create_menu' ); ?><input type="hidden" name="action" value="ll_create_menu">
-					<button class="button">Izveidot galveno izvēlni</button>
+					<button class="button">Izveidot trūkstošās izvēlnes</button>
 				</form>
-			<?php else : ?>
-				<a class="button" href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>">Rediģēt izvēlni</a>
+			<?php endif; ?>
+			<?php if ( has_nav_menu( 'primary' ) || has_nav_menu( 'footer' ) ) : ?>
+				<a class="button" href="<?php echo esc_url( admin_url( 'nav-menus.php?action=locations' ) ); ?>">Rediģēt izvēlnes</a>
 			<?php endif; ?>
 		</p>
 		<p>Sākumlapa sastāv no astoņām sadaļām. Katra ir atsevišķs Elementor logrīks kategorijā <strong>Liāna Langa</strong>: galvene ar daļiņu vārdu, Par mani, Grāmatas, Raksti, Spēle, Sabiedriskā darbība, Video, Kontakti.</p>
@@ -173,6 +176,8 @@ function ll_setup_page() {
 		<p>Saites galvenē nāk no <a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>">Izskats → Izvēlnes</a> (vieta “Galvenā izvēlne”). Pievieno, dzēs vai pārkārto tās kā jebkuru WordPress izvēlni. Saite uz sadaļu: pielāgota saite <code>/#gramatas</code>.</p>
 		<p>Lai saite izskatās kā <strong>poga</strong>: Izvēlnes ekrānā augšā “Ekrāna iestatījumi” → atzīmē “CSS klases”, tad saitei ieraksti klasi <code>poga</code> (pilna) vai <code>poga-line</code> (ar apmali).</p>
 		<p>Sarkanā poga labajā pusē: <a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[section]=ll_contacts' ) ); ?>">Izskats → Pielāgot → Liāna Langa</a> → “Galvenes pogas teksts” un “saite”. Tukšs teksts = bez pogas.</p>
+		<h2>Kājenes saites</h2>
+		<p>Saites apakšā nāk no izvēlnes vietā “Kājenes izvēlne (apakšā)”. Tēma to izveido ar saitēm uz <em>Lietošanas noteikumi</em>, <em>Privātuma politika</em> un <em>Cookies</em>. Ja šīs lapas jau ir vietnē, izvēlne saista tieši ar tām.</p>
 		<h2>Vārds galvenē un daļiņās</h2>
 		<p>Augšējais kreisais nosaukums un daļiņu vārds pēc noklusējuma ņemti no <a href="<?php echo esc_url( admin_url( 'options-general.php' ) ); ?>">Iestatījumi → Vispārīgi → Vietnes nosaukums</a> (pirmais vārds pirmajā rindā, pārējais otrajā). Daļiņu vārdu var mainīt arī Elementor galvenes logrīkā.</p>
 	</div>

@@ -17,6 +17,7 @@ The theme also works without Elementor: the front page shows every section with 
 - **Name (top left):** the Site Title from Settings → General, or a custom logo if one is set. The particle name in the hero also defaults to the Site Title (first word on line one, the rest on line two) and can be changed in the hero widget.
 - **Links:** Appearance → Menus, location "Galvenā izvēlne". The theme creates this menu with the section links when it is activated, and the setup page has a button for it too. A link to a section is a custom link like `/#gramatas`.
 - **Buttons:** give a menu item the CSS class `poga` (solid) or `poga-line` (outlined). In Appearance → Menus, open "Screen Options" and tick "CSS Classes" to see the field.
+- **Footer links:** Appearance → Menus, location "Kājenes izvēlne (apakšā)". The theme creates it with Lietošanas noteikumi, Privātuma politika and Cookies, linking to the existing pages if they are there.
 - **Red button on the right:** Appearance → Customize → Liāna Langa → header button text and link. Leaving the text empty hides the button.
 
 ## Structure

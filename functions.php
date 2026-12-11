@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'LL_VERSION', '1.1.0' );
+define( 'LL_VERSION', '1.1.1' );
 define( 'LL_DIR', get_template_directory() );
 define( 'LL_URI', get_template_directory_uri() );
 
@@ -24,8 +24,8 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'editor-styles' );
 	register_nav_menus( array(
-		'primary' => 'Galvenā izvēlne',
-		'footer'  => 'Kājenes izvēlne',
+		'primary' => 'Galvenā izvēlne (augšā)',
+		'footer'  => 'Kājenes izvēlne (apakšā)',
 	) );
 	$GLOBALS['content_width'] = 760;
 } );
@@ -149,6 +149,39 @@ function ll_create_primary_menu() {
 	return (int) $menu_id;
 }
 add_action( 'after_switch_theme', 'll_create_primary_menu' );
+
+/** Footer links: terms, privacy and cookies pages. */
+function ll_footer_menu_items() {
+	return array(
+		'/lietosanas-noteikumi/' => 'Lietošanas noteikumi',
+		'/privatuma-politika/'   => 'Privātuma politika',
+		'/sikdatnu-politika/'    => 'Cookies',
+	);
+}
+
+/** Create the "Kājenes izvēlne" menu with the footer links and assign it, if no footer menu is assigned yet. */
+function ll_create_footer_menu() {
+	if ( has_nav_menu( 'footer' ) ) { return 0; }
+	$menu_id = wp_create_nav_menu( 'Kājenes izvēlne' );
+	if ( is_wp_error( $menu_id ) ) {
+		$existing = wp_get_nav_menu_object( 'Kājenes izvēlne' );
+		if ( ! $existing ) { return 0; }
+		$menu_id = $existing->term_id;
+	} else {
+		foreach ( ll_footer_menu_items() as $path => $label ) {
+			$page = get_page_by_path( trim( $path, '/' ) );
+			$args = $page
+				? array( 'menu-item-type' => 'post_type', 'menu-item-object' => 'page', 'menu-item-object-id' => $page->ID )
+				: array( 'menu-item-type' => 'custom', 'menu-item-url' => home_url( $path ) );
+			wp_update_nav_menu_item( $menu_id, 0, array_merge( $args, array( 'menu-item-title' => $label, 'menu-item-status' => 'publish' ) ) );
+		}
+	}
+	$locations = get_theme_mod( 'nav_menu_locations', array() );
+	$locations['footer'] = (int) $menu_id;
+	set_theme_mod( 'nav_menu_locations', $locations );
+	return (int) $menu_id;
+}
+add_action( 'after_switch_theme', 'll_create_footer_menu' );
 
 /** On the front page, turn /#section menu links into #section so they scroll without reloading. */
 add_filter( 'nav_menu_link_attributes', function ( $atts ) {
