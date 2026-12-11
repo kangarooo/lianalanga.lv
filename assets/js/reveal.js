@@ -57,40 +57,39 @@
   };
   /* One line at a time, in reading order: the next text starts only when the current one is done.
      Each text sweeps in line by line (about a quarter of a second per line); a long queue speeds up. */
-  const linesOf = (it) => {
-    const el = it.el, cs = getComputedStyle(el);
-    let lh = parseFloat(cs.lineHeight);
-    if (!lh) lh = (parseFloat(cs.fontSize) || 16) * 1.2;
-    const lines = Math.max(1, Math.round(el.getBoundingClientRect().height / lh));
-    const all = Math.max(1, (el.textContent || "").length);
-    return Math.max(1, Math.round((lines * it.chars.length) / all));
+  /* real line count of a text run: its line boxes on screen */
+  const rowsOf = (it) => {
+    const tops = new Set();
+    for (const r of it.wrap.getClientRects()) if (r.width > 1) tops.add(Math.round(r.top / 4));
+    return Math.max(1, tops.size);
   };
   const begin = (it) => {
-    const lines = linesOf(it), q = queue.length;
-    const perLine = (it.head ? 18 : 15) * (q > 24 ? .35 : q > 10 ? .6 : 1);   /* frames per line */
+    const lines = rowsOf(it), perLine = it.head ? 34 : 28;   /* frames per line: about half a second */
     it.pos = 0; it.win = it.head ? 6 : 5;
-    it.speed = Math.max(it.chars.length / (lines * perLine), it.head ? .45 : .8);
+    it.speed = Math.max((it.chars.length + it.win) / (lines * perLine), it.head ? .35 : .5);
     active.push(it);
   };
   /* texts that are not on screen (scrolled past) appear at once, so the visible ones never wait */
   const offscreen = (it) => {
     if (!it.wrap.isConnected) return true;
-    const r = it.el.getBoundingClientRect();
+    const r = it.wrap.getBoundingClientRect();
     return r.bottom < 0 || r.top > innerHeight;
   };
   const instant = (it) => { if (it.wrap.isConnected) it.wrap.replaceWith(document.createTextNode(it.text)); it.done(); };
-  /* the next visual row: the first waiting text plus any others that sit on the same row (menu links, buttons, facts) */
   const blockOf = (el) => {   /* nearest box that is not plain inline text (a paragraph, a link button, a list item) */
     for (let e = el; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).display !== "inline") return e;
     return document.body;
   };
+  /* short one-line labels side by side (menu links, buttons, facts) share a row; anything longer goes alone */
+  const short = (it) => it.chars.length <= 40 && rowsOf(it) === 1;
   const next = () => {
     while (queue.length && offscreen(queue[0])) instant(queue.shift());
     if (!queue.length) return;
-    const first = queue.shift(), top = first.wrap.getBoundingClientRect().top, used = new Set([blockOf(first.el)]);
+    const first = queue.shift();
     begin(first);
-    /* side-by-side items on the same row (menu links, buttons, facts) roll together; text inside one paragraph never does */
-    while (queue.length && !offscreen(queue[0]) && Math.abs(queue[0].wrap.getBoundingClientRect().top - top) < 10) {
+    if (!short(first)) return;
+    const top = first.wrap.getBoundingClientRect().top, used = new Set([blockOf(first.el)]);
+    while (queue.length && !offscreen(queue[0]) && short(queue[0]) && Math.abs(queue[0].wrap.getBoundingClientRect().top - top) < 10) {
       const b = blockOf(queue[0].el);
       if (used.has(b) || [...used].some((u) => u.contains(b) || b.contains(u))) break;
       used.add(b); begin(queue.shift());
@@ -108,6 +107,9 @@
   };
   const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
 
+  let seq = 0;
+  /* keep the waiting texts in reading order, whatever order they came into view in */
+  const enqueue = (items) => { queue.push(...items); queue.sort((x, y) => x.idx - y.idx); };
   const setupRoll = () => {
     const groups = new Map();
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -136,7 +138,7 @@
       wrap.className = "ll-r"; s.className = "s"; s.setAttribute("aria-hidden", "true"); h.className = "h";
       s.appendChild(document.createTextNode("")); h.appendChild(document.createTextNode(n.nodeValue));
       wrap.append(a, s, h);
-      const it = { wrap, a, s, h, text: n.nodeValue, chars: [...n.nodeValue], el: p, head: !!p.closest(HEADS), done: () => {} };
+      const it = { idx: seq++, wrap, a, s, h, text: n.nodeValue, chars: [...n.nodeValue], el: p, head: !!p.closest(HEADS), done: () => {} };
       n.replaceWith(wrap);
       (it.head ? g.heads : g.rest).push(it);
     }
@@ -147,7 +149,7 @@
       es.forEach((e) => {
         if (!e.isIntersecting) return;
         blockIO.unobserve(e.target);
-        queue.push(...(byEl.get(e.target) || [])); byEl.delete(e.target);
+        enqueue(byEl.get(e.target) || []); byEl.delete(e.target);
       });
       kick();
     }, { rootMargin: "0px 0px -4% 0px" });
@@ -163,7 +165,8 @@
       if (g.el.matches && g.el.matches("[data-count]")) g.el.dispatchEvent(new Event("ll:show"));
       if (!g.heads.length) { startRest(g); return; }
       let left = g.heads.length;
-      g.heads.forEach((it) => { it.done = () => { if (--left === 0) startRest(g); }; queue.push(it); });
+      g.heads.forEach((it) => { it.done = () => { if (--left === 0) startRest(g); }; });
+      enqueue(g.heads);
       kick();
     };
     const groupIO = new IntersectionObserver((es) => es.forEach((e) => {
