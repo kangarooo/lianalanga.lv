@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'LL_VERSION', '1.2.0' );
+define( 'LL_VERSION', '1.3.0' );
 define( 'LL_DIR', get_template_directory() );
 define( 'LL_URI', get_template_directory_uri() );
 
@@ -57,6 +57,8 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_script( 'liana-langa-reveal', LL_URI . '/assets/js/reveal.js', array(), LL_VERSION, array( 'in_footer' => false, 'strategy' => 'defer' ) );
 	}
 	wp_enqueue_script( 'liana-langa', LL_URI . '/assets/js/theme.js', array(), LL_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_enqueue_style( 'liana-langa-extras', LL_URI . '/assets/css/extras.css', array( 'liana-langa' ), LL_VERSION );
+	wp_enqueue_script( 'liana-langa-extras', LL_URI . '/assets/js/extras.js', array( 'liana-langa' ), LL_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) { wp_enqueue_script( 'comment-reply' ); }
 } );
 

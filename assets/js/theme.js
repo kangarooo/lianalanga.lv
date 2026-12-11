@@ -73,7 +73,10 @@
             tx = (dx / d) * pull - (dy / d) * swirl; ty = (dy / d) * pull + (dx / d) * swirl;
           }
         }
-        p.ox += (tx - p.ox) * 0.07; p.oy += (ty - p.oy) * 0.07;
+        if (p.sp && performance.now() < spellUntil) { tx = p.sp.x - p.bx; ty = p.sp.y - p.by; }
+        else if (p.sp) p.sp = null;
+        const ease = p.sp ? 0.1 : 0.07;
+        p.ox += (tx - p.ox) * ease; p.oy += (ty - p.oy) * ease;
         p.x = p.bx + p.ox; p.y = p.by + p.oy;
       }
       ctx.lineWidth = 1;
@@ -89,6 +92,14 @@
         }
       }
       for (const p of items) {
+        if (p.sp) {
+          const k = Math.max(0, 1 - Math.hypot(p.sp.x - p.x, p.sp.y - p.y) / 200);
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r * (1 - k));
+          ctx.fillStyle = `rgba(${FG.light ? "168,50,60" : "230,80,92"},${Math.max(p.a, k * .95)})`;
+          ctx.font = `italic 500 ${p.s + k * (34 - p.s)}px "Cormorant Garamond", serif`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(k > .5 ? p.sp.ch : p.ch, 0, 0); ctx.restore();
+          continue;
+        }
         const near = P.active ? Math.max(0, 1 - Math.hypot(p.x - mx, p.y - my) / 260) : 0;
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r * (1 - near));
         const al = Math.min(1, p.a * (FG.light ? 1.3 : 1) + near * .8);
@@ -98,6 +109,23 @@
       }
     };
     resize(); addEventListener("resize", resize);
+    /* the hero name field: nearest letters spell the typed word (event from extras.js) */
+    let spellUntil = 0;
+    addEventListener("ll:spell", (e) => {
+      const { text, anchor } = e.detail || {};
+      items.forEach((p) => { p.sp = null; });
+      if (!text || !anchor || reduce) { spellUntil = 0; return; }
+      const chars = [...text], gap = Math.min(36, (H * 0.6) / chars.length);
+      const free = items.slice();
+      chars.forEach((ch, i) => {
+        const x = anchor.x, y = anchor.y + 30 + i * gap;
+        let best = 0, bd = Infinity;
+        free.forEach((p, j) => { const d = Math.hypot(p.bx + p.ox - x, p.by + p.oy - y); if (d < bd) { bd = d; best = j; } });
+        const p = free.splice(best, 1)[0];
+        if (p) p.sp = { x, y, ch };
+      });
+      spellUntil = performance.now() + 2800;
+    });
     let raf;
     const loop = () => { draw(); raf = requestAnimationFrame(loop); };
     if (reduce) { draw(); addEventListener("resize", draw); addEventListener("themechange", draw); } else loop();
@@ -322,52 +350,6 @@
     });
   };
 
-  /* ---------- quiz ---------- */
-  const initQuiz = (root) => {
-    if (!once(root, "llQuiz")) return;
-    let QUIZ = [];
-    try { QUIZ = JSON.parse(root.dataset.quiz || "[]"); } catch (_) {}
-    if (!QUIZ.length) return;
-    const q$ = (c) => root.querySelector(c);
-    const word = q$(".q-word"), opts = q$(".q-options"), step = q$(".q-step"), score = q$(".q-score"), end = q$(".q-end"), result = q$(".q-result"), share = q$(".q-share");
-    let order, i, pts;
-    const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((v) => v[1]);
-    const show = () => {
-      const q = order[i];
-      step.textContent = `${i + 1} / ${order.length}`; score.textContent = `${pts} punkti`;
-      word.textContent = q.w; opts.replaceChildren();
-      shuffle([q.a, ...q.x]).forEach((o) => {
-        const b = document.createElement("button"); b.type = "button"; b.textContent = o;
-        b.addEventListener("click", () => {
-          opts.querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.textContent === q.a) x.classList.add("ok"); });
-          if (o === q.a) pts++; else b.classList.add("no");
-          score.textContent = `${pts} punkti`;
-          setTimeout(() => { i++; i < order.length ? show() : finish(); }, 900);
-        });
-        opts.appendChild(b);
-      });
-    };
-    const finish = () => {
-      word.textContent = `${pts} / ${order.length}`; opts.replaceChildren(); step.textContent = "Rezultāts";
-      const k = pts / order.length;
-      result.textContent = k === 1 ? "Izcili! Tava latviešu valoda ir tīra kā dzintars."
-        : k >= .7 ? "Ļoti labi! Vēl daži vārdi, un būsi valodas sargs."
-        : k >= .4 ? "Labs sākums. Runā latviski katru dienu!" : "Katrs vārds ir solis. Mēģini vēlreiz!";
-      end.hidden = false;
-    };
-    const start = () => { order = shuffle(QUIZ); i = 0; pts = 0; end.hidden = true; share.textContent = "Dalīties ar rezultātu"; show(); };
-    q$(".q-again").addEventListener("click", start);
-    share.addEventListener("click", async () => {
-      const text = (root.dataset.share || "Es ieguvu {score}/{total} spēlē “Runā latviski!”.").replace("{score}", pts).replace("{total}", order.length);
-      const url = location.origin + location.pathname + "#" + (root.closest("section") ? root.closest("section").id : "");
-      try {
-        if (navigator.share) await navigator.share({ title: "Runā latviski!", text, url });
-        else { await navigator.clipboard.writeText(`${text} ${url}`); share.textContent = "Saite nokopēta"; }
-      } catch (_) {}
-    });
-    start();
-  };
-
   /* ---------- counters (start when their section rolls in, see reveal.js) ---------- */
   const initCounters = (root) => {
     if (reduce) return;
@@ -390,7 +372,6 @@
     root.querySelectorAll(".ll-hero").forEach(initHero);
     if (root.classList && root.classList.contains("ll-hero")) initHero(root);
     root.querySelectorAll(".ll-videos").forEach(initVideos);
-    root.querySelectorAll(".ll-quiz").forEach(initQuiz);
     initCounters(root);
   };
 
@@ -408,7 +389,7 @@
   const hookElementor = () => {
     if (elHooked || !window.elementorFrontend || !elementorFrontend.hooks) return;
     elHooked = true;
-    ["ll-hero", "ll-about", "ll-books", "ll-essays", "ll-quiz", "ll-civic", "ll-videos", "ll-contact"].forEach((w) => {
+    ["ll-hero", "ll-about", "ll-books", "ll-essays", "ll-civic", "ll-videos", "ll-contact"].forEach((w) => {
       elementorFrontend.hooks.addAction(`frontend/element_ready/${w}.default`, ($scope) => initWithin($scope[0] || $scope));
     });
   };

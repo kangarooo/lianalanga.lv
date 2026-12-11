@@ -1,6 +1,6 @@
 <?php
 /**
- * Elementor integrācija: kategorija, 8 logrīki, Theme Builder vietas.
+ * Elementor integrācija: kategorija, 11 logrīki, Theme Builder vietas.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -16,7 +16,7 @@ add_action( 'elementor/theme/register_locations', function ( $m ) {
 } );
 
 add_action( 'elementor/widgets/register', function ( $wm ) {
-	foreach ( array( 'Hero', 'About', 'Books', 'Essays', 'Quiz', 'Civic', 'Videos', 'Contact' ) as $n ) {
+	foreach ( array( 'Hero', 'About', 'Books', 'Essays', 'Quiz', 'Poem', 'Civic', 'Timeline', 'Videos', 'Contact', 'Audio' ) as $n ) {
 		$c = 'LL_Widget_' . $n;
 		$wm->register( new $c() );
 	}
@@ -25,8 +25,8 @@ add_action( 'elementor/widgets/register', function ( $wm ) {
 abstract class LL_Widget_Base extends \Elementor\Widget_Base {
 	protected $section = '';
 	public function get_categories(): array { return array( 'liana-langa' ); }
-	public function get_script_depends(): array { return array( 'liana-langa' ); }
-	public function get_style_depends(): array { return array( 'liana-langa' ); }
+	public function get_script_depends(): array { return array( 'liana-langa', 'liana-langa-extras' ); }
+	public function get_style_depends(): array { return array( 'liana-langa', 'liana-langa-extras' ); }
 	public function get_keywords(): array { return array( 'liana', 'langa', 'll' ); }
 	public function has_widget_inner_wrapper(): bool { return false; }
 
@@ -94,6 +94,10 @@ class LL_Widget_Hero extends LL_Widget_Base {
 		$this->field( 'btn_make', 'Pogas teksts' );
 		$this->field( 'btn_save', 'Lejupielādes pogas teksts' );
 		$this->close();
+		$this->open( 'Vārds dienai' );
+		$this->field( 'show_wotd', 'Rādīt “Vārds dienai”', CM::SWITCHER, array( 'return_value' => 'yes' ) );
+		$this->field( 'wotd', 'Vārdi (katrs savā rindā: vārds — nozīme). Katru dienu rāda nākamo.', CM::TEXTAREA, array( 'rows' => 10 ) );
+		$this->close();
 		$this->open( 'Fakti' );
 		$this->rep( 'facts', 'Fakti', array(
 			array( 'num', 'Skaitlis', CM::NUMBER ),
@@ -143,6 +147,9 @@ class LL_Widget_Books extends LL_Widget_Base {
 			array( 'c1', 'Vāka krāsa', CM::COLOR, '#9e3039' ),
 			array( 'c2', 'Joslas krāsa', CM::COLOR, '#5e1a20' ),
 			array( 'ink', 'Teksta krāsa (tukšs = balts)', CM::COLOR ),
+			array( 'about', 'Apraksts (logā, kas atveras, uzklikšķinot grāmatai)', CM::TEXTAREA ),
+			array( 'excerpt', 'Fragments no grāmatas (nav obligāts)', CM::TEXTAREA ),
+			array( 'link', 'Saite “Vairāk par grāmatu”' ),
 		), '{{{ year }}} — {{{ title }}}' );
 		$this->close();
 		$this->open( 'Saraksti' );
@@ -249,4 +256,62 @@ class LL_Widget_Contact extends LL_Widget_Base {
 		$this->close();
 	}
 	protected function render(): void { ll_render_contact( $this->get_settings_for_display() ); }
+}
+
+class LL_Widget_Poem extends LL_Widget_Base {
+	protected $section = 'poem';
+	public function get_name(): string { return 'll-poem'; }
+	public function get_title(): string { return 'LL · Dzejolis no taviem vārdiem'; }
+	public function get_icon(): string { return 'eicon-text'; }
+	protected function register_controls(): void {
+		$this->open();
+		$this->heading_fields();
+		$this->field( 'intro', 'Ievads', CM::TEXTAREA );
+		$this->field( 'empty', 'Teksts uz tukšas lapas' );
+		$this->field( 'words', 'Vārdi (atdalīti ar komatu vai jaunu rindu). Ieteicams: vārdi no Liānas dzejoļiem.', CM::TEXTAREA, array( 'rows' => 8 ) );
+		$this->close();
+	}
+	protected function render(): void { ll_render_poem( $this->get_settings_for_display() ); }
+}
+
+class LL_Widget_Timeline extends LL_Widget_Base {
+	protected $section = 'timeline';
+	public function get_name(): string { return 'll-timeline'; }
+	public function get_title(): string { return 'LL · Laika līnija (Rīgas dome)'; }
+	public function get_icon(): string { return 'eicon-time-line'; }
+	protected function is_dynamic_content(): bool { return true; }
+	protected function register_controls(): void {
+		$this->open();
+		$this->heading_fields();
+		$this->field( 'source', 'Avots', CM::SELECT, array( 'options' => array( 'manual' => 'Saraksts zemāk', 'posts' => 'Ieraksti no kategorijas' ) ) );
+		$cats = array( '' => 'Visas kategorijas' );
+		foreach ( get_categories( array( 'hide_empty' => false ) ) as $c ) { $cats[ $c->term_id ] = $c->name; }
+		$this->field( 'category', 'Kategorija (piem. “Dome”)', CM::SELECT, array( 'options' => $cats, 'condition' => array( 'source' => 'posts' ) ) );
+		$this->field( 'count', 'Ierakstu skaits', CM::NUMBER, array( 'min' => 2, 'max' => 30, 'condition' => array( 'source' => 'posts' ) ) );
+		$this->rep( 'items', 'Notikumi (no vecākā uz jaunāko)', array(
+			array( 'date', 'Datums' ),
+			array( 'title', 'Virsraksts' ),
+			array( 'text', 'Teksts', CM::TEXTAREA ),
+			array( 'video', 'YouTube saite vai ID (nav obligāts)' ),
+			array( 'url', 'Saite (nav obligāta)', CM::URL ),
+		), '{{{ date }}} — {{{ title }}}' );
+		$this->close();
+	}
+	protected function render(): void { ll_render_timeline( $this->get_settings_for_display() ); }
+}
+
+class LL_Widget_Audio extends LL_Widget_Base {
+	protected $section = 'audio';
+	public function get_name(): string { return 'll-audio'; }
+	public function get_title(): string { return 'LL · Dzejolis ar audio'; }
+	public function get_icon(): string { return 'eicon-headphones'; }
+	protected function register_controls(): void {
+		$this->open();
+		$this->heading_fields();
+		$this->field( 'source', 'Avots (piem. krājums un gads)' );
+		$this->field( 'audio', 'Audio ieraksts (mp3, m4a)', CM::MEDIA, array( 'media_types' => array( 'audio' ) ) );
+		$this->field( 'text', 'Dzejoļa teksts (vārdi iedegas, kamēr skan ieraksts)', CM::TEXTAREA, array( 'rows' => 12 ) );
+		$this->close();
+	}
+	protected function render(): void { ll_render_audio( $this->get_settings_for_display() ); }
 }

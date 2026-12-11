@@ -90,6 +90,7 @@ function ll_render_hero( $s = array() ) {
 					<?php if ( ! empty( $a['hint'] ) ) : ?><p class="word-hint" id="<?php echo esc_attr( $fid ); ?>-hint"><?php echo esc_html( $a['hint'] ); ?></p><?php endif; ?>
 				</form>
 				<?php endif; ?>
+				<?php if ( 'yes' === ( $a['show_wotd'] ?? '' ) ) { ll_render_wotd( $a['wotd'] ?? '' ); } ?>
 			</div>
 			<div class="portrait<?php echo $img ? '' : ' no-photo'; ?>" data-tilt>
 				<div class="portrait-frame spot">
@@ -149,7 +150,7 @@ function ll_render_books( $s = array() ) {
 					$style = '--c1:' . sanitize_hex_color( $b['c1'] ) . ';--c2:' . sanitize_hex_color( $b['c2'] ) . ';';
 					if ( ! empty( $b['ink'] ) ) { $style .= '--cink:' . sanitize_hex_color( $b['ink'] ) . ';'; }
 					?>
-					<li class="book" style="<?php echo esc_attr( $style ); ?>" data-tilt>
+					<li class="book" style="<?php echo esc_attr( $style ); ?>" data-tilt data-title="<?php echo esc_attr( $b['title'] ); ?>" data-meta="<?php echo esc_attr( trim( $b['year'] . ' · ' . $b['publisher'], ' ·' ) ); ?>" data-about="<?php echo esc_attr( $b['about'] ?? '' ); ?>" data-excerpt="<?php echo esc_attr( $b['excerpt'] ?? '' ); ?>" data-link="<?php echo esc_url( is_array( $b['link'] ?? '' ) ? ( $b['link']['url'] ?? '' ) : ( $b['link'] ?? '' ) ); ?>">
 						<div class="cover"><span class="cover-title"><?php echo esc_html( $b['title'] ); ?></span><span class="cover-author">Liāna Langa</span></div>
 						<p class="book-meta"><b><?php echo esc_html( $b['year'] ); ?></b> <?php echo esc_html( $b['publisher'] ); ?></p>
 					</li>
@@ -205,7 +206,7 @@ function ll_post_card( $post, $words = 34 ) {
 		'alt'     => $alt,
 		'date'    => get_the_date( 'j. F Y', $post ),
 		'title'   => preg_replace( '/^Liāna Langa:\s*/u', '', get_the_title( $post ) ),
-		'excerpt' => wp_trim_words( $text, $words, '…' ),
+		'excerpt' => wp_trim_words( $text, $img ? $words : max( $words, 110 ), '…' ),
 		'href'    => get_permalink( $post ),
 	);
 }
@@ -369,7 +370,141 @@ function ll_render_front_defaults() {
 	ll_render_books();
 	ll_render_essays();
 	ll_render_quiz();
+	ll_render_poem();
 	ll_render_civic();
+	ll_render_timeline();
 	ll_render_videos();
 	ll_render_contact();
+}
+
+/* ---------- Word of the day (in the hero) ---------- */
+function ll_wotd_pairs( $text ) {
+	$out = array();
+	foreach ( preg_split( '/\r?\n/', (string) $text ) as $line ) {
+		$parts = preg_split( '/\s+[—–-]\s+|:\s+/u', trim( $line ), 2 );
+		if ( '' !== $parts[0] ) { $out[] = array( $parts[0], $parts[1] ?? '' ); }
+	}
+	return $out;
+}
+function ll_render_wotd( $text ) {
+	$pairs = ll_wotd_pairs( $text );
+	if ( ! $pairs ) { return; }
+	$day   = (int) floor( ( time() + (int) wp_date( 'Z' ) ) / DAY_IN_SECONDS );
+	$today = $pairs[ $day % count( $pairs ) ];
+	?>
+	<p class="wotd ll-wotd" data-words="<?php echo esc_attr( wp_json_encode( $pairs ) ); ?>"><span class="wotd-k">Vārds dienai</span><b class="wotd-w" data-dia><?php echo esc_html( $today[0] ); ?></b><span class="wotd-m"><?php echo esc_html( $today[1] ); ?></span><button type="button" class="wotd-share">Dalīties</button></p>
+	<?php
+}
+
+/* ---------- Fridge poetry ---------- */
+function ll_render_poem( $s = array() ) {
+	$a = ll_args( 'poem', $s );
+	?>
+	<section class="section poem"<?php echo ll_anchor( $a ); // phpcs:ignore ?>>
+		<div class="wrap">
+			<div class="head-row"><div><p class="kicker"><?php echo esc_html( $a['kicker'] ); ?></p><h2><?php echo esc_html( $a['title'] ); ?></h2></div></div>
+			<?php if ( $a['intro'] ) : ?><p class="poem-intro"><?php echo esc_html( $a['intro'] ); ?></p><?php endif; ?>
+			<div class="ll-poem" data-words="<?php echo esc_attr( $a['words'] ); ?>">
+				<div class="poem-board" data-empty="<?php echo esc_attr( $a['empty'] ); ?>" aria-label="Tavs dzejolis"></div>
+				<div class="poem-side">
+					<div class="poem-tray" aria-label="Vārdi"></div>
+					<div class="poem-actions">
+						<button class="btn btn-solid btn-sm poem-save" type="button" data-magnet>Lejupielādēt attēlu</button>
+						<button class="btn btn-line btn-sm poem-share" type="button" data-magnet>Dalīties ar saiti</button>
+						<button class="btn btn-line btn-sm poem-new" type="button">Citi vārdi</button>
+						<button class="btn btn-line btn-sm poem-clear" type="button">Notīrīt</button>
+					</div>
+					<p class="poem-hint">Velc vārdu uz lapas vai pieskaries tam. Pieskāriens vārdam uz lapas to noņem.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+	<?php
+}
+
+/* ---------- Council timeline ---------- */
+function ll_render_timeline( $s = array() ) {
+	$a = ll_args( 'timeline', $s );
+	$items = array();
+	if ( 'posts' === ( $a['source'] ?? '' ) ) {
+		$q = new WP_Query( array(
+			'posts_per_page'      => max( 1, (int) $a['count'] ),
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+			'cat'                 => $a['category'] ? (int) $a['category'] : 0,
+			'order'               => 'DESC',
+		) );
+		foreach ( array_reverse( $q->posts ) as $p ) {
+			$c = ll_post_card( $p, 22 );
+			$items[] = array( 'date' => $c['date'], 'title' => $c['title'], 'text' => $c['excerpt'], 'video' => '', 'url' => $c['href'], 'img' => $c['img'] );
+		}
+		wp_reset_postdata();
+	}
+	if ( ! $items ) {
+		foreach ( (array) $a['items'] as $i ) {
+			$u = $i['url'] ?? '';
+			$u = is_array( $u ) ? ( $u['url'] ?? '' ) : $u;
+			$items[] = array( 'date' => $i['date'], 'title' => $i['title'], 'text' => $i['text'], 'video' => $i['video'] ?? '', 'url' => $u, 'img' => '' );
+		}
+	}
+	?>
+	<section class="section timeline"<?php echo ll_anchor( $a ); // phpcs:ignore ?>>
+		<div class="wrap">
+			<div class="head-row">
+				<div><p class="kicker"><?php echo esc_html( $a['kicker'] ); ?></p><h2><?php echo esc_html( $a['title'] ); ?></h2></div>
+				<div class="tl-nav"><button class="btn btn-line btn-sm tl-prev" type="button" aria-label="Iepriekšējais">←</button><button class="btn btn-line btn-sm tl-next" type="button" aria-label="Nākamais">→</button></div>
+			</div>
+		</div>
+		<div class="ll-timeline">
+			<div class="tl-line" aria-hidden="true"><i></i></div>
+			<ol class="tl-track" tabindex="0" aria-label="Laika līnija">
+				<?php foreach ( $items as $i ) :
+					$vid = trim( (string) $i['video'] );
+					if ( preg_match( '~(?:v=|youtu\.be/|embed/|shorts/)([\w-]{11})~', $vid, $m ) ) { $vid = $m[1]; }
+					if ( ! preg_match( '/^[\w-]{11}$/', $vid ) ) { $vid = ''; }
+					?>
+					<li class="tl-item">
+						<span class="tl-date"><?php echo esc_html( $i['date'] ); ?></span>
+						<h3><?php echo esc_html( $i['title'] ); ?></h3>
+						<?php if ( $i['text'] ) : ?><p><?php echo esc_html( $i['text'] ); ?></p><?php endif; ?>
+						<?php if ( $vid ) : ?>
+							<a class="tl-video" href="<?php echo esc_url( 'https://www.youtube.com/watch?v=' . $vid ); ?>" data-id="<?php echo esc_attr( $vid ); ?>" aria-label="<?php echo esc_attr( 'Video: ' . $i['title'] ); ?>"><img src="<?php echo esc_url( 'https://i.ytimg.com/vi/' . $vid . '/hqdefault.jpg' ); ?>" alt="" loading="lazy" width="480" height="270"></a>
+						<?php elseif ( ! empty( $i['img'] ) ) : ?>
+							<a class="tl-video tl-img" href="<?php echo esc_url( $i['url'] ); ?>"><img src="<?php echo esc_url( $i['img'] ); ?>" alt="" loading="lazy"></a>
+						<?php endif; ?>
+						<?php if ( $i['url'] ) : ?><a href="<?php echo esc_url( $i['url'] ); ?>">Lasīt vairāk →</a><?php endif; ?>
+					</li>
+				<?php endforeach; ?>
+			</ol>
+		</div>
+	</section>
+	<?php
+}
+
+/* ---------- Poem with audio ---------- */
+function ll_render_audio( $s = array() ) {
+	$a   = ll_args( 'audio', $s );
+	$src = is_array( $a['audio'] ) ? ( $a['audio']['url'] ?? '' ) : (string) $a['audio'];
+	$txt = trim( (string) $a['text'] );
+	$editor = function_exists( 'll_is_elementor_preview' ) && ll_is_elementor_preview();
+	if ( ( ! $src || '' === $txt ) && ! $editor ) { return; }
+	?>
+	<section class="section audio-poem"<?php echo ll_anchor( $a ); // phpcs:ignore ?>>
+		<div class="wrap split">
+			<div>
+				<p class="kicker"><?php echo esc_html( $a['kicker'] ); ?></p>
+				<?php if ( $a['title'] ) : ?><h2><?php echo esc_html( $a['title'] ); ?></h2><?php endif; ?>
+				<?php if ( $a['source'] ) : ?><p class="audio-source"><?php echo esc_html( $a['source'] ); ?></p><?php endif; ?>
+			</div>
+			<?php if ( $src && '' !== $txt ) : ?>
+			<div class="ll-audio" data-src="<?php echo esc_url( $src ); ?>">
+				<div class="audio-top"><button class="audio-play" type="button" aria-label="Atskaņot" aria-pressed="false"></button><div class="audio-bar"><i></i></div></div>
+				<p class="poem-text"><?php echo esc_html( $txt ); ?></p>
+			</div>
+			<?php else : ?>
+			<p class="audio-empty">Pievieno audio ierakstu un dzejoļa tekstu logrīka iestatījumos. Lapā sadaļa parādīsies, kad būs abi.</p>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php
 }

@@ -49,3 +49,14 @@ Izskats → Pielāgot → **Liāna Langa: ielāde un animācija**:
 - **Teksta burtu ieripošana:** viss teksts sākumā neredzams; katrā sadaļā vispirms ieripo virsraksti, pēc tam pārējais teksts. Atsevišķam elementam to var izslēgt ar atribūtu `data-no-roll`.
 
 Lietotājiem ar ieslēgtu “samazināt kustību” un Elementor redaktorā animācijas nav.
+
+## Interaktīvās sadaļas (1.3.0)
+
+- **Vārds dienai** (galvenē): Elementor “LL · Galvene” → Vārds dienai. Katrā rindā `vārds — nozīme`; katru dienu rāda nākamo.
+- **Dzejolis no taviem vārdiem** (`LL · Dzejolis no taviem vārdiem`): vārdus velk uz lapas, rezultātu lejupielādē kā attēlu vai dalās ar saiti (`?dzejolis=…`). Vārdu sarakstu ieteicams aizstāt ar vārdiem no Liānas dzejoļiem.
+- **Spēle**: režīms “Ar laiku: 30 sekundes”, sērija, rezultāta attēls.
+- **Grāmatas**: uzklikšķinot atveras logs ar aprakstu, fragmentu (ja ievadīts) un saiti.
+- **Laika līnija** (`LL · Laika līnija (Rīgas dome)`): saraksts vai ieraksti no kategorijas, piem. “Dome”.
+- **Dzejolis ar audio** (`LL · Dzejolis ar audio`): augšupielādē ierakstu un ievadi tekstu; vārdi iedegas, kamēr skan. Bez abiem sadaļa lapā nerādās.
+- Karoga josla kreisajā malā (platos ekrānos), tintes pēdas uz virsrakstiem, fona burti uzraksta ierakstīto vārdu, garumzīmes iedegas uz citātiem.
+- Rakstu lapā kartītes bez attēla rāda vairāk teksta rindu, lai būtu tikpat augstas kā kartītes ar attēlu.

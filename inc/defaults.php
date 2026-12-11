@@ -24,6 +24,8 @@ function ll_defaults() {
 			'btn_make'    => 'Uzburt vārdu',
 			'btn_save'    => 'Lejupielādēt attēlu',
 			'image'       => array( 'url' => '' ),
+			'show_wotd'   => 'yes',
+			'wotd'        => "veldze — patīkams vēsums, atspirdzinājums\natvasara — silts, saulains laiks rudenī\nmijkrēslis — pustumsa starp dienu un nakti\nvakarblāzma — debesu sārtums pēc saulrieta\nausma — rīta gaisma pirms saullēkta\nrasa — sīki ūdens pilieni uz zāles agrā rītā\nsarma — ledus kristāli uz kokiem un vadiem salā\ndzintars — sacietējuši senu koku sveķi, Baltijas zelts\nvelēna — zemes virskārta, ko satur zāles saknes\nšalkoņa — koku vai jūras troksnis vējā\nčaukstēt — sausi un klusi skanēt, kā lapām zem kājām\npūpols — pūkains kārkla pumpurs pavasarī\nvizbulīte — agrs pavasara zieds mežā\nsmilga — gara, tieva zāle\nvārpa — graudaugu stiebra galotne ar graudiem\nkamene — liela, pūkaina bite\ndzērve — liels gājputns ar tālu skanošu balsi\npavards — vieta mājā, kur kurina uguni\ndzija — vērpts pavediens adīšanai\nklēts — ēka graudu un mantu glabāšanai\nlāsteka — ledus vārpsta, kas karājas pie jumta malas\nputenis — sniegs, ko nes stiprs vējš\nzīle — ozola auglis; arī neliels meža putns\npaegle — kadiķis, mūžzaļš skujkoku krūms",
 			'facts'       => array(
 				array( 'num' => '6', 'suffix' => '', 'label' => 'grāmatas: dzeja un proza, 1997–2018' ),
 				array( 'num' => '10', 'suffix' => '+', 'label' => 'valodas, kurās tulkota dzeja' ),
@@ -52,12 +54,12 @@ function ll_defaults() {
 			'btn_text' => 'Skatīt literatura.lv',
 			'btn_url'  => array( 'url' => 'https://www.literatura.lv/personas/liana-langa', 'is_external' => 'on' ),
 			'books'    => array(
-				array( 'title' => 'Velēnu kleita', 'year' => '2018', 'publisher' => 'Neputns', 'c1' => '#9e3039', 'c2' => '#5e1a20', 'ink' => '' ),
-				array( 'title' => 'Vilkogas', 'year' => '2010', 'publisher' => 'Neputns', 'c1' => '#5e1a20', 'c2' => '#9e3039', 'ink' => '' ),
-				array( 'title' => 'Es varēju nesteigties', 'year' => '2008', 'publisher' => 'Lietusdārzs, proza', 'c1' => '#ffffff', 'c2' => '#9e3039', 'ink' => '#161616' ),
-				array( 'title' => 'Antenu burtnīca', 'year' => '2006', 'publisher' => 'Neputns', 'c1' => '#7a2129', 'c2' => '#161616', 'ink' => '' ),
-				array( 'title' => 'Iepūt taurītē, Skorpion!', 'year' => '2001', 'publisher' => 'Jaunā Daugava', 'c1' => '#161616', 'c2' => '#9e3039', 'ink' => '' ),
-				array( 'title' => 'Te debesis, te ciparnīca', 'year' => '1997', 'publisher' => 'Daugava', 'c1' => '#ffffff', 'c2' => '#5e1a20', 'ink' => '#5e1a20' ),
+				array( 'title' => 'Velēnu kleita', 'year' => '2018', 'publisher' => 'Neputns', 'about' => 'Dzejoļu krājums.', 'excerpt' => '', 'link' => 'https://www.literatura.lv/personas/liana-langa', 'c1' => '#9e3039', 'c2' => '#5e1a20', 'ink' => '' ),
+				array( 'title' => 'Vilkogas', 'year' => '2010', 'publisher' => 'Neputns', 'about' => 'Dzejoļu krājums. Latvijas Literatūras gada balva un Dienas Kultūras gada balva, 2010.', 'excerpt' => '', 'link' => 'https://www.literatura.lv/personas/liana-langa', 'c1' => '#5e1a20', 'c2' => '#9e3039', 'ink' => '' ),
+				array( 'title' => 'Es varēju nesteigties', 'year' => '2008', 'publisher' => 'Lietusdārzs, proza', 'about' => 'Ceļojumu eseju grāmata, prozā.', 'excerpt' => '', 'link' => 'https://www.literatura.lv/personas/liana-langa', 'c1' => '#ffffff', 'c2' => '#9e3039', 'ink' => '#161616' ),
+				array( 'title' => 'Antenu burtnīca', 'year' => '2006', 'publisher' => 'Neputns', 'about' => 'Dzejoļu krājums. Dzejas dienu balva, 2006. Čehiski: Sešit antén, Prāga, 2010.', 'excerpt' => '', 'link' => 'https://www.literatura.lv/personas/liana-langa', 'c1' => '#7a2129', 'c2' => '#161616', 'ink' => '' ),
+				array( 'title' => 'Iepūt taurītē, Skorpion!', 'year' => '2001', 'publisher' => 'Jaunā Daugava', 'about' => 'Dzejoļu krājums. Latvijas Literatūras gada balva, 2002.', 'excerpt' => '', 'link' => 'https://www.literatura.lv/personas/liana-langa', 'c1' => '#161616', 'c2' => '#9e3039', 'ink' => '' ),
+				array( 'title' => 'Te debesis, te ciparnīca', 'year' => '1997', 'publisher' => 'Daugava', 'about' => 'Debijas dzejoļu krājums. Dzejas dienu balva, 1997.', 'excerpt' => '', 'link' => 'https://www.literatura.lv/personas/liana-langa', 'c1' => '#ffffff', 'c2' => '#5e1a20', 'ink' => '#5e1a20' ),
 			),
 			'list1_title' => 'Balvas',
 			'list1' => array(
@@ -116,9 +118,17 @@ function ll_defaults() {
 				array( 'w' => 'Vīkends', 'a' => 'Nedēļas nogale', 'x' => "Nedēļgals\nVīkendiņš\nBrīvdeņi" ),
 			),
 		),
+		'poem' => array(
+			'anchor' => 'dzejolis',
+			'kicker' => '05 / Dzejolis',
+			'title'  => 'Dzejolis no taviem vārdiem',
+			'intro'  => 'Velc vārdus uz lapas un saliec savu dzejoli. Tad lejupielādē to kā attēlu vai dalies ar saiti.',
+			'empty'  => 'Velc vārdus šeit vai pieskaries vārdam',
+			'words'  => 'valoda, vārds, dzintars, jūra, zeme, debesis, sirds, gaisma, ēna, nakts, rīts, vakars, mežs, upe, akmens, putns, vējš, lietus, sniegs, uguns, maize, māja, ceļš, logs, zvaigzne, saule, mēness, liepa, ozols, rasa, atmiņa, klusums, dziesma, brīvība, laiks, sapnis, balss, māte, pilsēta, Rīga, dzimtene, vasara, ziema, rudens, ir, būs, bija, dzied, deg, zied, aug, gaida, sauc, atceras, klusē, lido, krīt, mirdz, elpo, runā, sargā, mīl, nāk, es, tu, mēs, mans, tava, mūsu, un, bet, kā, kur, kad, vēl, jau, nekad, vienmēr, šodien, klusi, tālu, tuvu, viss, balts, sarkans, silts, jauns, tikai, bez, ar, pār, zem',
+		),
 		'civic' => array(
 			'anchor' => 'sabiedriba',
-			'kicker' => '05 / Sabiedriskā darbība',
+			'kicker' => '06 / Sabiedriskā darbība',
 			'title'  => 'Rīgas dome un latviešu valoda',
 			'lead'   => 'Rīgas domes deputāte no Nacionālās apvienības “Visu Latvijai!”–“Tēvzemei un Brīvībai/LNNK”. Iestājas par latviešu valodas un kultūras saglabāšanu un stiprināšanu.',
 			'rows'   => array(
@@ -128,9 +138,31 @@ function ll_defaults() {
 				array( 'label' => 'Runā latviski!', 'value' => '<a href="https://runalatviski.latvijai.lv/" target="_blank" rel="noopener">runalatviski.latvijai.lv</a>' ),
 			),
 		),
+		'timeline' => array(
+			'anchor' => 'dome',
+			'kicker' => '07 / Rīgas dome',
+			'title'  => 'Darbs Rīgas domē: laika līnija',
+			'source' => 'manual',
+			'count'  => 10,
+			'category' => '',
+			'items'  => array(
+				array( 'date' => '2022', 'title' => '“Atkrievisko Latviju”', 'text' => 'Kampaņa sociālajos tīklos kopš 2022. gada.', 'video' => '', 'url' => array( 'url' => '' ) ),
+				array( 'date' => '2025', 'title' => 'Ievēlēta Rīgas domē', 'text' => 'Deputāte no Nacionālās apvienības, ievēlēta 2025. gada pašvaldību vēlēšanās.', 'video' => '', 'url' => array( 'url' => '' ) ),
+				array( 'date' => '08.07.2026', 'title' => 'Debašu runa Rīgas domē', 'text' => '', 'video' => 'I8fNrfTlUH8', 'url' => array( 'url' => '' ) ),
+				array( 'date' => '25.11.2026', 'title' => '“Latvijai jābūt latviskai”', 'text' => 'Rīgas domes sēde.', 'video' => 'IhUmh_cnf6o', 'url' => array( 'url' => '' ) ),
+			),
+		),
+		'audio' => array(
+			'anchor' => 'dzeja',
+			'kicker' => 'Dzeja ar balsi',
+			'title'  => '',
+			'source' => '',
+			'audio'  => array( 'url' => '' ),
+			'text'   => '',
+		),
 		'videos' => array(
 			'anchor'   => 'video',
-			'kicker'   => '06 / Video',
+			'kicker'   => '08 / Video',
 			'title'    => 'Runas Rīgas domē un intervijas',
 			'btn_text' => 'Atvērt YouTube kanālu',
 			'btn_url'  => array( 'url' => get_theme_mod( 'll_youtube', 'https://www.youtube.com/@Liana_Langa' ), 'is_external' => 'on' ),
@@ -145,7 +177,7 @@ function ll_defaults() {
 		),
 		'contact' => array(
 			'anchor' => 'kontakti',
-			'kicker' => '07 / Kontakti',
+			'kicker' => '09 / Kontakti',
 			'title'  => 'Uzaicinājumi, intervijas un jautājumi',
 			'email'  => $email,
 			'links'  => array(
