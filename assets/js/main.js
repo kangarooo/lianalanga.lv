@@ -445,4 +445,5 @@ if (pimg) { const fail = () => portrait.classList.add("no-photo"); if (pimg.comp
   start();
 })();
 
-document.getElementById("year").textContent = new Date().getFullYear();
+{ const y = document.getElementById("year"), now = new Date().getFullYear(), from = +y.dataset.from || now;
+  y.textContent = from < now ? `${from}–${now}` : String(now); }
