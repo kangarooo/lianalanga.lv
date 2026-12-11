@@ -166,6 +166,64 @@ function ll_render_books( $s = array() ) {
 	<?php
 }
 
+/**
+ * Card data for a post: source label, clean title, short excerpt.
+ * Her articles begin with a source line such as
+ *   "Avots: TELOS.LV …"  or  "Avots: LA.LV Liāna Langa, “Latvijas Avīze”, AS “Latvijas Mediji” …".
+ * That line becomes the card's source label and is removed from the excerpt.
+ */
+function ll_post_card( $post, $words = 34 ) {
+	$post = get_post( $post );
+	$raw  = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
+	$raw  = preg_replace( '~</?(p|br|div|h[1-6]|li|ul|ol|blockquote|figure|figcaption|tr|td)\b[^>]*>~i', ' ', strip_shortcodes( $raw ) );
+	$text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $raw ) ) );
+	$text = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
+	$src  = '';
+	if ( preg_match( '/^Avots:\s*(\S+)\s*/u', $text, $m ) ) {
+		$text = substr( $text, strlen( $m[0] ) );
+		$map  = array( 'TELOS.LV' => 'Telos', 'LA.LV' => 'Latvijas Avīze', 'LSM.LV' => 'LSM', 'DELFI.LV' => 'Delfi', 'TVNET.LV' => 'TVNET', 'LVPORTALS.LV' => 'LV portāls' );
+		$src  = isset( $map[ strtoupper( $m[1] ) ] ) ? $map[ strtoupper( $m[1] ) ] : rtrim( $m[1], '.:' );
+		// "Liāna Langa, “Kultūrzīmes”, AS “Latvijas Mediji”" → publication name, then drop the byline
+		if ( preg_match( '/^Liāna Langa,\s*[„“"]([^”"]+)[”"](?:,\s*AS\s*[„“"][^”"]+[”"])?\s*/u', $text, $b ) ) {
+			$src  = $b[1];
+			$text = substr( $text, strlen( $b[0] ) );
+		}
+	}
+	if ( ! $src ) {
+		$cat = get_the_category( $post->ID );
+		$src = ( $cat && 'uncategorized' !== $cat[0]->slug ) ? $cat[0]->name : '';
+	}
+	/* Image: the featured image, or else the first image in the article. */
+	$img = get_the_post_thumbnail_url( $post, 'medium_large' );
+	$alt = $img ? get_post_meta( get_post_thumbnail_id( $post ), '_wp_attachment_image_alt', true ) : '';
+	if ( ! $img && preg_match( '/<img[^>]+src=["\']([^"\']+)["\']/i', $post->post_content, $im ) ) {
+		$img = $im[1];
+	}
+	return array(
+		'src'     => $src,
+		'img'     => $img,
+		'alt'     => $alt,
+		'date'    => get_the_date( 'j. F Y', $post ),
+		'title'   => preg_replace( '/^Liāna Langa:\s*/u', '', get_the_title( $post ) ),
+		'excerpt' => wp_trim_words( $text, $words, '…' ),
+		'href'    => get_permalink( $post ),
+	);
+}
+
+/** One article card (used by the news page and the Essays widget). */
+function ll_essay_card( $c, $link_text = 'Lasīt rakstu', $show_excerpt = true ) {
+	$has_img = $show_excerpt && ! empty( $c['img'] );
+	echo '<li><a class="essay spot' . ( $has_img ? ' has-img' : '' ) . '" href="' . esc_url( $c['href'] ) . '">';
+	if ( $has_img ) {
+		echo '<span class="thumb"><img src="' . esc_url( $c['img'] ) . '" alt="' . esc_attr( $c['alt'] ?? '' ) . '" loading="lazy" decoding="async"></span>';
+	}
+	$meta = array_filter( array( $c['src'] ?? '', $show_excerpt ? ( $c['date'] ?? '' ) : '' ) );
+	echo '<span class="src">' . esc_html( implode( ' · ', $meta ) ) . '</span>';
+	echo '<span class="t">' . esc_html( $c['title'] ) . '</span>';
+	if ( $show_excerpt && ! empty( $c['excerpt'] ) ) { echo '<span class="ex"><span>' . esc_html( $c['excerpt'] ) . '</span></span>'; }
+	echo '<span class="go">' . esc_html( $link_text ) . '</span></a></li>';
+}
+
 /* ---------- Essays (latest posts or manual list) ---------- */
 function ll_render_essays( $s = array() ) {
 	$a = ll_args( 'essays', $s );
@@ -179,12 +237,7 @@ function ll_render_essays( $s = array() ) {
 			'cat'                 => $a['category'] ? (int) $a['category'] : 0,
 		) );
 		foreach ( $q->posts as $p ) {
-			$cat = get_the_category( $p->ID );
-			$cards[] = array(
-				'src'   => $cat ? $cat[0]->name : get_the_date( 'Y', $p ),
-				'title' => preg_replace( '/^Liāna Langa:\s*/u', '', get_the_title( $p ) ),
-				'href'  => get_permalink( $p ),
-			);
+			$cards[] = ll_post_card( $p, 22 );
 		}
 		wp_reset_postdata();
 	}
@@ -199,9 +252,7 @@ function ll_render_essays( $s = array() ) {
 		<div class="wrap">
 			<?php ll_head( $a ); ?>
 			<ul class="essay-grid">
-				<?php foreach ( $cards as $c ) : ?>
-					<li><a class="essay spot" href="<?php echo esc_url( $c['href'] ); ?>"><span class="src"><?php echo esc_html( $c['src'] ); ?></span><span class="t"><?php echo esc_html( $c['title'] ); ?></span><span class="go"><?php echo esc_html( $a['link_text'] ); ?></span></a></li>
-				<?php endforeach; ?>
+				<?php foreach ( $cards as $c ) { ll_essay_card( $c, $a['link_text'], 'yes' === $a['show_excerpt'] ); } ?>
 			</ul>
 		</div>
 	</section>

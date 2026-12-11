@@ -170,6 +170,7 @@ class LL_Widget_Essays extends LL_Widget_Base {
 		foreach ( get_categories( array( 'hide_empty' => false ) ) as $c ) { $cats[ $c->term_id ] = $c->name; }
 		$this->field( 'category', 'Kategorija', CM::SELECT, array( 'options' => $cats, 'condition' => array( 'source' => 'posts' ) ) );
 		$this->field( 'link_text', 'Saites teksts kartītē' );
+		$this->field( 'show_excerpt', 'Rādīt attēlu, datumu un ievadu (3 rindas)', CM::SWITCHER, array( 'return_value' => 'yes', 'condition' => array( 'source' => 'posts' ) ) );
 		$this->rep( 'items', 'Raksti (ja nav ierakstu vai izvēlēts saraksts)', array(
 			array( 'src', 'Izdevums' ),
 			array( 'title', 'Virsraksts' ),

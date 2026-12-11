@@ -16,13 +16,7 @@ get_header();
 			</div><?php get_search_form(); ?></div>
 			<?php if ( have_posts() ) : ?>
 				<ul class="essay-grid">
-					<?php while ( have_posts() ) : the_post(); $cats = get_the_category(); ?>
-						<li><a class="essay spot" href="<?php the_permalink(); ?>">
-							<span class="src"><?php echo esc_html( $cats ? $cats[0]->name : get_the_date( 'Y' ) ); ?></span>
-							<span class="t"><?php echo esc_html( preg_replace( '/^Liāna Langa:\s*/u', '', get_the_title() ) ); ?></span>
-							<span class="go">Lasīt rakstu</span>
-						</a></li>
-					<?php endwhile; ?>
+					<?php while ( have_posts() ) : the_post(); ll_essay_card( ll_post_card( get_post() ) ); endwhile; ?>
 				</ul>
 				<div class="pagination"><?php the_posts_pagination( array( 'mid_size' => 1, 'prev_text' => '←', 'next_text' => '→' ) ); ?></div>
 			<?php else : ?>

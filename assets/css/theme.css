@@ -246,6 +246,13 @@ html, body { transition: background-color .4s; }
 .essay:hover::before { transform: none; }
 .essay .src { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--carmine-hi); }
 .essay .t { font: 500 25px/1.2 var(--serif); margin: 14px 0 24px; flex: 1; }
+.essay .ex + .go, .essay .t:has(+ .ex) { flex: none; }
+.essay .t:has(+ .ex) { margin-bottom: 12px; }
+.essay .thumb { display: block; margin: -28px -28px 20px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); border-bottom: 1px solid var(--line); }
+.essay .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.essay:hover .thumb img { transform: scale(1.03); }
+.essay .ex { flex: 1; margin: 0 0 22px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.essay .ex > span { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .essay .go { font: 500 12px var(--mono); letter-spacing: .06em; color: var(--ink-2); }
 .essay .go::after { content: " →"; display: inline-block; transition: transform .25s var(--ease); }
 .essay:hover .go { color: var(--strong); }

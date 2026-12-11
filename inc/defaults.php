@@ -86,6 +86,7 @@ function ll_defaults() {
 			'count'    => 6,
 			'category' => '',
 			'link_text'=> 'Lasīt rakstu',
+			'show_excerpt' => '',
 			'items'    => array(
 				array( 'src' => 'Viedoklis', 'title' => 'Termins “krievvalodīgie” ir jāizņem no saziņas aprites', 'url' => array( 'url' => '/liana-langa-termins-krievvalodigie-ir-jaiznem-no-sazinas-aprites/' ) ),
 				array( 'src' => 'Telos', 'title' => 'Okupeklim nebija nākotnes', 'url' => array( 'url' => '/okupeklim-nebija-nakotnes/' ) ),
