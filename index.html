@@ -22,9 +22,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612112355">
-  <link rel="stylesheet" href="assets/css/reveal.css?v=202612112355">
-  <script src="assets/js/reveal.js?v=202612112355" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=202612120030">
+  <link rel="stylesheet" href="assets/css/reveal.css?v=202612120030">
+  <link rel="stylesheet" href="assets/css/extras.css?v=202612120030">
+  <script src="assets/js/reveal.js?v=202612120030" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -105,6 +106,8 @@
             </div>
             <p class="word-hint" id="word-hint">Enter — uzburt · Ctrl+Enter — jauna rinda · līdz 4 rindām</p>
           </form>
+          <!-- word of the day: the list is in assets/js/extras.js (WOTD), or set data-words='[["vārds","nozīme"], …]' -->
+          <p class="wotd ll-wotd"><span class="wotd-k">Vārds dienai</span><b class="wotd-w" data-dia>veldze</b><span class="wotd-m">patīkams vēsums, atspirdzinājums</span><button type="button" class="wotd-share">Dalīties</button></p>
         </div>
         <div class="portrait" data-tilt>
           <!-- Foto: assets/img/liana_langa.jpg (4:5). Bez tā rāda karogu; ar to karogs paliek kā 8px rāmis (--flag-edge). -->
@@ -177,27 +180,27 @@
         </div>
 
         <ol class="shelf">
-          <li class="book" style="--c1:#9e3039;--c2:#5e1a20" data-tilt>
+          <li class="book" style="--c1:#9e3039;--c2:#5e1a20" data-tilt data-title="Velēnu kleita" data-meta="2018 · Neputns" data-about="Dzejoļu krājums." data-excerpt="" data-link="https://www.literatura.lv/personas/liana-langa">
             <div class="cover"><span class="cover-title">Velēnu kleita</span><span class="cover-author">Liāna Langa</span></div>
             <p class="book-meta"><b>2018</b> Neputns</p>
           </li>
-          <li class="book" style="--c1:#5e1a20;--c2:#9e3039" data-tilt>
+          <li class="book" style="--c1:#5e1a20;--c2:#9e3039" data-tilt data-title="Vilkogas" data-meta="2010 · Neputns" data-about="Dzejoļu krājums. Latvijas Literatūras gada balva un Dienas Kultūras gada balva, 2010." data-excerpt="" data-link="https://www.literatura.lv/personas/liana-langa">
             <div class="cover"><span class="cover-title">Vilkogas</span><span class="cover-author">Liāna Langa</span></div>
             <p class="book-meta"><b>2010</b> Neputns</p>
           </li>
-          <li class="book" style="--c1:#ffffff;--c2:#9e3039;--cink:#161616" data-tilt>
+          <li class="book" style="--c1:#ffffff;--c2:#9e3039;--cink:#161616" data-tilt data-title="Es varēju nesteigties" data-meta="2008 · Lietusdārzs, proza" data-about="Ceļojumu eseju grāmata, prozā." data-excerpt="" data-link="https://www.literatura.lv/personas/liana-langa">
             <div class="cover"><span class="cover-title">Es varēju nesteigties</span><span class="cover-author">Liāna Langa</span></div>
             <p class="book-meta"><b>2008</b> Lietusdārzs, proza</p>
           </li>
-          <li class="book" style="--c1:#7a2129;--c2:#161616" data-tilt>
+          <li class="book" style="--c1:#7a2129;--c2:#161616" data-tilt data-title="Antenu burtnīca" data-meta="2006 · Neputns" data-about="Dzejoļu krājums. Dzejas dienu balva, 2006. Čehiski: Sešit antén, Prāga, 2010." data-excerpt="" data-link="https://www.literatura.lv/personas/liana-langa">
             <div class="cover"><span class="cover-title">Antenu burtnīca</span><span class="cover-author">Liāna Langa</span></div>
             <p class="book-meta"><b>2006</b> Neputns</p>
           </li>
-          <li class="book" style="--c1:#161616;--c2:#9e3039" data-tilt>
+          <li class="book" style="--c1:#161616;--c2:#9e3039" data-tilt data-title="Iepūt taurītē, Skorpion!" data-meta="2001 · Jaunā Daugava" data-about="Dzejoļu krājums. Latvijas Literatūras gada balva, 2002." data-excerpt="" data-link="https://www.literatura.lv/personas/liana-langa">
             <div class="cover"><span class="cover-title">Iepūt taurītē, Skorpion!</span><span class="cover-author">Liāna Langa</span></div>
             <p class="book-meta"><b>2001</b> Jaunā Daugava</p>
           </li>
-          <li class="book" style="--c1:#ffffff;--c2:#5e1a20;--cink:#5e1a20" data-tilt>
+          <li class="book" style="--c1:#ffffff;--c2:#5e1a20;--cink:#5e1a20" data-tilt data-title="Te debesis, te ciparnīca" data-meta="1997 · Daugava" data-about="Debijas dzejoļu krājums. Dzejas dienu balva, 1997." data-excerpt="" data-link="https://www.literatura.lv/personas/liana-langa">
             <div class="cover"><span class="cover-title">Te debesis, te ciparnīca</span><span class="cover-author">Liāna Langa</span></div>
             <p class="book-meta"><b>1997</b> Daugava</p>
           </li>
@@ -265,16 +268,16 @@
             Desmit vārdi, ko dzirdam ikdienā. Atrodi latvisko. Pārbaudi sevi un izaicini draugus.
           </p>
         </div>
-        <div class="quiz spot" id="quiz" aria-live="polite">
-          <div class="quiz-top"><span id="q-step">1 / 10</span><span id="q-score">0 punkti</span></div>
-          <p class="quiz-word" id="q-word">…</p>
+        <div class="quiz spot ll-quiz" aria-live="polite" data-quiz="[{&quot;w&quot;: &quot;Okei&quot;, &quot;a&quot;: &quot;Labi&quot;, &quot;x&quot;: [&quot;Okejs&quot;, &quot;Oukei&quot;, &quot;Normuļ&quot;]}, {&quot;w&quot;: &quot;Sorry&quot;, &quot;a&quot;: &quot;Atvainojiet&quot;, &quot;x&quot;: [&quot;Sorrī&quot;, &quot;Izviņi&quot;, &quot;Pardon&quot;]}, {&quot;w&quot;: &quot;Deadline&quot;, &quot;a&quot;: &quot;Termiņš&quot;, &quot;x&quot;: [&quot;Dedlains&quot;, &quot;Galalīnija&quot;, &quot;Beiglaiks&quot;]}, {&quot;w&quot;: &quot;Feedback&quot;, &quot;a&quot;: &quot;Atgriezeniskā saite&quot;, &quot;x&quot;: [&quot;Fīdbeks&quot;, &quot;Atbarojums&quot;, &quot;Barība atpakaļ&quot;]}, {&quot;w&quot;: &quot;Davai!&quot;, &quot;a&quot;: &quot;Aiziet!&quot;, &quot;x&quot;: [&quot;Dovai!&quot;, &quot;Davaj!&quot;, &quot;Nu, davai!&quot;]}, {&quot;w&quot;: &quot;Šopings&quot;, &quot;a&quot;: &quot;Iepirkšanās&quot;, &quot;x&quot;: [&quot;Šopošana&quot;, &quot;Pirkings&quot;, &quot;Šopinga gājiens&quot;]}, {&quot;w&quot;: &quot;Noutbuks&quot;, &quot;a&quot;: &quot;Klēpjdators&quot;, &quot;x&quot;: [&quot;Laptopis&quot;, &quot;Lepis&quot;, &quot;Nouts&quot;]}, {&quot;w&quot;: &quot;Brauzeris&quot;, &quot;a&quot;: &quot;Pārlūkprogramma&quot;, &quot;x&quot;: [&quot;Brauzers&quot;, &quot;Pārlaidējs&quot;, &quot;Skatītājs&quot;]}, {&quot;w&quot;: &quot;Meilis&quot;, &quot;a&quot;: &quot;E-pasts&quot;, &quot;x&quot;: [&quot;Imeils&quot;, &quot;Meils&quot;, &quot;Pastiņš&quot;]}, {&quot;w&quot;: &quot;Vīkends&quot;, &quot;a&quot;: &quot;Nedēļas nogale&quot;, &quot;x&quot;: [&quot;Nedēļgals&quot;, &quot;Vīkendiņš&quot;, &quot;Brīvdeņi&quot;]}]" data-share="Es ieguvu {score}/{total} spēlē “Runā latviski!”. Pamēģini arī tu:">
+          <div class="quiz-top"><span class="q-step">1 / 10</span><span class="q-score">0 punkti</span></div>
+          <p class="quiz-word q-word">Okei</p>
           <p class="quiz-hint">Kā to pateikt latviski?</p>
-          <div class="quiz-options" id="q-options"></div>
-          <div class="quiz-end" id="q-end" hidden>
-            <p class="quiz-result" id="q-result"></p>
+          <div class="quiz-options q-options"></div>
+          <div class="quiz-end q-end" hidden>
+            <p class="quiz-result q-result"></p>
             <div class="quiz-actions">
-              <button class="btn btn-solid" type="button" id="q-share" data-magnet>Dalīties ar rezultātu</button>
-              <button class="btn btn-line" type="button" id="q-again" data-magnet>Spēlēt vēlreiz</button>
+              <button class="btn btn-solid q-share" type="button" data-magnet>Dalīties ar rezultātu</button>
+              <button class="btn btn-line q-again" type="button" data-magnet>Spēlēt vēlreiz</button>
             </div>
           </div>
         </div>
@@ -282,10 +285,31 @@
     </section>
 
     <!-- SABIEDRISKĀ DARBĪBA -->
+    <section class="section poem" id="dzejolis">
+      <div class="wrap">
+        <div class="head-row"><div><p class="kicker">05 / Dzejolis</p><h2>Dzejolis no taviem vārdiem</h2></div></div>
+        <p class="poem-intro">Velc vārdus uz lapas un saliec savu dzejoli. Tad lejupielādē to kā attēlu vai dalies ar saiti.</p>
+        <!-- words: data-words (comma separated). Best: words from Liāna's poems. -->
+        <div class="ll-poem" data-words="valoda, vārds, dzintars, jūra, zeme, debesis, sirds, gaisma, ēna, nakts, rīts, vakars, mežs, upe, akmens, putns, vējš, lietus, sniegs, uguns, maize, māja, ceļš, logs, zvaigzne, saule, mēness, liepa, ozols, rasa, atmiņa, klusums, dziesma, brīvība, laiks, sapnis, balss, māte, pilsēta, Rīga, dzimtene, vasara, ziema, rudens, ir, būs, bija, dzied, deg, zied, aug, gaida, sauc, atceras, klusē, lido, krīt, mirdz, elpo, runā, sargā, mīl, nāk, es, tu, mēs, mans, tava, mūsu, un, bet, kā, kur, kad, vēl, jau, nekad, vienmēr, šodien, klusi, tālu, tuvu, viss, balts, sarkans, silts, jauns, tikai, bez, ar, pār, zem">
+          <div class="poem-board" data-empty="Velc vārdus šeit vai pieskaries vārdam" aria-label="Tavs dzejolis"></div>
+          <div class="poem-side">
+            <div class="poem-tray" aria-label="Vārdi"></div>
+            <div class="poem-actions">
+              <button class="btn btn-solid btn-sm poem-save" type="button" data-magnet>Lejupielādēt attēlu</button>
+              <button class="btn btn-line btn-sm poem-share" type="button" data-magnet>Dalīties ar saiti</button>
+              <button class="btn btn-line btn-sm poem-new" type="button">Citi vārdi</button>
+              <button class="btn btn-line btn-sm poem-clear" type="button">Notīrīt</button>
+            </div>
+            <p class="poem-hint">Velc vārdu uz lapas vai pieskaries tam. Pieskāriens vārdam uz lapas to noņem.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section civic" id="sabiedriba">
       <div class="wrap split">
         <div>
-          <p class="kicker">05 / Sabiedriskā darbība</p>
+          <p class="kicker">06 / Sabiedriskā darbība</p>
           <h2 data-scramble>Rīgas dome un latviešu valoda</h2>
         </div>
         <div>
@@ -304,11 +328,43 @@
     </section>
 
     <!-- VIDEO -->
+    <section class="section timeline" id="dome">
+      <div class="wrap">
+        <div class="head-row">
+          <div><p class="kicker">07 / Rīgas dome</p><h2>Darbs Rīgas domē: laika līnija</h2></div>
+          <div class="tl-nav"><button class="btn btn-line btn-sm tl-prev" type="button" aria-label="Iepriekšējais">←</button><button class="btn btn-line btn-sm tl-next" type="button" aria-label="Nākamais">→</button></div>
+        </div>
+      </div>
+      <!-- add events as <li class="tl-item">, oldest first -->
+      <div class="ll-timeline">
+        <div class="tl-line" aria-hidden="true"><i></i></div>
+        <ol class="tl-track" tabindex="0" aria-label="Laika līnija">
+          <li class="tl-item"><span class="tl-date">2022</span><h3>“Atkrievisko Latviju”</h3><p>Kampaņa sociālajos tīklos kopš 2022. gada.</p></li>
+          <li class="tl-item"><span class="tl-date">2025</span><h3>Ievēlēta Rīgas domē</h3><p>Deputāte no Nacionālās apvienības, ievēlēta 2025. gada pašvaldību vēlēšanās.</p></li>
+          <li class="tl-item"><span class="tl-date">08.07.2026</span><h3>Debašu runa Rīgas domē</h3><a class="tl-video" href="https://www.youtube.com/watch?v=I8fNrfTlUH8" data-id="I8fNrfTlUH8" aria-label="Video: Debašu runa Rīgas domē"><img src="https://i.ytimg.com/vi/I8fNrfTlUH8/hqdefault.jpg" alt="" loading="lazy" width="480" height="270"></a></li>
+          <li class="tl-item"><span class="tl-date">25.11.2026</span><h3>“Latvijai jābūt latviskai”</h3><p>Rīgas domes sēde.</p><a class="tl-video" href="https://www.youtube.com/watch?v=IhUmh_cnf6o" data-id="IhUmh_cnf6o" aria-label="Video: Latvijai jābūt latviskai"><img src="https://i.ytimg.com/vi/IhUmh_cnf6o/hqdefault.jpg" alt="" loading="lazy" width="480" height="270"></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Poem with audio (words light up as it plays). Add when there is a recording:
+    <section class="section audio-poem" id="dzeja">
+      <div class="wrap split">
+        <div><p class="kicker">Dzeja ar balsi</p><h2>Dzejoļa nosaukums</h2><p class="audio-source">Krājums, gads</p></div>
+        <div class="ll-audio" data-src="assets/audio/dzejolis.mp3">
+          <div class="audio-top"><button class="audio-play" type="button" aria-label="Atskaņot" aria-pressed="false"></button><div class="audio-bar"><i></i></div></div>
+          <p class="poem-text">Dzejoļa teksts,
+katra rinda savā rindā</p>
+        </div>
+      </div>
+    </section>
+    -->
+
     <section class="section video" id="video">
       <div class="wrap">
         <div class="head-row">
           <div>
-            <p class="kicker">06 / Video</p>
+            <p class="kicker">08 / Video</p>
             <h2 data-scramble>Runas Rīgas domē un intervijas</h2>
           </div>
           <a class="btn btn-line" href="https://www.youtube.com/@Liana_Langa" target="_blank" rel="noopener" data-magnet>Atvērt YouTube kanālu</a>
@@ -320,7 +376,7 @@
     <!-- KONTAKTI -->
     <section class="section contact" id="kontakti">
       <div class="wrap">
-        <p class="kicker">07 / Kontakti</p>
+        <p class="kicker">09 / Kontakti</p>
         <h2 data-scramble>Uzaicinājumi, intervijas un jautājumi</h2>
         <a class="contact-mail" href="mailto:pasts@lianalanga.lv" data-magnet>pasts@<wbr>lianalanga.lv</a>
         <ul class="social">
@@ -345,6 +401,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612112355" defer></script>
+  <script src="assets/js/main.js?v=202612120030" defer></script>
+  <script src="assets/js/extras.js?v=202612120030" defer></script>
 </body>
 </html>

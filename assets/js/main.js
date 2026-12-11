@@ -12,18 +12,6 @@ const VIDEOS = [
   { id: "QV0aZw7TW74", title: "Saruna ar Edvardu Ratnieku" },
 ];
 
-const QUIZ = [
-  { w: "Okei", a: "Labi", x: ["Okejs", "Oukei", "Normuļ"] },
-  { w: "Sorry", a: "Atvainojiet", x: ["Sorrī", "Izviņi", "Pardon"] },
-  { w: "Deadline", a: "Termiņš", x: ["Dedlains", "Galalīnija", "Beiglaiks"] },
-  { w: "Feedback", a: "Atgriezeniskā saite", x: ["Fīdbeks", "Atbarojums", "Barība atpakaļ"] },
-  { w: "Davai!", a: "Aiziet!", x: ["Dovai!", "Davaj!", "Nu, davai!"] },
-  { w: "Šopings", a: "Iepirkšanās", x: ["Šopošana", "Pirkings", "Šopinga gājiens"] },
-  { w: "Noutbuks", a: "Klēpjdators", x: ["Laptopis", "Lepis", "Nouts"] },
-  { w: "Brauzeris", a: "Pārlūkprogramma", x: ["Brauzers", "Pārlaidējs", "Skatītājs"] },
-  { w: "Meilis", a: "E-pasts", x: ["Imeils", "Meils", "Pastiņš"] },
-  { w: "Vīkends", a: "Nedēļas nogale", x: ["Nedēļgals", "Vīkendiņš", "Brīvdeņi"] },
-];
 
 const LV = "aābcčdeēfgģhiījkķlļmnņoprsštuūvzžAĀBCČDEĒFGĢHIĪJKĶLĻMNŅOPRSŠTUŪVZŽ";
 const LV_MARKED = "āčēģīķļņšūž";
@@ -79,6 +67,23 @@ document.addEventListener("pointerleave", () => { P.active = false; });
     }));
   };
   resize(); addEventListener("resize", resize);
+  /* the hero name field: nearest letters spell the typed word (event from extras.js) */
+  let spellUntil = 0;
+  addEventListener("ll:spell", (e) => {
+    const { text, anchor } = e.detail || {};
+    items.forEach((p) => { p.sp = null; });
+    if (!text || !anchor || reduce) { spellUntil = 0; return; }
+    const chars = [...text], gap = Math.min(36, (H * 0.6) / chars.length);
+    const free = items.slice();
+    chars.forEach((ch, i) => {
+      const x = anchor.x, y = anchor.y + 30 + i * gap;
+      let best = 0, bd = Infinity;
+      free.forEach((p, j) => { const d = Math.hypot(p.bx + p.ox - x, p.by + p.oy - y); if (d < bd) { bd = d; best = j; } });
+      const p = free.splice(best, 1)[0];
+      if (p) p.sp = { x, y, ch };
+    });
+    spellUntil = performance.now() + 2800;
+  });
   const draw = () => {
     ctx.clearRect(0, 0, W, H);
     const mx = P.sx, my = P.sy, R = 300;
@@ -95,7 +100,10 @@ document.addEventListener("pointerleave", () => { P.active = false; });
           tx = (dx / d) * pull - (dy / d) * swirl; ty = (dy / d) * pull + (dx / d) * swirl;
         }
       }
-      p.ox += (tx - p.ox) * 0.07; p.oy += (ty - p.oy) * 0.07;
+      if (p.sp && performance.now() < spellUntil) { tx = p.sp.x - p.bx; ty = p.sp.y - p.by; }
+      else if (p.sp) p.sp = null;
+      const ease = p.sp ? 0.1 : 0.07;
+      p.ox += (tx - p.ox) * ease; p.oy += (ty - p.oy) * ease;
       p.x = p.bx + p.ox; p.y = p.by + p.oy;
     }
     ctx.lineWidth = 1;
@@ -111,6 +119,14 @@ document.addEventListener("pointerleave", () => { P.active = false; });
       }
     }
     for (const p of items) {
+      if (p.sp) {
+        const k = Math.max(0, 1 - Math.hypot(p.sp.x - p.x, p.sp.y - p.y) / 200);
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r * (1 - k));
+        ctx.fillStyle = `rgba(${FG.light ? "168,50,60" : "230,80,92"},${Math.max(p.a, k * .95)})`;
+        ctx.font = `italic 500 ${p.s + k * (34 - p.s)}px "Cormorant Garamond", serif`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(k > .5 ? p.sp.ch : p.ch, 0, 0); ctx.restore();
+        continue;
+      }
       const near = P.active ? Math.max(0, 1 - Math.hypot(p.x - mx, p.y - my) / 260) : 0;
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r * (1 - near));
       const al = Math.min(1, p.a * (FG.light ? 1.3 : 1) + near * .8);
@@ -395,49 +411,7 @@ if (pimg) { const fail = () => portrait.classList.add("no-photo"); if (pimg.comp
   });
 })();
 
-/* ---------- 8 · quiz “Runā latviski!” ---------- */
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const word = $("q-word"), opts = $("q-options"), step = $("q-step"), score = $("q-score"), end = $("q-end"), result = $("q-result");
-  if (!word) return;
-  let order, i, pts;
-  const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((v) => v[1]);
-  const show = () => {
-    const q = order[i];
-    step.textContent = `${i + 1} / ${order.length}`; score.textContent = `${pts} punkti`;
-    word.textContent = q.w; opts.replaceChildren();
-    shuffle([q.a, ...q.x]).forEach((o) => {
-      const b = document.createElement("button"); b.type = "button"; b.textContent = o;
-      b.addEventListener("click", () => {
-        opts.querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.textContent === q.a) x.classList.add("ok"); });
-        if (o === q.a) pts++; else b.classList.add("no");
-        score.textContent = `${pts} punkti`;
-        setTimeout(() => { i++; i < order.length ? show() : finish(); }, 900);
-      });
-      opts.appendChild(b);
-    });
-  };
-  const finish = () => {
-    word.textContent = `${pts} / ${order.length}`; opts.replaceChildren();
-    step.textContent = "Rezultāts";
-    result.textContent = pts === order.length ? "Izcili! Tava latviešu valoda ir tīra kā dzintars."
-      : pts >= 7 ? "Ļoti labi! Vēl daži vārdi, un būsi valodas sargs."
-      : pts >= 4 ? "Labs sākums. Runā latviski katru dienu!"
-      : "Katrs vārds ir solis. Mēģini vēlreiz!";
-    end.hidden = false;
-  };
-  const start = () => { order = shuffle(QUIZ); i = 0; pts = 0; end.hidden = true; show(); };
-  $("q-again").addEventListener("click", start);
-  $("q-share").addEventListener("click", async () => {
-    const text = `Es ieguvu ${pts}/${order.length} spēlē “Runā latviski!”. Pamēģini arī tu:`;
-    const url = location.origin + location.pathname + "#spele";
-    try {
-      if (navigator.share) await navigator.share({ title: "Runā latviski!", text, url });
-      else { await navigator.clipboard.writeText(`${text} ${url}`); $("q-share").textContent = "Saite nokopēta"; }
-    } catch (_) {}
-  });
-  start();
-})();
+/* ---------- 8 · quiz, poem, timeline and the rest: see extras.js ---------- */
 
 { const y = document.getElementById("year"), now = new Date().getFullYear(), from = +y.dataset.from || now;
   y.textContent = from < now ? `${from}–${now}` : String(now); }
