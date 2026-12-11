@@ -27,7 +27,7 @@ function ll_defaults() {
 			'facts'       => array(
 				array( 'num' => '6', 'suffix' => '', 'label' => 'grāmatas: dzeja un proza, 1997–2018' ),
 				array( 'num' => '10', 'suffix' => '+', 'label' => 'valodas, kurās tulkota dzeja' ),
-				array( 'num' => '4', 'suffix' => '', 'label' => 'literatūras balvas' ),
+				array( 'num' => '5', 'suffix' => '', 'label' => 'literatūras balvas' ),
 				array( 'num' => '2025', 'suffix' => '', 'label' => 'ievēlēta Rīgas domē' ),
 			),
 		),
@@ -64,7 +64,8 @@ function ll_defaults() {
 				array( 'label' => 'Dzejas dienu balva', 'value' => '<cite>Te debesis, te ciparnīca</cite>, 1997' ),
 				array( 'label' => 'Latvijas Literatūras gada balva', 'value' => '<cite>Iepūt taurītē, Skorpion!</cite>, 2002' ),
 				array( 'label' => 'Dzejas dienu balva', 'value' => '<cite>Antenu burtnīca</cite>, 2006' ),
-				array( 'label' => 'Dienas Kultūras gada balva', 'value' => '2011' ),
+				array( 'label' => 'Latvijas Literatūras gada balva', 'value' => '<cite>Vilkogas</cite>, 2010' ),
+				array( 'label' => 'Dienas Kultūras gada balva', 'value' => '<cite>Vilkogas</cite>, 2010' ),
 			),
 			'list2_title' => 'Tulkojumi',
 			'list2' => array(
