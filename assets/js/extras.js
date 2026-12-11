@@ -278,9 +278,13 @@
       const tiles = [...board.querySelectorAll(".tile")];
       if (!tiles.length) { flash(saveBtn, "Vispirms saliec dzejoli"); return; }
       const { cv, g, S } = card("MANS DZEJOLIS", `${site()} · Dzejolis no taviem vārdiem`);
-      const br = board.getBoundingClientRect();
-      const boxW = 920, boxH = Math.min(720, boxW * br.height / br.width), k = Math.min(boxW / br.width, boxH / br.height) * 1.0;
-      const ox = 80, oy = 190;
+      /* zoom to the poem itself: its words' bounding box, centred in the card */
+      const rs = tiles.map((t) => t.getBoundingClientRect());
+      const L = Math.min(...rs.map((r) => r.left)), T = Math.min(...rs.map((r) => r.top));
+      const bw = Math.max(...rs.map((r) => r.right)) - L, bh = Math.max(...rs.map((r) => r.bottom)) - T;
+      const k = Math.min(920 / bw, 700 / bh, 3.2);
+      const ox = 80 + (920 - bw * k) / 2, oy = 200 + (700 - bh * k) / 2;
+      const br = { left: L, top: T };
       tiles.forEach((t) => {
         const r = t.getBoundingClientRect(), x = ox + (r.left - br.left) * k, y = oy + (r.top - br.top) * k;
         const fs = parseFloat(getComputedStyle(t).fontSize) * k;
