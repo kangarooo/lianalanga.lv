@@ -3,6 +3,22 @@
    3 kursora gaisma · 4 magnētiskās pogas, slīpums, prožektors · 5 virsrakstu atšifrēšana
    6 skaitītāji, progress · 7 video · 8 spēle “Runā latviski!” */
 
+/* English version (en.html, <html lang="en…">): texts the script writes itself */
+const EN = {
+  "“Latvijai jābūt latviskai”. Rīgas domes sēde, 25.11.2026": "“Latvia must be Latvian”. Riga City Council session, 25.11.2026",
+  "“Publiskajā telpā — tikai latviešu valoda”. Replika Rīgas domē": "“Only Latvian in public spaces”. A remark in Riga City Council",
+  "Debašu runa Rīgas domē, 08.07.2026": "Debate speech in Riga City Council, 08.07.2026",
+  "Paneļdiskusija “Kas ir cieņa pret valsts valodu?”": "Panel discussion “What is respect for the state language?”",
+  "Saruna ar Edvardu Ratnieku": "A conversation with Edvards Ratnieks",
+  "Ieslēgt tumšo režīmu": "Switch to dark mode",
+  "Ieslēgt gaišo režīmu": "Switch to light mode",
+  "Aizvērt izvēlni": "Close menu",
+  "Atvērt izvēlni": "Open menu",
+  "Atskaņot video: ": "Play video: ",
+  "MANS LATVIEŠU VĀRDS": "MY LATVIAN WORD"
+};
+const T = (s) => ((document.documentElement.lang || "").slice(0, 2) === "en" && EN[s]) || s;
+
 const VIDEOS = [
   { id: "IhUmh_cnf6o", title: "“Latvijai jābūt latviskai”. Rīgas domes sēde, 25.11.2026" },
   { id: "3puEof_E7HY", title: "“Publiskajā telpā — tikai latviešu valoda”. Replika Rīgas domē" },
@@ -33,7 +49,7 @@ readTheme();
   const sync = () => {
     const light = document.documentElement.dataset.theme === "light";
     btn.setAttribute("aria-pressed", String(light));
-    btn.setAttribute("aria-label", light ? "Ieslēgt tumšo režīmu" : "Ieslēgt gaišo režīmu");
+    btn.setAttribute("aria-label", light ? T("Ieslēgt tumšo režīmu") : T("Ieslēgt gaišo režīmu"));
     meta.setAttribute("content", light ? "#fbf8f8" : "#0d0507");
     readTheme();
   };
@@ -294,7 +310,7 @@ const hero = (() => {
     g.fillStyle = "#9e3039"; g.fillRect(0, S - 70, S, 28); g.fillRect(0, S - 28, S, 28);
     g.fillStyle = "#fff"; g.fillRect(0, S - 42, S, 14);
     g.font = '500 30px "JetBrains Mono", monospace'; g.fillStyle = "rgba(255,255,255,.75)";
-    g.fillText("MANS LATVIEŠU VĀRDS", 80, 130);
+    g.fillText(T("MANS LATVIEŠU VĀRDS"), 80, 130);
     g.font = 'italic 500 40px "Cormorant Garamond", serif'; g.fillStyle = "#fff";
     g.fillText("lianalanga.lv · Runā latviski!", 80, S - 110);
     cv.toBlob((b) => {
@@ -381,7 +397,7 @@ onScroll(); addEventListener("scroll", onScroll, { passive: true });
 const toggle = document.querySelector(".nav-toggle"), nav = document.getElementById("nav");
 const setMenu = (open) => {
   toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "Aizvērt izvēlni" : "Atvērt izvēlni");
+  toggle.setAttribute("aria-label", open ? T("Aizvērt izvēlni") : T("Atvērt izvēlni"));
   nav.classList.toggle("open", open); document.body.style.overflow = open ? "hidden" : "";
 };
 toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
@@ -396,12 +412,12 @@ if (pimg) { const fail = () => portrait.classList.add("no-photo"); if (pimg.comp
   const grid = document.getElementById("video-grid");
   VIDEOS.forEach(({ id, title }) => {
     const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "vcard"; btn.setAttribute("aria-label", "Atskaņot video: " + title);
+    btn.type = "button"; btn.className = "vcard"; btn.setAttribute("aria-label", T("Atskaņot video: ") + T(title));
     const thumb = document.createElement("span"); thumb.className = "vthumb";
     const im = document.createElement("img"); im.src = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`; im.alt = ""; im.loading = "lazy"; im.width = 480; im.height = 270;
     const play = document.createElement("span"); play.className = "vplay";
     thumb.append(im, play);
-    const t = document.createElement("span"); t.className = "vtitle"; t.textContent = title;
+    const t = document.createElement("span"); t.className = "vtitle"; t.textContent = T(title);
     btn.append(thumb, t);
     btn.addEventListener("click", () => {
       const f = document.createElement("iframe");

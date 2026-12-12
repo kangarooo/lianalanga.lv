@@ -12,6 +12,25 @@
    .essay-grid   cards without an image get as many text lines as fit the height of cards with images */
 (() => {
   "use strict";
+  /* English version (<html lang="en…">): texts the script writes itself */
+  const EN = {
+    "Saite nokopēta": "Link copied", "Vārds dienai": "Word of the day",
+    "Ar laiku: 30 sekundes": "Timed: 30 seconds", "Sērija": "Streak", "punkti": "points",
+    "Laiks beidzies": "Time is up", "Rezultāts": "Result", "Garākā sērija": "Longest streak",
+    "Dalīties ar rezultātu": "Share your score", "Lejupielādēt attēlu": "Download image",
+    "Es ieguvu {score}/{total} spēlē “Runā latviski!”.": "I scored {score}/{total} in the “Runā latviski!” game.",
+    "RUNĀ LATVISKI!": "RUNĀ LATVISKI!", "30 sekundēs (laiks beidzās)": "in 30 seconds (time ran out)", "30 sekundēs": "in 30 seconds",
+    "garākā sērija": "longest streak",
+    "Dzintara līmenis": "Amber level", "Izcili! Tava latviešu valoda ir tīra kā dzintars.": "Excellent! Your Latvian is as clear as amber.",
+    "Sudraba līmenis": "Silver level", "Ļoti labi! Vēl daži vārdi, un būsi valodas sargs.": "Very good! A few more words and you will be a guardian of the language.",
+    "Bronzas līmenis": "Bronze level", "Labs sākums. Runā latviski katru dienu!": "A good start. Speak Latvian every day!",
+    "Pirmais solis": "First step", "Katrs vārds ir solis. Mēģini vēlreiz!": "Every word is a step. Try again!",
+    "Sadaļas lapā": "Sections on this page", "Sākums": "Home", "Aizvērt": "Close", "Vairāk par grāmatu": "More about the book",
+    "Grāmata": "Book", "atvērt": "open", "Grāmatas “%s” vāks": "Cover of “%s”",
+    "Pauze": "Pause", "Atskaņot": "Play",
+  };
+  const isEN = () => (document.documentElement.lang || "").slice(0, 2) === "en";
+  const T = (s) => (isEN() && EN[s]) || s;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const once = (el, k) => { if (!el || el.dataset[k]) return false; el.dataset[k] = "1"; return true; };
@@ -23,7 +42,7 @@
     try {
       if (navigator.share) { await navigator.share({ title, text, url }); return; }
       await navigator.clipboard.writeText(`${text} ${url}`);
-      const old = btn.textContent; btn.textContent = "Saite nokopēta"; setTimeout(() => { btn.textContent = old; }, 1800);
+      const old = btn.textContent; btn.textContent = T("Saite nokopēta"); setTimeout(() => { btn.textContent = old; }, 1800);
     } catch (_) {}
   };
   const download = (cv, name) => cv.toBlob((b) => {
@@ -67,7 +86,7 @@
     const wEl = el.querySelector(".wotd-w"), mEl = el.querySelector(".wotd-m"), btn = el.querySelector(".wotd-share");
     if (wEl) wEl.textContent = w;
     if (mEl) mEl.textContent = m || "";
-    if (btn) btn.addEventListener("click", () => shareOrCopy(btn, "Vārds dienai", `Vārds dienai: ${w}${m ? " — " + m : ""}.`, location.origin + location.pathname));
+    if (btn) btn.addEventListener("click", () => shareOrCopy(btn, T("Vārds dienai"), `${T("Vārds dienai")}: ${w}${m ? " — " + m : ""}.`, location.origin + location.pathname));
   };
 
   /* ---------- diacritics light up on hover ---------- */
@@ -105,10 +124,10 @@
 
   /* ---------- quiz ---------- */
   const LEVELS = [
-    [1, "Dzintara līmenis", "Izcili! Tava latviešu valoda ir tīra kā dzintars."],
-    [.7, "Sudraba līmenis", "Ļoti labi! Vēl daži vārdi, un būsi valodas sargs."],
-    [.4, "Bronzas līmenis", "Labs sākums. Runā latviski katru dienu!"],
-    [0, "Pirmais solis", "Katrs vārds ir solis. Mēģini vēlreiz!"],
+    [1, T("Dzintara līmenis"), T("Izcili! Tava latviešu valoda ir tīra kā dzintars.")],
+    [.7, T("Sudraba līmenis"), T("Ļoti labi! Vēl daži vārdi, un būsi valodas sargs.")],
+    [.4, T("Bronzas līmenis"), T("Labs sākums. Runā latviski katru dienu!")],
+    [0, T("Pirmais solis"), T("Katrs vārds ir solis. Mēģini vēlreiz!")],
   ];
   const initQuiz = (root) => {
     if (!once(root, "llQuiz")) return;
@@ -120,21 +139,21 @@
       result = q$(".q-result"), share = q$(".q-share"), again = q$(".q-again"), top = q$(".quiz-top");
     const mk = (tag, cls, html) => { const e = document.createElement(tag); e.className = cls; if (html) e.innerHTML = html; return e; };
     const modes = mk("div", "quiz-modes");
-    const mode = mk("button", "q-mode"); mode.type = "button"; mode.setAttribute("aria-pressed", "false"); mode.textContent = "Ar laiku: 30 sekundes";
+    const mode = mk("button", "q-mode"); mode.type = "button"; mode.setAttribute("aria-pressed", "false"); mode.textContent = T("Ar laiku: 30 sekundes");
     const streakEl = mk("span", "q-streak");
     modes.append(mode, streakEl);
     const bar = mk("div", "q-time", "<i></i>");
     top.before(modes); top.after(bar);
-    const save = mk("button", "btn btn-line q-save"); save.type = "button"; save.textContent = "Lejupielādēt attēlu"; save.setAttribute("data-magnet", "");
+    const save = mk("button", "btn btn-line q-save"); save.type = "button"; save.textContent = T("Lejupielādēt attēlu"); save.setAttribute("data-magnet", "");
     again.before(save);
 
     const LIMIT = 30000;
     let order, i, pts, streak, best, timed = false, deadline = 0, raf = 0, over = false, timeUp = false;
     const level = () => LEVELS.find((l) => pts / order.length >= l[0]);
-    const setStreak = () => { streakEl.textContent = streak > 1 ? `Sērija: ${streak}` : ""; streakEl.classList.toggle("hot", streak > 2); };
+    const setStreak = () => { streakEl.textContent = streak > 1 ? `${T("Sērija")}: ${streak}` : ""; streakEl.classList.toggle("hot", streak > 2); };
     const show = () => {
       const q = order[i];
-      step.textContent = `${i + 1} / ${order.length}`; score.textContent = `${pts} punkti`; setStreak();
+      step.textContent = `${i + 1} / ${order.length}`; score.textContent = `${pts} ${T("punkti")}`; setStreak();
       word.textContent = q.w; opts.replaceChildren();
       shuffle([q.a, ...q.x]).forEach((o) => {
         const b = document.createElement("button"); b.type = "button"; b.textContent = o; b.dataset.v = o;
@@ -142,7 +161,7 @@
           if (over) return;
           opts.querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.dataset.v === q.a) x.classList.add("ok"); });
           if (o === q.a) { pts++; streak++; best = Math.max(best, streak); } else { b.classList.add("no"); streak = 0; }
-          score.textContent = `${pts} punkti`; setStreak();
+          score.textContent = `${pts} ${T("punkti")}`; setStreak();
           setTimeout(() => { if (over) return; i++; i < order.length ? show() : finish(); }, timed ? 450 : 900);
         });
         opts.appendChild(b);
@@ -151,10 +170,10 @@
     const finish = (byTime = false) => {
       over = true; timeUp = byTime; cancelAnimationFrame(raf);
       const [, title, text] = level();
-      word.textContent = `${pts} / ${order.length}`; opts.replaceChildren(); step.textContent = byTime ? "Laiks beidzies" : "Rezultāts";
+      word.textContent = `${pts} / ${order.length}`; opts.replaceChildren(); step.textContent = byTime ? T("Laiks beidzies") : T("Rezultāts");
       result.innerHTML = "";
       const t = document.createElement("strong"); t.textContent = title + ". ";
-      result.append(t, document.createTextNode(text + (best > 1 ? ` Garākā sērija: ${best}.` : "")));
+      result.append(t, document.createTextNode(text + (best > 1 ? ` ${T("Garākā sērija")}: ${best}.` : "")));
       end.hidden = false;
     };
     const tick = () => {
@@ -165,7 +184,7 @@
     };
     const start = () => {
       order = shuffle(QUIZ); i = 0; pts = 0; streak = 0; best = 0; over = false; end.hidden = true;
-      share.textContent = "Dalīties ar rezultātu";
+      share.textContent = T("Dalīties ar rezultātu");
       root.classList.toggle("is-timed", timed);
       cancelAnimationFrame(raf);
       if (timed) { deadline = performance.now() + LIMIT; raf = requestAnimationFrame(tick); }
@@ -174,18 +193,18 @@
     mode.addEventListener("click", () => { timed = !timed; mode.setAttribute("aria-pressed", String(timed)); start(); });
     again.addEventListener("click", start);
     share.addEventListener("click", () => {
-      const base = (root.dataset.share || "Es ieguvu {score}/{total} spēlē “Runā latviski!”.").replace("{score}", pts).replace("{total}", order.length);
+      const base = (root.dataset.share || T("Es ieguvu {score}/{total} spēlē “Runā latviski!”.")).replace("{score}", pts).replace("{total}", order.length);
       const sec = root.closest("section");
       shareOrCopy(share, "Runā latviski!", `${base} ${level()[1]}.`, location.origin + location.pathname + (sec && sec.id ? "#" + sec.id : ""));
     });
     save.addEventListener("click", () => {
-      const { cv, g, S } = card("RUNĀ LATVISKI!", `${site()} · Runā latviski!`);
+      const { cv, g, S } = card(T("RUNĀ LATVISKI!"), `${site()} · Runā latviski!`);
       const [, title] = level();
       g.fillStyle = "#fff"; g.font = 'italic 500 330px "Cormorant Garamond", Georgia, serif';
       g.fillText(`${pts}/${order.length}`, 70, 520);
       g.fillStyle = "#d4414e"; g.font = 'italic 500 84px "Cormorant Garamond", Georgia, serif'; g.fillText(title, 80, 660);
       g.fillStyle = "rgba(255,255,255,.8)"; g.font = '500 30px "JetBrains Mono", monospace';
-      g.fillText([timed ? (timeUp ? "30 sekundēs (laiks beidzās)" : "30 sekundēs") : "", best > 1 ? `garākā sērija: ${best}` : ""].filter(Boolean).join(" · ").toUpperCase(), 80, 740);
+      g.fillText([timed ? (timeUp ? T("30 sekundēs (laiks beidzās)") : T("30 sekundēs")) : "", best > 1 ? `${T("garākā sērija")}: ${best}` : ""].filter(Boolean).join(" · ").toUpperCase(), 80, 740);
       download(cv, `runa-latviski-${pts}-no-${order.length}.png`);
     });
     start();
@@ -197,13 +216,13 @@
     const secs = [...document.querySelectorAll("main section[id]")].filter((s) => s.offsetHeight > 160);
     if (secs.length < 3) return;
     const nav = document.createElement("nav");
-    nav.className = "ll-rail"; nav.setAttribute("aria-label", "Sadaļas lapā"); nav.setAttribute("data-no-roll", "");
+    nav.className = "ll-rail"; nav.setAttribute("aria-label", T("Sadaļas lapā")); nav.setAttribute("data-no-roll", "");
     nav.innerHTML = '<span class="rail-track" aria-hidden="true"><i></i></span>';
     const items = secs.map((s, i) => {
       const k = s.querySelector(".kicker"), h = s.querySelector("h2");
       const kt = k ? k.textContent.trim() : "";
       const num = (kt.match(/^(\d+)/) || [])[1] || String(i).padStart(2, "0");
-      const label = s.classList.contains("hero") ? "Sākums" : (kt.replace(/^\s*\d+\s*\/\s*/, "") || (h ? h.textContent : s.id)).trim();
+      const label = s.classList.contains("hero") ? T("Sākums") : (kt.replace(/^\s*\d+\s*\/\s*/, "") || (h ? h.textContent : s.id)).trim();
       const a = document.createElement("a");
       a.href = "#" + s.id;
       a.innerHTML = "<b></b><span></span>";
@@ -241,7 +260,7 @@
       dlg.setAttribute("data-no-roll", "");
       dlg.innerHTML = '<div class="bd-inner"><div class="bd-book"><div class="cover bd-cover"><span class="cover-title"></span><span class="cover-author">Liāna Langa</span></div></div>' +
         '<div class="bd-text"><p class="bd-meta"></p><h3 class="bd-title"></h3><p class="bd-about"></p><blockquote class="bd-excerpt" data-dia></blockquote><p class="bd-links"></p></div>' +
-        '<button class="bd-close" type="button" aria-label="Aizvērt">×</button></div>';
+        '<button class="bd-close" type="button" aria-label="' + T("Aizvērt") + '">×</button></div>';
       document.body.appendChild(dlg);
       dlg.querySelector(".bd-close").addEventListener("click", () => dlg.close());
       dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
@@ -256,7 +275,7 @@
     if (d.cover) {
       const bg = document.createElement("span"), img = document.createElement("img");
       bg.className = "cover-bg"; bg.style.backgroundImage = `url("${d.cover.replace(/"/g, "%22")}")`;
-      img.className = "cover-img"; img.src = d.cover; img.alt = `Grāmatas “${title}” vāks`;
+      img.className = "cover-img"; img.src = d.cover; img.alt = T("Grāmatas “%s” vāks").replace("%s", title);
       cov.append(bg, img);
     } else {
       const t = document.createElement("span"), au = document.createElement("span");
@@ -270,7 +289,7 @@
     const links = $(".bd-links"); links.replaceChildren();
     if (d.link) {
       const a = document.createElement("a"); a.className = "btn btn-solid btn-sm"; a.href = d.link; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = d.linkText || "Vairāk par grāmatu"; links.appendChild(a);
+      a.textContent = d.linkText || T("Vairāk par grāmatu"); links.appendChild(a);
     }
     links.hidden = !d.link;
     dlg.showModal();
@@ -279,7 +298,7 @@
   const initBooks = (root) => root.querySelectorAll(".book").forEach((b) => {
     if (!once(b, "llBook") || typeof HTMLDialogElement === "undefined") return;
     b.tabIndex = 0; b.setAttribute("role", "button"); b.setAttribute("aria-haspopup", "dialog");
-    b.setAttribute("aria-label", (b.dataset.title || "Grāmata") + ": atvērt");
+    b.setAttribute("aria-label", (b.dataset.title || T("Grāmata")) + ": " + T("atvērt"));
     b.addEventListener("click", () => openBook(b));
     b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBook(b); } });
   });
@@ -406,7 +425,7 @@
     const setBtn = () => {
       const playing = !audio.paused;
       root.classList.toggle("is-playing", playing);
-      btn.setAttribute("aria-pressed", String(playing)); btn.setAttribute("aria-label", playing ? "Pauze" : "Atskaņot");
+      btn.setAttribute("aria-pressed", String(playing)); btn.setAttribute("aria-label", playing ? T("Pauze") : T("Atskaņot"));
     };
     btn.addEventListener("click", () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
     audio.addEventListener("play", () => { setBtn(); cancelAnimationFrame(raf); paint(); });
