@@ -142,6 +142,7 @@ class LL_Widget_Books extends LL_Widget_Base {
 		$this->heading_fields( true );
 		$this->rep( 'books', 'Grāmatas', array(
 			array( 'title', 'Nosaukums' ),
+			array( 'cover', 'Vāka attēls (tukšs = attēls no tēmas mapes assets/img/gramatas, ja ir; citādi krāsains vāks)', CM::MEDIA, array( 'url' => '' ) ),
 			array( 'year', 'Gads' ),
 			array( 'publisher', 'Izdevējs / žanrs' ),
 			array( 'c1', 'Vāka krāsa', CM::COLOR, '#9e3039' ),

@@ -139,6 +139,22 @@ function ll_render_about( $s = array() ) {
 }
 
 /* ---------- Books ---------- */
+/**
+ * Book cover image: the one chosen in Elementor, otherwise a file in the theme's assets/img/gramatas/
+ * named after the title (“Iepūt taurītē, Skorpion!” → ieput_taurite_skorpion.jpeg), otherwise none (coloured cover).
+ */
+function ll_book_cover( $b ) {
+	$c = $b['cover'] ?? '';
+	$c = is_array( $c ) ? ( $c['url'] ?? '' ) : (string) $c;
+	if ( $c ) { return $c; }
+	$slug = trim( preg_replace( '/[^a-z0-9]+/', '_', strtolower( remove_accents( (string) ( $b['title'] ?? '' ) ) ) ), '_' );
+	if ( '' === $slug ) { return ''; }
+	foreach ( array( 'jpeg', 'jpg', 'webp', 'png' ) as $ext ) {
+		if ( file_exists( LL_DIR . "/assets/img/gramatas/$slug.$ext" ) ) { return LL_URI . "/assets/img/gramatas/$slug.$ext"; }
+	}
+	return '';
+}
+
 function ll_render_books( $s = array() ) {
 	$a = ll_args( 'books', $s );
 	?>
@@ -149,9 +165,14 @@ function ll_render_books( $s = array() ) {
 				<?php foreach ( (array) $a['books'] as $b ) :
 					$style = '--c1:' . sanitize_hex_color( $b['c1'] ) . ';--c2:' . sanitize_hex_color( $b['c2'] ) . ';';
 					if ( ! empty( $b['ink'] ) ) { $style .= '--cink:' . sanitize_hex_color( $b['ink'] ) . ';'; }
+					$cover = ll_book_cover( $b );
 					?>
-					<li class="book" style="<?php echo esc_attr( $style ); ?>" data-tilt data-title="<?php echo esc_attr( $b['title'] ); ?>" data-meta="<?php echo esc_attr( trim( $b['year'] . ' · ' . $b['publisher'], ' ·' ) ); ?>" data-about="<?php echo esc_attr( $b['about'] ?? '' ); ?>" data-excerpt="<?php echo esc_attr( $b['excerpt'] ?? '' ); ?>" data-link="<?php echo esc_url( is_array( $b['link'] ?? '' ) ? ( $b['link']['url'] ?? '' ) : ( $b['link'] ?? '' ) ); ?>">
+					<li class="book" style="<?php echo esc_attr( $style ); ?>" data-tilt data-title="<?php echo esc_attr( $b['title'] ); ?>" data-meta="<?php echo esc_attr( trim( $b['year'] . ' · ' . $b['publisher'], ' ·' ) ); ?>" data-about="<?php echo esc_attr( $b['about'] ?? '' ); ?>" data-excerpt="<?php echo esc_attr( $b['excerpt'] ?? '' ); ?>" data-link="<?php echo esc_url( is_array( $b['link'] ?? '' ) ? ( $b['link']['url'] ?? '' ) : ( $b['link'] ?? '' ) ); ?>" data-cover="<?php echo esc_url( $cover ); ?>">
+						<?php if ( $cover ) : ?>
+						<div class="cover has-img"><span class="cover-bg" style="background-image:url('<?php echo esc_url( $cover ); ?>')"></span><img class="cover-img" src="<?php echo esc_url( $cover ); ?>" alt="<?php echo esc_attr( 'Grāmatas “' . $b['title'] . '” vāks' ); ?>" loading="lazy" decoding="async"></div>
+						<?php else : ?>
 						<div class="cover"><span class="cover-title"><?php echo esc_html( $b['title'] ); ?></span><span class="cover-author">Liāna Langa</span></div>
+						<?php endif; ?>
 						<p class="book-meta"><b><?php echo esc_html( $b['year'] ); ?></b> <?php echo esc_html( $b['publisher'] ); ?></p>
 					</li>
 				<?php endforeach; ?>

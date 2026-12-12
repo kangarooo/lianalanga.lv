@@ -68,6 +68,12 @@
 .ll-rail a:hover b, .ll-rail a:hover span, .ll-rail a:focus-visible b, .ll-rail a:focus-visible span, .ll-rail a.is-current b { opacity: 1; transform: translate(0, -50%); }
 .ll-rail a:focus-visible { outline: 2px solid var(--carmine-hi); outline-offset: 3px; }
 
+/* books: real cover images (whole cover shown; a blurred copy fills the rest) */
+.cover.has-img { padding: 0; background: #111; }
+.cover.has-img::before { display: none; }
+.cover-bg { position: absolute; inset: -14%; background: center / cover no-repeat; filter: blur(18px) saturate(1.1) brightness(.75); }
+.cover-img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+
 /* books: spine, pages, open in a window */
 .book { cursor: pointer; }
 .book:focus-visible { outline: 2px solid var(--carmine-hi); outline-offset: 6px; }
