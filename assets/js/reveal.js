@@ -64,9 +64,9 @@
     return Math.max(1, tops.size);
   };
   const begin = (it) => {
-    const lines = rowsOf(it), perLine = it.head ? 34 : 28;   /* frames per line: about half a second */
+    const lines = rowsOf(it), perLine = it.head ? 15 : 11;   /* frames per line: about a fifth of a second */
     it.pos = 0; it.win = it.head ? 6 : 5;
-    it.speed = Math.max((it.chars.length + it.win) / (lines * perLine), it.head ? .35 : .5);
+    it.speed = Math.max((it.chars.length + it.win) / (lines * perLine), it.head ? .8 : 1.2);
     active.push(it);
   };
   /* texts that are not on screen (scrolled past) appear at once, so the visible ones never wait */
