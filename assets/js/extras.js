@@ -372,7 +372,19 @@
     const d = b.dataset, $ = (c) => dlg.querySelector(c);
     const title = d.title || (b.querySelector(".cover-title") || {}).textContent || "";
     $(".bd-book").setAttribute("style", b.getAttribute("style") || "");
-    $(".bd-cover .cover-title").textContent = title;
+    const cov = $(".bd-cover");
+    cov.classList.toggle("has-img", !!d.cover);
+    cov.replaceChildren();
+    if (d.cover) {
+      const bg = document.createElement("span"), img = document.createElement("img");
+      bg.className = "cover-bg"; bg.style.backgroundImage = `url("${d.cover.replace(/"/g, "%22")}")`;
+      img.className = "cover-img"; img.src = d.cover; img.alt = `Grāmatas “${title}” vāks`;
+      cov.append(bg, img);
+    } else {
+      const t = document.createElement("span"), au = document.createElement("span");
+      t.className = "cover-title"; t.textContent = title; au.className = "cover-author"; au.textContent = "Liāna Langa";
+      cov.append(t, au);
+    }
     $(".bd-title").textContent = title;
     $(".bd-meta").textContent = d.meta || "";
     $(".bd-about").textContent = d.about || ""; $(".bd-about").hidden = !d.about;
