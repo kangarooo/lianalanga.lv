@@ -202,7 +202,7 @@
       W = innerWidth; H = innerHeight;
       cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
       const light = root.dataset.theme === "light";
-      white = light ? "22,22,22" : "255,255,255"; red = light ? "168,50,60" : "212,65,78";
+      white = light ? "20,8,11" : "255,255,255"; red = light ? "150,36,46" : "212,65,78";
       const text = (pl.dataset.text || "Liāna Langa").trim();
       const sp = text.indexOf(" ");
       const lines = W < 640 && sp > 0 ? [text.slice(0, sp), text.slice(sp + 1)] : [text];

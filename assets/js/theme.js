@@ -263,8 +263,10 @@
         }
         p.vx = (p.vx + fx) * 0.78; p.vy = (p.vy + fy) * 0.78; p.x += p.vx; p.y += p.vy;
         const speed = Math.min(1, Math.hypot(p.vx, p.vy) / 6);
-        ctx.fillStyle = p.red || speed > .35 ? `rgba(${FG.light ? "168,50,60" : "212,65,78"},.9)` : `rgba(${FG.light ? "22,22,22" : "255,255,255"},${.92 - speed * .3})`;
-        ctx.fillRect(p.x, p.y, p.sz, p.sz);
+        /* light mode: darker, slightly bigger dots so the name reads well on the pale ground */
+        ctx.fillStyle = p.red || speed > .35 ? `rgba(${FG.light ? "150,36,46" : "212,65,78"},${FG.light ? 1 : .9})` : `rgba(${FG.light ? "20,8,11" : "255,255,255"},${(FG.light ? 1 : .92) - speed * .3})`;
+        const z = FG.light ? p.sz + .7 : p.sz;
+        ctx.fillRect(p.x, p.y, z, z);
       }
     };
     const settle = () => { parts.forEach((p) => { p.x = p.tx; p.y = p.ty; }); tick(); };

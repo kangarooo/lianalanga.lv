@@ -78,7 +78,7 @@ class LL_Widget_Hero extends LL_Widget_Base {
 		$this->field( 'lead', 'Ievadteksts', CM::TEXTAREA );
 		$this->field( 'image', 'Portrets (4:5). Bez attēla rāda karogu', CM::MEDIA );
 		$this->add_responsive_control( 'flag_edge', array(
-			'label'      => 'Karoga rāmja platums',
+			'label'      => 'Sarkanā rāmja platums',
 			'type'       => CM::SLIDER,
 			'size_units' => array( 'px' ),
 			'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
