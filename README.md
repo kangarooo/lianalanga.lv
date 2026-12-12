@@ -53,7 +53,6 @@ Lietotājiem ar ieslēgtu “samazināt kustību” un Elementor redaktorā anim
 ## Interaktīvās sadaļas (1.3.0)
 
 - **Vārds dienai** (galvenē): Elementor “LL · Galvene” → Vārds dienai. Katrā rindā `vārds — nozīme`; katru dienu rāda nākamo.
-- **Dzejolis no taviem vārdiem** (`LL · Dzejolis no taviem vārdiem`): vārdus velk uz lapas, rezultātu lejupielādē kā attēlu vai dalās ar saiti (`?dzejolis=…`). Vārdu sarakstu ieteicams aizstāt ar vārdiem no Liānas dzejoļiem.
 - **Spēle**: režīms “Ar laiku: 30 sekundes”, sērija, rezultāta attēls.
 - **Grāmatas**: uzklikšķinot atveras logs ar aprakstu, fragmentu (ja ievadīts) un saiti.
 - **Laika līnija** (`LL · Laika līnija (Rīgas dome)`): saraksts vai ieraksti no kategorijas, piem. “Dome”.

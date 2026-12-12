@@ -391,7 +391,6 @@ function ll_render_front_defaults() {
 	ll_render_books();
 	ll_render_essays();
 	ll_render_quiz();
-	ll_render_poem();
 	ll_render_civic();
 	ll_render_timeline();
 	ll_render_videos();
@@ -414,32 +413,6 @@ function ll_render_wotd( $text ) {
 	$today = $pairs[ $day % count( $pairs ) ];
 	?>
 	<p class="wotd ll-wotd" data-words="<?php echo esc_attr( wp_json_encode( $pairs ) ); ?>"><span class="wotd-k">Vārds dienai</span><b class="wotd-w" data-dia><?php echo esc_html( $today[0] ); ?></b><span class="wotd-m"><?php echo esc_html( $today[1] ); ?></span><button type="button" class="wotd-share">Dalīties</button></p>
-	<?php
-}
-
-/* ---------- Fridge poetry ---------- */
-function ll_render_poem( $s = array() ) {
-	$a = ll_args( 'poem', $s );
-	?>
-	<section class="section poem"<?php echo ll_anchor( $a ); // phpcs:ignore ?>>
-		<div class="wrap">
-			<div class="head-row"><div><p class="kicker"><?php echo esc_html( $a['kicker'] ); ?></p><h2><?php echo esc_html( $a['title'] ); ?></h2></div></div>
-			<?php if ( $a['intro'] ) : ?><p class="poem-intro"><?php echo esc_html( $a['intro'] ); ?></p><?php endif; ?>
-			<div class="ll-poem" data-words="<?php echo esc_attr( $a['words'] ); ?>">
-				<div class="poem-board" data-empty="<?php echo esc_attr( $a['empty'] ); ?>" aria-label="Tavs dzejolis"></div>
-				<div class="poem-side">
-					<div class="poem-tray" aria-label="Vārdi"></div>
-					<div class="poem-actions">
-						<button class="btn btn-solid btn-sm poem-save" type="button" data-magnet>Lejupielādēt attēlu</button>
-						<button class="btn btn-line btn-sm poem-share" type="button" data-magnet>Dalīties ar saiti</button>
-						<button class="btn btn-line btn-sm poem-new" type="button">Citi vārdi</button>
-						<button class="btn btn-line btn-sm poem-clear" type="button">Notīrīt</button>
-					</div>
-					<p class="poem-hint">Velc vārdu uz lapas vai pieskaries tam. Pieskāriens vārdam uz lapas to noņem.</p>
-				</div>
-			</div>
-		</div>
-	</section>
 	<?php
 }
 

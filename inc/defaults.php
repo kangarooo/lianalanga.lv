@@ -118,17 +118,9 @@ function ll_defaults() {
 				array( 'w' => 'Vīkends', 'a' => 'Nedēļas nogale', 'x' => "Nedēļgals\nVīkendiņš\nBrīvdeņi" ),
 			),
 		),
-		'poem' => array(
-			'anchor' => 'dzejolis',
-			'kicker' => '05 / Dzejolis',
-			'title'  => 'Dzejolis no taviem vārdiem',
-			'intro'  => 'Velc vārdus uz lapas un saliec savu dzejoli. Tad lejupielādē to kā attēlu vai dalies ar saiti.',
-			'empty'  => 'Velc vārdus šeit vai pieskaries vārdam',
-			'words'  => 'valoda, vārds, dzintars, jūra, zeme, debesis, sirds, gaisma, ēna, nakts, rīts, vakars, mežs, upe, akmens, putns, vējš, lietus, sniegs, uguns, maize, māja, ceļš, logs, zvaigzne, saule, mēness, liepa, ozols, rasa, atmiņa, klusums, dziesma, brīvība, laiks, sapnis, balss, māte, pilsēta, Rīga, dzimtene, vasara, ziema, rudens, ir, būs, bija, dzied, deg, zied, aug, gaida, sauc, atceras, klusē, lido, krīt, mirdz, elpo, runā, sargā, mīl, nāk, es, tu, mēs, mans, tava, mūsu, un, bet, kā, kur, kad, vēl, jau, nekad, vienmēr, šodien, klusi, tālu, tuvu, viss, balts, sarkans, silts, jauns, tikai, bez, ar, pār, zem',
-		),
 		'civic' => array(
 			'anchor' => 'sabiedriba',
-			'kicker' => '06 / Sabiedriskā darbība',
+			'kicker' => '05 / Sabiedriskā darbība',
 			'title'  => 'Rīgas dome un latviešu valoda',
 			'lead'   => 'Rīgas domes deputāte no Nacionālās apvienības “Visu Latvijai!”–“Tēvzemei un Brīvībai/LNNK”. Iestājas par latviešu valodas un kultūras saglabāšanu un stiprināšanu.',
 			'rows'   => array(
@@ -140,7 +132,7 @@ function ll_defaults() {
 		),
 		'timeline' => array(
 			'anchor' => 'dome',
-			'kicker' => '07 / Rīgas dome',
+			'kicker' => '06 / Rīgas dome',
 			'title'  => 'Darbs Rīgas domē: laika līnija',
 			'source' => 'manual',
 			'count'  => 10,
@@ -162,7 +154,7 @@ function ll_defaults() {
 		),
 		'videos' => array(
 			'anchor'   => 'video',
-			'kicker'   => '08 / Video',
+			'kicker'   => '07 / Video',
 			'title'    => 'Runas Rīgas domē un intervijas',
 			'btn_text' => 'Atvērt YouTube kanālu',
 			'btn_url'  => array( 'url' => get_theme_mod( 'll_youtube', 'https://www.youtube.com/@Liana_Langa' ), 'is_external' => 'on' ),
@@ -177,7 +169,7 @@ function ll_defaults() {
 		),
 		'contact' => array(
 			'anchor' => 'kontakti',
-			'kicker' => '09 / Kontakti',
+			'kicker' => '08 / Kontakti',
 			'title'  => 'Uzaicinājumi, intervijas un jautājumi',
 			'email'  => $email,
 			'links'  => array(

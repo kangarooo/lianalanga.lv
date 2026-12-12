@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'LL_VERSION', '1.3.5' );
+define( 'LL_VERSION', '1.3.6' );
 define( 'LL_DIR', get_template_directory() );
 define( 'LL_URI', get_template_directory_uri() );
 

@@ -18,7 +18,7 @@ add_action( 'admin_notices', function () {
 /** Elementor data for the front page: one full-width container per widget. */
 function ll_elementor_front_data() {
 	$out = array();
-	foreach ( array( 'll-hero', 'll-about', 'll-books', 'll-essays', 'll-quiz', 'll-poem', 'll-civic', 'll-timeline', 'll-videos', 'll-contact' ) as $w ) {
+	foreach ( array( 'll-hero', 'll-about', 'll-books', 'll-essays', 'll-quiz', 'll-civic', 'll-timeline', 'll-videos', 'll-contact' ) as $w ) {
 		$out[] = array(
 			'id'       => substr( md5( 'c' . $w ), 0, 7 ),
 			'elType'   => 'container',

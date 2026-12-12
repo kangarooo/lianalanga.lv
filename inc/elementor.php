@@ -1,6 +1,6 @@
 <?php
 /**
- * Elementor integrācija: kategorija, 11 logrīki, Theme Builder vietas.
+ * Elementor integrācija: kategorija, 10 logrīki, Theme Builder vietas.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -16,7 +16,7 @@ add_action( 'elementor/theme/register_locations', function ( $m ) {
 } );
 
 add_action( 'elementor/widgets/register', function ( $wm ) {
-	foreach ( array( 'Hero', 'About', 'Books', 'Essays', 'Quiz', 'Poem', 'Civic', 'Timeline', 'Videos', 'Contact', 'Audio' ) as $n ) {
+	foreach ( array( 'Hero', 'About', 'Books', 'Essays', 'Quiz', 'Civic', 'Timeline', 'Videos', 'Contact', 'Audio' ) as $n ) {
 		$c = 'LL_Widget_' . $n;
 		$wm->register( new $c() );
 	}
@@ -257,22 +257,6 @@ class LL_Widget_Contact extends LL_Widget_Base {
 		$this->close();
 	}
 	protected function render(): void { ll_render_contact( $this->get_settings_for_display() ); }
-}
-
-class LL_Widget_Poem extends LL_Widget_Base {
-	protected $section = 'poem';
-	public function get_name(): string { return 'll-poem'; }
-	public function get_title(): string { return 'LL · Dzejolis no taviem vārdiem'; }
-	public function get_icon(): string { return 'eicon-text'; }
-	protected function register_controls(): void {
-		$this->open();
-		$this->heading_fields();
-		$this->field( 'intro', 'Ievads', CM::TEXTAREA );
-		$this->field( 'empty', 'Teksts uz tukšas lapas' );
-		$this->field( 'words', 'Vārdi (atdalīti ar komatu vai jaunu rindu). Ieteicams: vārdi no Liānas dzejoļiem.', CM::TEXTAREA, array( 'rows' => 8 ) );
-		$this->close();
-	}
-	protected function render(): void { ll_render_poem( $this->get_settings_for_display() ); }
 }
 
 class LL_Widget_Timeline extends LL_Widget_Base {
