@@ -5,7 +5,8 @@ add_action( 'customize_register', function ( $wp ) {
 	$wp->add_section( 'll_contacts', array( 'title' => 'Liāna Langa: portrets un kontakti', 'priority' => 30 ) );
 	$fields = array(
 		'll_email'    => array( 'E-pasts', 'pasts@lianalanga.lv', 'sanitize_email' ),
-		'll_facebook' => array( 'Facebook saite', 'https://www.facebook.com/liana.langa', 'esc_url_raw' ),
+		'll_instagram' => array( 'Instagram saite', 'https://www.instagram.com/atkrieviskolatviju/', 'esc_url_raw' ),
+		'll_threads'   => array( 'Threads saite', 'https://www.threads.com/@atkrieviskolatviju', 'esc_url_raw' ),
 		'll_x'        => array( 'X saite', 'https://x.com/liana_langa', 'esc_url_raw' ),
 		'll_youtube'  => array( 'YouTube kanāls', 'https://www.youtube.com/@Liana_Langa', 'esc_url_raw' ),
 		'll_cta'      => array( 'Galvenes pogas teksts (tukšs = bez pogas)', 'Rakstīt e-pastu', 'sanitize_text_field' ),

@@ -376,3 +376,10 @@ html, body { transition: background-color .4s; }
   .quiz { padding: 26px; min-height: 0; }
   .footer-inner { flex-direction: column; }
 }
+
+/* ---------- Language switch (LV / EN) ---------- */
+.lang-switch { display: flex; align-items: center; font: 500 12px var(--mono); letter-spacing: .12em; }
+.lang-switch a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 7px; color: var(--ink-2); text-decoration: none; transition: color .2s; }
+.lang-switch a + a { border-left: 1px solid var(--line-2); min-height: 14px; }
+.lang-switch a:hover, .lang-switch a:focus-visible { color: var(--strong); }
+.lang-switch a[aria-current] { color: var(--carmine-hi); }

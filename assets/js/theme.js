@@ -4,6 +4,13 @@
    Darbojas arī Elementor redaktorā (frontend/element_ready). */
 (() => {
   "use strict";
+  /* English version (<html lang="en…">): texts the script writes itself */
+  const EN = {
+    "Ieslēgt tumšo režīmu": "Switch to dark mode", "Ieslēgt gaišo režīmu": "Switch to light mode",
+    "Aizvērt izvēlni": "Close menu", "Atvērt izvēlni": "Open menu",
+    "MANS LATVIEŠU VĀRDS": "MY LATVIAN WORD", " · Runā latviski!": " · Runā latviski!", "Saite nokopēta": "Link copied",
+  };
+  const T = (s) => ((document.documentElement.lang || "").slice(0, 2) === "en" && EN[s]) || s;
   const LV = "aābcčdeēfgģhiījkķlļmnņoprsštuūvzžAĀBCČDEĒFGĢHIĪJKĶLĻMNŅOPRSŠTUŪVZŽ";
   const LV_MARKED = "āčēģīķļņšūž";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -23,7 +30,7 @@
     const btn = document.getElementById("theme-toggle"), meta = document.querySelector('meta[name="theme-color"]');
     const sync = () => {
       const light = document.documentElement.dataset.theme === "light";
-      if (btn) { btn.setAttribute("aria-pressed", String(light)); btn.setAttribute("aria-label", light ? "Ieslēgt tumšo režīmu" : "Ieslēgt gaišo režīmu"); }
+      if (btn) { btn.setAttribute("aria-pressed", String(light)); btn.setAttribute("aria-label", light ? T("Ieslēgt tumšo režīmu") : T("Ieslēgt gaišo režīmu")); }
       if (meta) meta.setAttribute("content", light ? "#fbf8f8" : "#0d0507");
       readTheme();
     };
@@ -188,7 +195,7 @@
     if (!toggle || !nav) return;
     const setMenu = (open) => {
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Aizvērt izvēlni" : "Atvērt izvēlni");
+      toggle.setAttribute("aria-label", open ? T("Aizvērt izvēlni") : T("Atvērt izvēlni"));
       nav.classList.toggle("open", open); document.body.style.overflow = open ? "hidden" : "";
     };
     toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
@@ -324,7 +331,7 @@
       const pts = sampleText(text, 920, bh, 6), oy = Math.round((S - bh) / 2) - 10;
       pts.forEach(([x, y]) => { g.fillStyle = Math.random() < .16 ? "#d4414e" : "#ffffff"; g.fillRect(80 + x, oy + y, 3.4, 3.4); });
       g.fillStyle = "#9e3039"; g.fillRect(0, S - 70, S, 28); g.fillRect(0, S - 28, S, 28); g.fillStyle = "#fff"; g.fillRect(0, S - 42, S, 14);
-      g.font = '500 30px "JetBrains Mono", monospace'; g.fillStyle = "rgba(255,255,255,.75)"; g.fillText("MANS LATVIEŠU VĀRDS", 80, 130);
+      g.font = '500 30px "JetBrains Mono", monospace'; g.fillStyle = "rgba(255,255,255,.75)"; g.fillText(T("MANS LATVIEŠU VĀRDS"), 80, 130);
       g.font = 'italic 500 40px "Cormorant Garamond", serif'; g.fillStyle = "#fff"; g.fillText(location.hostname + " · Runā latviski!", 80, S - 110);
       cv.toBlob((b) => {
         const a = document.createElement("a"); a.href = URL.createObjectURL(b);

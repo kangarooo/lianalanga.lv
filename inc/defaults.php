@@ -173,13 +173,15 @@ function ll_defaults() {
 			'title'  => 'Uzaicinājumi, intervijas un jautājumi',
 			'email'  => $email,
 			'links'  => array(
-				array( 'label' => 'Facebook', 'url' => array( 'url' => get_theme_mod( 'll_facebook', 'https://www.facebook.com/liana.langa' ), 'is_external' => 'on' ) ),
+				array( 'label' => 'Instagram', 'url' => array( 'url' => get_theme_mod( 'll_instagram', 'https://www.instagram.com/atkrieviskolatviju/' ), 'is_external' => 'on' ) ),
+				array( 'label' => 'Threads', 'url' => array( 'url' => get_theme_mod( 'll_threads', 'https://www.threads.com/@atkrieviskolatviju' ), 'is_external' => 'on' ) ),
 				array( 'label' => 'X', 'url' => array( 'url' => get_theme_mod( 'll_x', 'https://x.com/liana_langa' ), 'is_external' => 'on' ) ),
 				array( 'label' => 'YouTube', 'url' => array( 'url' => get_theme_mod( 'll_youtube', 'https://www.youtube.com/@Liana_Langa' ), 'is_external' => 'on' ) ),
 				array( 'label' => 'literatura.lv', 'url' => array( 'url' => 'https://www.literatura.lv/personas/liana-langa', 'is_external' => 'on' ) ),
 			),
 		),
 	);
+	if ( ll_is_en() ) { $d = ll_tr_deep( $d ); }
 	return $d;
 }
 
@@ -188,7 +190,7 @@ function ll_args( $section, $settings = array() ) {
 	$d = ll_defaults();
 	$base = isset( $d[ $section ] ) ? $d[ $section ] : array();
 	foreach ( (array) $settings as $k => $v ) {
-		if ( null !== $v ) { $base[ $k ] = $v; }
+		if ( null !== $v ) { $base[ $k ] = ll_is_en() ? ll_tr_deep( $v ) : $v; }
 	}
 	return $base;
 }

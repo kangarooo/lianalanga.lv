@@ -4,10 +4,11 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'LL_VERSION', '1.3.8' );
+define( 'LL_VERSION', '1.4.0' );
 define( 'LL_DIR', get_template_directory() );
 define( 'LL_URI', get_template_directory_uri() );
 
+require_once LL_DIR . '/inc/i18n.php';
 require_once LL_DIR . '/inc/defaults.php';
 require_once LL_DIR . '/inc/sections.php';
 require_once LL_DIR . '/inc/customizer.php';
@@ -95,13 +96,14 @@ function ll_is_elementor_preview() {
 
 /** Menu link to a front-page section. */
 function ll_section_url( $id ) {
-	return is_front_page() ? '#' . $id : home_url( '/#' . $id );
+	if ( is_front_page() ) { return '#' . $id; }
+	return ( ll_is_en() && ! ll_polylang() ? add_query_arg( 'lang', 'en', home_url( '/' ) ) : home_url( '/' ) ) . '#' . $id;
 }
 
 /** Fallback menu when none is assigned. */
 function ll_fallback_menu() {
 	foreach ( ll_menu_items() as $id => $label ) {
-		echo '<a href="' . esc_url( ll_section_url( $id ) ) . '">' . esc_html( $label ) . '</a>';
+		echo '<a href="' . esc_url( ll_section_url( $id ) ) . '">' . esc_html( ll_t( $label ) ) . '</a>';
 	}
 }
 

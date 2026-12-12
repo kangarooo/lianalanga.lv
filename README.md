@@ -59,3 +59,14 @@ Lietotājiem ar ieslēgtu “samazināt kustību” un Elementor redaktorā anim
 - **Dzejolis ar audio** (`LL · Dzejolis ar audio`): augšupielādē ierakstu un ievadi tekstu; vārdi iedegas, kamēr skan. Bez abiem sadaļa lapā nerādās.
 - Karoga josla kreisajā malā (platos ekrānos), tintes pēdas uz virsrakstiem, fona burti uzraksta ierakstīto vārdu, garumzīmes iedegas uz citātiem.
 - Rakstu lapā kartītes bez attēla rāda vairāk teksta rindu, lai būtu tikpat augstas kā kartītes ar attēlu.
+
+## Angļu valoda (1.4.0)
+
+- Galvenē ir pārslēgs **LV | EN**. Angliski lapa atveras ar `?lang=en` (piem. `https://lianalanga.lv/?lang=en`): sākumlapas sadaļas, izvēlne, pogas, spēle, kājene, 404 un meklēšana ir angliski, un saites uz rakstiem un lapām saglabā angļu valodu.
+- Raksti un lapas paliek tajā valodā, kurā uzrakstīti. Ja vajag arī rakstus angliski, uzstādi spraudni **Polylang**: tēma tad izmanto tā valodas un pārslēgu.
+- Elementor tekstus tulko, ja tie sakrīt ar tēmas noklusējuma tekstiem; paša rakstītie teksti paliek kā ierakstīti.
+- Tulkojumi: `inc/i18n.php`.
+
+## Sociālie tīkli
+
+Izskats → Pielāgot → Liāna Langa: Instagram, Threads, X, YouTube saites (pogas sadaļā “Kontakti”).

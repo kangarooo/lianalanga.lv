@@ -169,7 +169,7 @@ function ll_render_books( $s = array() ) {
 					?>
 					<li class="book" style="<?php echo esc_attr( $style ); ?>" data-tilt data-title="<?php echo esc_attr( $b['title'] ); ?>" data-meta="<?php echo esc_attr( trim( $b['year'] . ' · ' . $b['publisher'], ' ·' ) ); ?>" data-about="<?php echo esc_attr( $b['about'] ?? '' ); ?>" data-excerpt="<?php echo esc_attr( $b['excerpt'] ?? '' ); ?>" data-link="<?php echo esc_url( is_array( $b['link'] ?? '' ) ? ( $b['link']['url'] ?? '' ) : ( $b['link'] ?? '' ) ); ?>" data-cover="<?php echo esc_url( $cover ); ?>">
 						<?php if ( $cover ) : ?>
-						<div class="cover has-img"><span class="cover-bg" style="background-image:url('<?php echo esc_url( $cover ); ?>')"></span><img class="cover-img" src="<?php echo esc_url( $cover ); ?>" alt="<?php echo esc_attr( 'Grāmatas “' . $b['title'] . '” vāks' ); ?>" loading="lazy" decoding="async"></div>
+						<div class="cover has-img"><span class="cover-bg" style="background-image:url('<?php echo esc_url( $cover ); ?>')"></span><img class="cover-img" src="<?php echo esc_url( $cover ); ?>" alt="<?php echo esc_attr( sprintf( ll_t( 'Grāmatas “%s” vāks' ), $b['title'] ) ); ?>" loading="lazy" decoding="async"></div>
 						<?php else : ?>
 						<div class="cover"><span class="cover-title"><?php echo esc_html( $b['title'] ); ?></span><span class="cover-author">Liāna Langa</span></div>
 						<?php endif; ?>
@@ -225,7 +225,7 @@ function ll_post_card( $post, $words = 34 ) {
 		'src'     => $src,
 		'img'     => $img,
 		'alt'     => $alt,
-		'date'    => get_the_date( 'j. F Y', $post ),
+		'date'    => ll_is_en() ? get_post_datetime( $post )->format( 'j F Y' ) : get_the_date( 'j. F Y', $post ),
 		'title'   => preg_replace( '/^Liāna Langa:\s*/u', '', get_the_title( $post ) ),
 		'excerpt' => wp_trim_words( $text, $img ? $words : max( $words, 110 ), '…' ),
 		'href'    => get_permalink( $post ),
@@ -234,6 +234,7 @@ function ll_post_card( $post, $words = 34 ) {
 
 /** One article card (used by the news page and the Essays widget). */
 function ll_essay_card( $c, $link_text = 'Lasīt rakstu', $show_excerpt = true ) {
+	$link_text = ll_t( $link_text );
 	$has_img = $show_excerpt && ! empty( $c['img'] );
 	echo '<li><a class="essay spot' . ( $has_img ? ' has-img' : '' ) . '" href="' . esc_url( $c['href'] ) . '">';
 	if ( $has_img ) {
@@ -305,8 +306,8 @@ function ll_render_quiz( $s = array() ) {
 				<div class="quiz-end q-end" hidden>
 					<p class="quiz-result q-result"></p>
 					<div class="quiz-actions">
-						<button class="btn btn-solid q-share" type="button" data-magnet>Dalīties ar rezultātu</button>
-						<button class="btn btn-line q-again" type="button" data-magnet>Spēlēt vēlreiz</button>
+						<button class="btn btn-solid q-share" type="button" data-magnet><?php echo esc_html( ll_t( 'Dalīties ar rezultātu' ) ); ?></button>
+						<button class="btn btn-line q-again" type="button" data-magnet><?php echo esc_html( ll_t( 'Spēlēt vēlreiz' ) ); ?></button>
 					</div>
 				</div>
 			</div>
@@ -412,7 +413,7 @@ function ll_render_wotd( $text ) {
 	$day   = (int) floor( ( time() + (int) wp_date( 'Z' ) ) / DAY_IN_SECONDS );
 	$today = $pairs[ $day % count( $pairs ) ];
 	?>
-	<p class="wotd ll-wotd" data-words="<?php echo esc_attr( wp_json_encode( $pairs ) ); ?>"><span class="wotd-k">Vārds dienai</span><b class="wotd-w" data-dia><?php echo esc_html( $today[0] ); ?></b><span class="wotd-m"><?php echo esc_html( $today[1] ); ?></span><button type="button" class="wotd-share">Dalīties</button></p>
+	<p class="wotd ll-wotd" data-words="<?php echo esc_attr( wp_json_encode( $pairs ) ); ?>"><span class="wotd-k"><?php echo esc_html( ll_t( 'Vārds dienai' ) ); ?></span><b class="wotd-w" data-dia><?php echo esc_html( $today[0] ); ?></b><span class="wotd-m"><?php echo esc_html( $today[1] ); ?></span><button type="button" class="wotd-share"><?php echo esc_html( ll_t( 'Dalīties' ) ); ?></button></p>
 	<?php
 }
 
@@ -446,12 +447,12 @@ function ll_render_timeline( $s = array() ) {
 		<div class="wrap">
 			<div class="head-row">
 				<div><p class="kicker"><?php echo esc_html( $a['kicker'] ); ?></p><h2><?php echo esc_html( $a['title'] ); ?></h2></div>
-				<div class="tl-nav"><button class="btn btn-line btn-sm tl-prev" type="button" aria-label="Iepriekšējais">←</button><button class="btn btn-line btn-sm tl-next" type="button" aria-label="Nākamais">→</button></div>
+				<div class="tl-nav"><button class="btn btn-line btn-sm tl-prev" type="button" aria-label="<?php echo esc_attr( ll_t( 'Iepriekšējais' ) ); ?>">←</button><button class="btn btn-line btn-sm tl-next" type="button" aria-label="<?php echo esc_attr( ll_t( 'Nākamais' ) ); ?>">→</button></div>
 			</div>
 		</div>
 		<div class="ll-timeline">
 			<div class="tl-line" aria-hidden="true"><i></i></div>
-			<ol class="tl-track" tabindex="0" aria-label="Laika līnija">
+			<ol class="tl-track" tabindex="0" aria-label="<?php echo esc_attr( ll_t( 'Laika līnija' ) ); ?>">
 				<?php foreach ( $items as $i ) :
 					$vid = trim( (string) $i['video'] );
 					if ( preg_match( '~(?:v=|youtu\.be/|embed/|shorts/)([\w-]{11})~', $vid, $m ) ) { $vid = $m[1]; }
@@ -466,7 +467,7 @@ function ll_render_timeline( $s = array() ) {
 						<?php elseif ( ! empty( $i['img'] ) ) : ?>
 							<a class="tl-video tl-img" href="<?php echo esc_url( $i['url'] ); ?>"><img src="<?php echo esc_url( $i['img'] ); ?>" alt="" loading="lazy"></a>
 						<?php endif; ?>
-						<?php if ( $i['url'] ) : ?><a href="<?php echo esc_url( $i['url'] ); ?>">Lasīt vairāk →</a><?php endif; ?>
+						<?php if ( $i['url'] ) : ?><a href="<?php echo esc_url( $i['url'] ); ?>"><?php echo esc_html( ll_t( 'Lasīt vairāk →' ) ); ?></a><?php endif; ?>
 					</li>
 				<?php endforeach; ?>
 			</ol>
@@ -492,7 +493,7 @@ function ll_render_audio( $s = array() ) {
 			</div>
 			<?php if ( $src && '' !== $txt ) : ?>
 			<div class="ll-audio" data-src="<?php echo esc_url( $src ); ?>">
-				<div class="audio-top"><button class="audio-play" type="button" aria-label="Atskaņot" aria-pressed="false"></button><div class="audio-bar"><i></i></div></div>
+				<div class="audio-top"><button class="audio-play" type="button" aria-label="<?php echo esc_attr( ll_t( 'Atskaņot' ) ); ?>" aria-pressed="false"></button><div class="audio-bar"><i></i></div></div>
 				<p class="poem-text"><?php echo esc_html( $txt ); ?></p>
 			</div>
 			<?php else : ?>
