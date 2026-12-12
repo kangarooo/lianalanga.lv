@@ -3,7 +3,6 @@
    .ll-wotd      word of the day (data-words: JSON [["vārds","nozīme"], …])
    [data-dia]    diacritics (ā č ē …) light up and lift on hover; also blockquotes, .hero-lead, .poem-text
    .ll-quiz      “Runā latviski!” game: 30 s timed mode, streak, result image (data-quiz JSON)
-   .ll-poem      fridge-poetry board: drag words onto the page, share as a link or a 1080 px image
    .ll-rail      flag line on the left that fills as you read, with a dot per section (built here)
    .book         click a book: it opens in a window (data-title, data-about, data-excerpt, data-link)
    ink           a short carmine ink trail behind the pointer on big headings
@@ -190,127 +189,6 @@
       download(cv, `runa-latviski-${pts}-no-${order.length}.png`);
     });
     start();
-  };
-
-  /* ---------- fridge poetry ---------- */
-  const POEM_WORDS = ("valoda vārds dzintars jūra zeme debesis sirds gaisma ēna nakts rīts vakars mežs upe akmens putns vējš lietus sniegs uguns " +
-    "maize māja ceļš logs zvaigzne saule mēness liepa ozols rasa atmiņa klusums dziesma brīvība laiks sapnis balss māte pilsēta Rīga dzimtene " +
-    "vasara ziema rudens ir būs bija dzied deg zied aug gaida sauc atceras klusē lido krīt mirdz elpo runā sargā mīl nāk " +
-    "es tu mēs mans tava mūsu un bet kā kur kad vēl jau nekad vienmēr šodien klusi tālu tuvu viss balts sarkans silts jauns tikai bez ar pār zem").split(" ");
-  const initPoem = (root) => {
-    if (!once(root, "llPoem")) return;
-    const board = root.querySelector(".poem-board"), tray = root.querySelector(".poem-tray");
-    if (!board || !tray) return;
-    let words = (root.dataset.words || "").split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
-    if (words.length < 8) words = POEM_WORDS;
-    const tile = (w) => {
-      const t = document.createElement("button");
-      t.type = "button"; t.className = "tile"; t.textContent = w; t.dataset.word = w; t.setAttribute("data-no-roll", "");
-      t.style.setProperty("--r", (Math.random() * 4 - 2).toFixed(2) + "deg");
-      return t;
-    };
-    const fillTray = () => tray.replaceChildren(...shuffle(words).slice(0, root.clientWidth < 600 ? 20 : 30).map(tile));
-    const update = () => root.classList.toggle("has-poem", !!board.querySelector(".tile"));
-    const put = (t, x, y) => {   /* x, y in px from the board's corner */
-      const br = board.getBoundingClientRect();
-      board.appendChild(t);
-      t.classList.remove("dragging"); t.style.position = ""; t.style.width = "";
-      const tw = t.offsetWidth, th = t.offsetHeight;
-      const px = Math.max(0, Math.min(br.width - tw, x)), py = Math.max(0, Math.min(br.height - th, y));
-      t.style.left = (px / br.width * 100).toFixed(2) + "%"; t.style.top = (py / br.height * 100).toFixed(2) + "%";
-      update();
-    };
-    const back = (t) => { t.classList.remove("dragging"); t.style.cssText = `--r:${t.style.getPropertyValue("--r")}`; tray.prepend(t); update(); };
-    const next = () => {  /* the next free place, line by line */
-      const br = board.getBoundingClientRect(), placed = [...board.querySelectorAll(".tile")];
-      if (!placed.length) return [24, 24];
-      const last = placed[placed.length - 1], lr = last.getBoundingClientRect();
-      const x = lr.right - br.left + 10, y = lr.top - br.top;
-      return x > br.width - 120 ? [24, y + lr.height + 14] : [x, y];
-    };
-    const inside = (el, e) => { const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
-    let drag = null;
-    root.addEventListener("pointerdown", (e) => {
-      const t = e.target.closest(".tile");
-      if (!t || e.button > 0) return;
-      const r = t.getBoundingClientRect();
-      drag = { t, dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false };
-      t.setPointerCapture(e.pointerId);
-    });
-    root.addEventListener("pointermove", (e) => {
-      if (!drag) return;
-      if (!drag.moved) {
-        if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 5) return;
-        drag.moved = true;
-        const r = drag.t.getBoundingClientRect();
-        drag.t.style.width = r.width + "px"; drag.t.classList.add("dragging"); drag.t.style.position = "fixed";
-      }
-      e.preventDefault();
-      drag.t.style.left = e.clientX - drag.dx + "px"; drag.t.style.top = e.clientY - drag.dy + "px";
-      board.classList.toggle("is-over", inside(board, e));
-    });
-    const drop = (e) => {
-      if (!drag) return;
-      const { t, moved } = drag; drag = null; board.classList.remove("is-over");
-      if (!moved) { if (t.parentElement === board) back(t); else put(t, ...next()); return; }
-      if (inside(board, e)) { const br = board.getBoundingClientRect(), tr = t.getBoundingClientRect(); put(t, tr.left - br.left, tr.top - br.top); }
-      else back(t);
-    };
-    root.addEventListener("pointerup", drop);
-    root.addEventListener("pointercancel", (e) => { if (drag) { back(drag.t); drag = null; } });
-    root.addEventListener("click", (e) => {   /* keyboard: Enter / Space on a word */
-      const t = e.target.closest(".tile");
-      if (!t || e.detail !== 0) return;
-      if (t.parentElement === board) back(t); else put(t, ...next());
-    });
-    const btn = (c) => root.querySelector(c);
-    btn(".poem-new") && btn(".poem-new").addEventListener("click", fillTray);
-    btn(".poem-clear") && btn(".poem-clear").addEventListener("click", () => { board.replaceChildren(); update(); });
-    const encode = () => [...board.querySelectorAll(".tile")].map((t) => [t.dataset.word, Math.round(parseFloat(t.style.left)), Math.round(parseFloat(t.style.top))].join("*")).join("~");
-    const flash = (b, txt) => { const o = b.textContent; b.textContent = txt; setTimeout(() => { b.textContent = o; }, 1800); };
-    const shareBtn = btn(".poem-share"), saveBtn = btn(".poem-save");
-    shareBtn && shareBtn.addEventListener("click", () => {
-      if (!board.querySelector(".tile")) { flash(shareBtn, "Vispirms saliec dzejoli"); return; }
-      const u = new URL(location.href); u.searchParams.set("dzejolis", encode()); u.hash = root.closest("section") ? root.closest("section").id : "";
-      shareOrCopy(shareBtn, "Mans dzejolis", "Es saliku dzejoli no latviešu vārdiem. Saliec arī tu:", u.toString());
-    });
-    saveBtn && saveBtn.addEventListener("click", () => {
-      const tiles = [...board.querySelectorAll(".tile")];
-      if (!tiles.length) { flash(saveBtn, "Vispirms saliec dzejoli"); return; }
-      const { cv, g, S } = card("MANS DZEJOLIS", `${site()} · Dzejolis no taviem vārdiem`);
-      /* zoom to the poem itself: its words' bounding box, centred in the card */
-      const rs = tiles.map((t) => t.getBoundingClientRect());
-      const L = Math.min(...rs.map((r) => r.left)), T = Math.min(...rs.map((r) => r.top));
-      const bw = Math.max(...rs.map((r) => r.right)) - L, bh = Math.max(...rs.map((r) => r.bottom)) - T;
-      const k = Math.min(920 / bw, 700 / bh, 3.2);
-      const ox = 80 + (920 - bw * k) / 2, oy = 200 + (700 - bh * k) / 2;
-      const br = { left: L, top: T };
-      tiles.forEach((t) => {
-        const r = t.getBoundingClientRect(), x = ox + (r.left - br.left) * k, y = oy + (r.top - br.top) * k;
-        const fs = parseFloat(getComputedStyle(t).fontSize) * k;
-        g.save(); g.translate(x, y); g.rotate(parseFloat(t.style.getPropertyValue("--r")) * Math.PI / 180);
-        g.font = `italic 500 ${fs}px "Cormorant Garamond", Georgia, serif`;
-        const w = g.measureText(t.dataset.word).width + fs * .9, h = fs * 1.5;
-        g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(4, 6, w, h);
-        g.fillStyle = "#f6eeee"; g.fillRect(0, 0, w, h);
-        g.fillStyle = "#161616"; g.textBaseline = "middle"; g.fillText(t.dataset.word, fs * .45, h / 2 + 1);
-        g.restore();
-      });
-      download(cv, "dzejolis-" + slug(tiles.slice(0, 4).map((t) => t.dataset.word).join(" ")) + ".png");
-    });
-    fillTray();
-    /* a shared poem: ?dzejolis=vārds*x*y~vārds*x*y */
-    const shared = new URLSearchParams(location.search).get("dzejolis");
-    if (shared) {
-      requestAnimationFrame(() => {
-        const br = board.getBoundingClientRect();
-        shared.split("~").slice(0, 40).forEach((p) => {
-          const [w, x, y] = p.split("*");
-          if (!w || !/^[\p{L}\p{N}'’-]{1,24}$/u.test(w)) return;
-          put(tile(w), (+x || 0) / 100 * br.width, (+y || 0) / 100 * br.height);
-        });
-      });
-    }
   };
 
   /* ---------- flag rail ---------- */
@@ -569,7 +447,6 @@
   const initWithin = (root) => {
     root.querySelectorAll(".ll-wotd").forEach(initWotd);
     root.querySelectorAll(".ll-quiz").forEach(initQuiz);
-    root.querySelectorAll(".ll-poem").forEach(initPoem);
     root.querySelectorAll(".ll-timeline").forEach(initTimeline);
     root.querySelectorAll(".ll-audio").forEach(initAudio);
     initBooks(root);
@@ -585,7 +462,7 @@
   const hookElementor = () => {
     if (elHooked || !window.elementorFrontend || !elementorFrontend.hooks) return;
     elHooked = true;
-    ["ll-hero", "ll-books", "ll-essays", "ll-quiz", "ll-poem", "ll-timeline", "ll-audio"].forEach((n) => {
+    ["ll-hero", "ll-books", "ll-essays", "ll-quiz", "ll-timeline", "ll-audio"].forEach((n) => {
       elementorFrontend.hooks.addAction(`frontend/element_ready/${n}.default`, ($s) => { initWithin($s[0] || $s); fitExcerpts(); });
     });
   };
