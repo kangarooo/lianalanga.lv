@@ -28,7 +28,7 @@ function ll_defaults() {
 			'wotd'        => "veldze — patīkams vēsums, atspirdzinājums\natvasara — silts, saulains laiks rudenī\nmijkrēslis — pustumsa starp dienu un nakti\nvakarblāzma — debesu sārtums pēc saulrieta\nausma — rīta gaisma pirms saullēkta\nrasa — sīki ūdens pilieni uz zāles agrā rītā\nsarma — ledus kristāli uz kokiem un vadiem salā\ndzintars — sacietējuši senu koku sveķi, Baltijas zelts\nvelēna — zemes virskārta, ko satur zāles saknes\nšalkoņa — koku vai jūras troksnis vējā\nčaukstēt — sausi un klusi skanēt, kā lapām zem kājām\npūpols — pūkains kārkla pumpurs pavasarī\nvizbulīte — agrs pavasara zieds mežā\nsmilga — gara, tieva zāle\nvārpa — graudaugu stiebra galotne ar graudiem\nkamene — liela, pūkaina bite\ndzērve — liels gājputns ar tālu skanošu balsi\npavards — vieta mājā, kur kurina uguni\ndzija — vērpts pavediens adīšanai\nklēts — ēka graudu un mantu glabāšanai\nlāsteka — ledus vārpsta, kas karājas pie jumta malas\nputenis — sniegs, ko nes stiprs vējš\nzīle — ozola auglis; arī neliels meža putns\npaegle — kadiķis, mūžzaļš skujkoku krūms",
 			'facts'       => array(
 				array( 'num' => '6', 'suffix' => '', 'label' => 'grāmatas: dzeja un proza, 1997–2018' ),
-				array( 'num' => '10', 'suffix' => '+', 'label' => 'valodas, kurās tulkota dzeja' ),
+				array( 'num' => '20', 'suffix' => '+', 'label' => 'valodas, kurās tulkota dzeja' ),
 				array( 'num' => '5', 'suffix' => '', 'label' => 'literatūras balvas' ),
 				array( 'num' => '2025', 'suffix' => '', 'label' => 'ievēlēta Rīgas domē' ),
 			),
