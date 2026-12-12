@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'LL_VERSION', '1.3.4' );
+define( 'LL_VERSION', '1.3.5' );
 define( 'LL_DIR', get_template_directory() );
 define( 'LL_URI', get_template_directory_uri() );
 
@@ -231,3 +231,17 @@ function ll_preloader() {
 	}
 	echo '<span class="pl-bar"><i></i></span></div>' . "\n";
 }
+
+/**
+ * After a theme update, clear page caches once (LiteSpeed Cache, WP Rocket, W3TC, WP Super Cache, object cache),
+ * so visitors get pages built with the new theme instead of saved copies of the old ones.
+ */
+add_action( 'init', function () {
+	if ( get_option( 'll_theme_version' ) === LL_VERSION ) { return; }
+	update_option( 'll_theme_version', LL_VERSION, true );
+	do_action( 'litespeed_purge_all' );
+	if ( function_exists( 'rocket_clean_domain' ) ) { rocket_clean_domain(); }
+	if ( function_exists( 'w3tc_flush_all' ) ) { w3tc_flush_all(); }
+	if ( function_exists( 'wp_cache_clear_cache' ) ) { wp_cache_clear_cache(); }
+	wp_cache_flush();
+}, 20 );
